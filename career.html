@@ -1,1000 +1,503 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-IN">
 <head>
-    <meta charset="utf-8"/>
-    <title>Careers at BSH Technologies - Join Our Team</title>
-    <meta name="description" content="Explore career opportunities at BSH Technologies. Join our mission to empower communities through technology. See open positions and apply now!"/>
-    <meta content="width=device-width, initial-scale=1" name="viewport"/>
-    <link href="css/jamie-relaunch.webflow.shared.461e702e6.min.css" rel="stylesheet" type="text/css"/>
-    <link href="css/page-animations.css" rel="stylesheet" type="text/css"/>
-    <link href="images/favicon.png" rel="shortcut icon" type="image/x-icon"/>
-    <link href="images/app-icon.png" rel="apple-touch-icon"/>
-    <style>
-        .copytext, .list, .footer-url {
-            font-size: 18px;
-        }
-        @media (max-width: 767px) {
-            .copytext, .list, .footer-url {
-                font-size: 16px;
-            }
-        }
-        @media (max-width: 479px) {
-            .copytext, .list, .footer-url {
-                font-size: 15px;
-            }
-        }
-        
-        /* Position Cards Grid Layout */
-        .positions-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        /* Position Card Styles */
-        .position-card {
-            background: #fff;
-            border: 1px solid rgba(139, 79, 247, 0.1);
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-            transition: all 0.3s ease;
-        }
-        
-        .position-card:hover {
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
-            transform: translateY(-2px);
-        }
-        
-        /* Position Card Header */
-        .position-card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.5rem;
-            background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        
-        .position-card-header:hover {
-            background: linear-gradient(135deg, #f0f2ff 0%, #e8ebff 100%);
-        }
-        
-        .position-card-title {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            flex: 1;
-        }
-        
-        .position-card-title h3 {
-            margin: 0;
-            color: #222;
-            font-size: 1.25rem;
-            font-weight: 600;
-        }
-        
-        .position-badge {
-            background: linear-gradient(135deg, #8b4ff7 0%, #a855f7 100%);
-            color: white;
-            padding: 0.25rem 0.75rem;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        
-        /* Toggle Icon */
-        .position-card-toggle {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            background: rgba(139, 79, 247, 0.1);
-            transition: all 0.3s ease;
-        }
-        
-        .position-card-header:hover .position-card-toggle {
-            background: rgba(139, 79, 247, 0.2);
-        }
-        
-        .toggle-icon {
-            transition: transform 0.3s ease;
-            color: #8b4ff7;
-        }
-        
-        .position-card.expanded .toggle-icon {
-            transform: rotate(180deg);
-        }
-        
-        /* Position Card Content */
-        .position-card-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s ease, padding 0.3s ease;
-            padding: 0 1.5rem;
-        }
-        
-        .position-card.expanded .position-card-content {
-            max-height: 1000px;
-            padding: 1.5rem;
-        }
-        
-        /* Position Details */
-        .position-details {
-            margin: 1.5rem 0;
-            display: grid;
-            gap: 0.75rem;
-        }
-        
-        .detail-item {
-            padding: 0.75rem;
-            background: rgba(139, 79, 247, 0.05);
-            border-radius: 8px;
-            border-left: 3px solid #8b4ff7;
-            font-size: 0.9rem;
-            line-height: 1.5;
-        }
-        
-        .detail-item strong {
-            color: #8b4ff7;
-            font-weight: 600;
-        }
-        
-        /* Responsive Design */
-        @media (max-width: 1024px) {
-            .positions-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 1.5rem;
-            }
-        }
-        
-        @media (max-width: 768px) {
-            .positions-grid {
-                grid-template-columns: 1fr;
-                gap: 1rem;
-            }
-            
-            .position-card-header {
-                padding: 1.25rem;
-            }
-            
-            .position-card-title {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0.5rem;
-            }
-            
-            .position-card-title h3 {
-                font-size: 1.1rem;
-            }
-            
-            .position-card-content {
-                padding: 0 1.25rem;
-            }
-            
-            .position-card.expanded .position-card-content {
-                padding: 1.25rem;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .position-card-header {
-                padding: 1rem;
-            }
-            
-            .position-card-title h3 {
-                font-size: 1rem;
-            }
-            
-            .position-badge {
-                font-size: 0.7rem;
-                padding: 0.2rem 0.6rem;
-            }
-            
-            .position-card-content {
-                padding: 0 1rem;
-            }
-            
-            .position-card.expanded .position-card-content {
-                padding: 1rem;
-            }
-            
-            .detail-item {
-                padding: 0.5rem;
-                font-size: 0.85rem;
-            }
-        }
-        
-        /* Benefits Grid Styles */
-        .benefits-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        .benefit-card {
-            background: #fff;
-            border: 1px solid rgba(139, 79, 247, 0.1);
-            border-radius: 20px;
-            padding: 2rem;
-            text-align: center;
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .benefit-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(135deg, #8b4ff7 0%, #a855f7 100%);
-            transform: scaleX(0);
-            transition: transform 0.4s ease;
-        }
-        
-        .benefit-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(139, 79, 247, 0.15);
-            border-color: rgba(139, 79, 247, 0.3);
-        }
-        
-        .benefit-card:hover::before {
-            transform: scaleX(1);
-        }
-        
-        .benefit-icon {
-            width: 80px;
-            height: 80px;
-            margin: 0 auto 1.5rem;
-            background: linear-gradient(135deg, rgba(139, 79, 247, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #8b4ff7;
-            transition: all 0.4s ease;
-        }
-        
-        .benefit-card:hover .benefit-icon {
-            background: linear-gradient(135deg, #8b4ff7 0%, #a855f7 100%);
-            color: white;
-            transform: scale(1.1);
-        }
-        
-        .benefit-title {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: #222;
-            margin-bottom: 1rem;
-            font-family: Inter Tight, sans-serif;
-        }
-        
-        .benefit-description {
-            color: #666;
-            line-height: 1.6;
-            margin-bottom: 1.5rem;
-            font-size: 0.95rem;
-        }
-        
-        .benefit-highlight {
-            background: linear-gradient(135deg, #8b4ff7 0%, #a855f7 100%);
-            color: white;
-            padding: 0.5rem 1rem;
-            border-radius: 25px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            display: inline-block;
-        }
-        
-        /* CTA Section Styles */
-        .cta-section {
-            position: relative;
-            padding: 6rem 0;
-            overflow: hidden;
-        }
-        
-        .cta-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            position: relative;
-            z-index: 2;
-        }
-        
-        .cta-background {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-            border-radius: 30px;
-            overflow: hidden;
-        }
-        
-        .cta-gradient-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(135deg, rgba(139, 79, 247, 0.1) 0%, rgba(168, 85, 247, 0.05) 100%);
-        }
-        
-        .cta-pattern {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: radial-gradient(circle at 25% 25%, rgba(139, 79, 247, 0.1) 0%, transparent 50%),
-                              radial-gradient(circle at 75% 75%, rgba(168, 85, 247, 0.1) 0%, transparent 50%);
-            opacity: 0.3;
-        }
-        
-        .cta-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-            position: relative;
-            z-index: 3;
-        }
-        
-        .cta-badge {
-            background: linear-gradient(135deg, #8b4ff7 0%, #a855f7 100%);
-            color: white;
-            padding: 0.5rem 1.5rem;
-            border-radius: 25px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            display: inline-block;
-            margin-bottom: 1.5rem;
-        }
-        
-        .cta-headline {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: white;
-            margin-bottom: 1.5rem;
-            line-height: 1.2;
-            font-family: Inter Tight, sans-serif;
-        }
-        
-        .cta-description {
-            color: rgba(255, 255, 255, 0.9);
-            font-size: 1.1rem;
-            line-height: 1.6;
-            margin-bottom: 2rem;
-        }
-        
-        .cta-features {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            margin-bottom: 2.5rem;
-        }
-        
-        .cta-feature {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            color: rgba(255, 255, 255, 0.9);
-            font-size: 1rem;
-        }
-        
-        .feature-icon {
-            font-size: 1.5rem;
-            width: 40px;
-            height: 40px;
-            background: rgba(139, 79, 247, 0.2);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .cta-buttons {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-        
-        .cta-primary-btn {
-            background: linear-gradient(135deg, #8b4ff7 0%, #a855f7 100%);
-            color: white;
-            padding: 1rem 2rem;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: all 0.3s ease;
-            border: none;
-            font-size: 1rem;
-        }
-        
-        .cta-primary-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(139, 79, 247, 0.4);
-        }
-        
-        .cta-secondary-btn {
-            background: rgba(255, 255, 255, 0.1);
-            color: white;
-            padding: 1rem 2rem;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: 600;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            transition: all 0.3s ease;
-            font-size: 1rem;
-        }
-        
-        .cta-secondary-btn:hover {
-            background: rgba(255, 255, 255, 0.2);
-            transform: translateY(-2px);
-        }
-        
-        .cta-visual {
-            position: relative;
-        }
-        
-        .cta-image-container {
-            position: relative;
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-        }
-        
-        .cta-image {
-            width: 100%;
-            height: 400px;
-            object-fit: cover;
-            transition: transform 0.4s ease;
-        }
-        
-        .cta-image-container:hover .cta-image {
-            transform: scale(1.05);
-        }
-        
-        .cta-image-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(135deg, rgba(139, 79, 247, 0.2) 0%, rgba(168, 85, 247, 0.1) 100%);
-        }
-        
-        .floating-elements {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            pointer-events: none;
-        }
-        
-        .floating-card {
-            position: absolute;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 15px;
-            padding: 1rem;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            animation: float 3s ease-in-out infinite;
-            animation-delay: var(--delay);
-        }
-        
-        .floating-card:nth-child(1) {
-            top: 10%;
-            left: -10%;
-        }
-        
-        .floating-card:nth-child(2) {
-            top: 50%;
-            right: -10%;
-        }
-        
-        .floating-card:nth-child(3) {
-            bottom: 10%;
-            left: 20%;
-        }
-        
-        .card-icon {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-        }
-        
-        .card-text {
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: #333;
-            text-align: center;
-        }
-        
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-        }
-        
-        /* Responsive Design for Benefits and CTA */
-        @media (max-width: 1024px) {
-            .benefits-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 1.5rem;
-            }
-            
-            .cta-content {
-                grid-template-columns: 1fr;
-                gap: 3rem;
-                text-align: center;
-            }
-            
-            .cta-headline {
-                font-size: 2rem;
-            }
-        }
-        
-        @media (max-width: 768px) {
-            .benefits-grid {
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
-            }
-            
-            .benefit-card {
-                padding: 1.5rem;
-            }
-            
-            .cta-container {
-                padding: 0 1rem;
-            }
-            
-            .cta-headline {
-                font-size: 1.75rem;
-            }
-            
-            .cta-buttons {
-                justify-content: center;
-            }
-            
-            .floating-card {
-                display: none;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .benefit-card {
-                padding: 1.25rem;
-            }
-            
-            .benefit-icon {
-                width: 60px;
-                height: 60px;
-                margin-bottom: 1rem;
-            }
-            
-            .benefit-title {
-                font-size: 1.1rem;
-            }
-            
-            .cta-headline {
-                font-size: 1.5rem;
-            }
-            
-            .cta-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            .cta-primary-btn,
-            .cta-secondary-btn {
-                width: 100%;
-                max-width: 250px;
-                justify-content: center;
-            }
-        }
-    </style>
+<!-- @head -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ECECEA">
+<link rel="icon" href="/images/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/images/bsh-technologies.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/css/cumulus.css">
+<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="9c88c47e-a219-4bbd-a129-ab164c18cbc1" data-blockingmode="auto" type="text/javascript"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3JRYFK6W1K"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3JRYFK6W1K');</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MRX395N');</script>
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="Xnj3UYSo1lJU5yuMIW7O4g" async></script>
+<script src="/js/cumulus.js" defer></script>
+<!-- /@head -->
+<title>Careers at BSH Technologies - Join Our Team</title>
+<meta name="description" content="Explore career opportunities at BSH Technologies. Join our mission to empower communities through technology. See open positions and apply now!">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://bshtechnologies.in/career">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="BSH Technologies">
+<meta property="og:title" content="Careers at BSH Technologies - Join Our Team">
+<meta property="og:description" content="Join our mission to empower communities through technology. Remote-first internships with mentorship and real projects for non-profits.">
+<meta property="og:url" content="https://bshtechnologies.in/career">
+<meta property="og:image" content="https://bshtechnologies.in/images/frame-201000003775.avif">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@BSHTechnologies">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bshtechnologies.in/"},
+    {"@type": "ListItem", "position": 2, "name": "Careers", "item": "https://bshtechnologies.in/career"}
+  ]
+}
+</script>
+<style>
+  /* page-local: role cards, perk cards */
+  .role{display:flex;flex-direction:column;gap:14px;min-height:300px}
+  .role-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .role .h4 a{transition:color var(--d-tip) ease}
+  .role .h4 a:hover{color:var(--brand)}
+  .role-sum{color:var(--ink-2);font-size:15px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .role-meta{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--ink-2)}
+  .role-meta li{display:inline-flex;align-items:center;gap:6px}
+  .role-meta svg{width:15px;height:15px;color:var(--ink)}
+  .role-more summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-size:14px;font-weight:600;border-radius:8px}
+  .role-more summary::-webkit-details-marker{display:none}
+  .role-more summary svg{width:15px;height:15px;transition:transform var(--d-menu) var(--ease-out)}
+  .role-more[open] summary svg{transform:rotate(180deg)}
+  .role-more .checks{margin-top:14px}
+  .role-more .checks li{font-size:14px}
+  .role-foot{margin-top:auto;padding-top:6px}
+  .roles-empty .h3{color:var(--ink);margin-bottom:10px}
+  .roles-empty p{max-width:52ch;margin:0 auto 24px}
+  .roles-empty .cta-row{justify-content:center}
+  .perk{display:flex;flex-direction:column;gap:14px;min-height:250px}
+  .perk-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .perk p{color:var(--ink-2);font-size:15px}
+  .perk .h4{margin-top:auto}
+  .final .meta-row{justify-content:center;margin:0 0 32px}
+</style>
 </head>
-<body class="global-body">
-<div data-include="header"></div>
+<body>
+<!-- @header -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap site-head">
+  <nav class="nav" aria-label="Main navigation">
+    <a class="logo" href="/" aria-label="BSH Technologies home"><img src="/images/bsh-logo.png" alt="BSH Technologies" width="136" height="34"></a>
+    <ul class="nav-links">
+      <li>
+        <button type="button" data-menu aria-expanded="false" aria-controls="menu-services">Services
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <ul class="menu" id="menu-services">
+          <li><a href="/services/it-support"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span><span>IT Support<small>24/7 remote help desk</small></span></a></li>
+          <li><a href="/services/cybersecurity"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg></span><span>Cybersecurity<small>Protect data and accounts</small></span></a></li>
+          <li><a href="/services/cloud-services"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.5A3.8 3.8 0 0 1 17.5 18z"/></svg></span><span>Cloud Services<small>Microsoft 365, storage, migration</small></span></a></li>
+          <li><a href="/services/network-management"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8" fill="currentColor"/></svg></span><span>Network Management<small>Wi-Fi, firewalls, monitoring</small></span></a></li>
+          <li><a href="/services/disaster-recovery"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></span><span>Disaster Recovery<small>Backups you can restore</small></span></a></li>
+        </ul>
+      </li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/wall-of-love">Wall of Love</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/career">Careers</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="btn btn-soft btn-sm" href="/contact">Contact us</a>
+      <a class="btn btn-brand btn-sm" href="/pricing">Get quote</a>
+      <button class="burger" type="button" data-menu aria-expanded="false" aria-controls="mobile-sheet" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+    <div class="mobile-sheet" id="mobile-sheet">
+      <span class="label">Services</span>
+      <div class="sub">
+        <a href="/services/it-support">IT Support</a>
+        <a href="/services/cybersecurity">Cybersecurity</a>
+        <a href="/services/cloud-services">Cloud Services</a>
+        <a href="/services/network-management">Network Management</a>
+        <a href="/services/disaster-recovery">Disaster Recovery</a>
+      </div>
+      <a href="/about">About</a>
+      <a href="/wall-of-love">Wall of Love</a>
+      <a href="/blog">Blog</a>
+      <a href="/career">Careers</a>
+      <a href="/contact">Contact us</a>
+      <a class="btn btn-brand" href="/pricing">Get quote</a>
+    </div>
+  </nav>
+</header>
+<!-- /@header -->
 
-<div class="main-content">
-    <div class="hero">
-        <div class="hero-headline-div">
-            <div class="hero-headline-inner">
-                <div class="global-headline-div">
-                    <div class="max-width-50 is-hero">
-                        <h1 class="global-headline-l line-height-1-3 gradient-pricing">Careers at BSH Technologies</h1>
-                    </div>
-                    <div class="global-subline tm-2">
-                        <div class="max-width-25">
-                            <p class="copytext is-center-aligned">Join our mission to <span class="is-black">empower communities through technology</span>. We’re looking for passionate, creative, and driven people to help us make a difference.</p>
-                        </div>
-                    </div>
-                    <div class="global-btn-div tm-2 has-shadow">
-                        <a href="#open-positions" class="primary-btn is-black w-inline-block">
-                            <div class="btn-txt-container">
-                                <div class="btn-txt is-white">View Open Positions</div>
-                                <div class="btn-txt is-white">View Open Positions</div>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
+<main id="main">
+  <section class="wrap page-hero" aria-labelledby="careers-h">
+    <div class="rise" data-once>
+      <nav aria-label="Breadcrumb">
+        <ol class="crumbs">
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Careers</li>
+        </ol>
+      </nav>
+      <h1 class="display" id="careers-h"><span class="hl">Careers</span> at BSH Technologies</h1>
+      <p class="lede">Join our mission to empower communities through technology. We're looking for passionate, creative, and driven people to help us make a difference.</p>
+      <div class="cta-row">
+        <a class="btn btn-brand" href="#open-positions">View open positions
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        <a class="btn btn-soft" href="/internship-application">Apply now</a>
+      </div>
+      <div class="meta-row" style="margin-top:36px">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Remote-first</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M1 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8"/></svg>Expert mentorship</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg>Work for non-profits</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="open-positions" aria-labelledby="roles-h">
+    <div class="sec-head rise" data-once>
+      <div>
+        <span class="label">Open positions</span>
+        <h2 class="h2" id="roles-h">Find your role.</h2>
+      </div>
+      <p class="lede">We're always looking for talented individuals to join our growing team. Explore our current openings below.</p>
     </div>
 
-    <div class="default-section overflow-set-to-none" id="open-positions">
-        <div class="global-wrapper vp-7">
-            <div class="global-headline-div">
-                <h2 class="global-headline-m">Open Positions</h2>
-                <div class="global-subline tm-1-5">
-                    <p class="copytext is-center-aligned">We're always looking for talented individuals to join our growing team. Explore our current openings below.</p>
-                </div>
-            </div>
-            <div class="positions-grid" style="margin-top: 3rem;">
-                <div class="position-card">
-                    <div class="position-card-header" onclick="togglePosition(this)">
-                        <div class="position-card-title">
-                            <h3 class="global-headline-xs">Internship: Python Backend Developer</h3>
-                            <div class="position-badge">Remote</div>
-                        </div>
-                        <div class="position-card-toggle">
-                            <svg class="toggle-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                <path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="position-card-content">
-                        <p class="copytext">Are you a third-year student passionate about backend development? Join us as a Python Backend Developer intern and work on real-world APIs, automation, and scalable backend systems with mentorship from experienced engineers.</p>
-                        <div class="position-details">
-                            <div class="detail-item">
-                                <strong>Role:</strong> Python Backend Developer
-                            </div>
-                            <div class="detail-item">
-                                <strong>Eligibility:</strong> Third-year students (B.Tech/B.E./MCA/BCA or similar)
-                            </div>
-                            <div class="detail-item">
-                                <strong>Skills:</strong> Python, Django/Flask, REST APIs, SQL, Git
-                            </div>
-                            <div class="detail-item">
-                                <strong>Location:</strong> Remote (India)
-                            </div>
-                            <div class="detail-item">
-                                <strong>Duration:</strong> 2-6 months
-                            </div>
-                        </div>
-                        <div class="global-btn-div tm-2">
-                            <a href="/internship-application.html" class="primary-btn is-black w-inline-block">
-                                <div class="btn-txt-container">
-                                    <div class="btn-txt is-white">Apply Now</div>
-                                    <div class="btn-txt is-white">Apply Now</div>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="position-card">
-                    <div class="position-card-header" onclick="togglePosition(this)">
-                        <div class="position-card-title">
-                            <h3 class="global-headline-xs">Internship: React Native Developer</h3>
-                            <div class="position-badge">Remote/Hybrid</div>
-                        </div>
-                        <div class="position-card-toggle">
-                            <svg class="toggle-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                <path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="position-card-content">
-                        <p class="copytext">Join BSH Technologies as a React Native Developer Intern and build high-quality cross-platform mobile apps for iOS and Android. Work with modern tooling, integrate REST APIs (FastAPI backend), and ship performant features that delight users.</p>
-                        <div class="position-details">
-                            <div class="detail-item">
-                                <strong>Position:</strong> React Native Developer Intern
-                            </div>
-                            <div class="detail-item">
-                                <strong>Company:</strong> BSH Technologies
-                            </div>
-                            <div class="detail-item">
-                                <strong>Location:</strong> India (Remote/Hybrid)
-                            </div>
-                            <div class="detail-item">
-                                <strong>Duration:</strong> 3–6 months (FT conversion possible)
-                            </div>
-                            <div class="detail-item">
-                                <strong>Required:</strong> Final or pre-final year; React Native, JavaScript (ES6+)/TypeScript basics, React Hooks, REST APIs, Git, state management (Redux/Context/Zustand)
-                            </div>
-                            <div class="detail-item">
-                                <strong>Preferred:</strong> TypeScript, native modules basics, FastAPI awareness, testing (Jest/RTL), CI/CD (App Center/Fastlane), app store/play store familiarity
-                            </div>
-                            <div class="detail-item">
-                                <strong>Tech:</strong> React Native, JavaScript/TypeScript, FastAPI, Redux/Context/Zustand, Expo/CLI
-                            </div>
-                            <div class="detail-item">
-                                <strong>What you'll do:</strong> Build reusable mobile components, integrate REST APIs, optimize app performance and UX, implement navigation and offline patterns, join reviews and stand-ups
-                            </div>
-                        </div>
-                        <div class="global-btn-div tm-2">
-                            <a href="/internship-application.html" class="primary-btn is-black w-inline-block">
-                                <div class="btn-txt-container">
-                                    <div class="btn-txt is-white">Apply Now</div>
-                                    <div class="btn-txt is-white">Apply Now</div>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                </div>
+    <p class="sr-only" id="roles-status" role="status" aria-live="polite"></p>
 
-                <div class="position-card">
-                    <div class="position-card-header" onclick="togglePosition(this)">
-                        <div class="position-card-title">
-                            <h3 class="global-headline-xs">Internship: Full Stack Developer</h3>
-                            <div class="position-badge">Remote</div>
-                        </div>
-                        <div class="position-card-toggle">
-                            <svg class="toggle-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                <path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </div>
-                    </div>
-                    <div class="position-card-content">
-                        <p class="copytext">Are you a third-year student who loves both backend and frontend? As a Full Stack Developer intern, you'll build end-to-end features, work with modern frameworks, and contribute to impactful projects for nonprofits and social good.</p>
-                        <div class="position-details">
-                            <div class="detail-item">
-                                <strong>Role:</strong> Full Stack Developer
-                            </div>
-                            <div class="detail-item">
-                                <strong>Eligibility:</strong> Third-year students (B.Tech/B.E./MCA/BCA or similar)
-                            </div>
-                            <div class="detail-item">
-                                <strong>Skills:</strong> Python, Django/Flask, React/JS, REST APIs, SQL, Git
-                            </div>
-                            <div class="detail-item">
-                                <strong>Location:</strong> Remote (India)
-                            </div>
-                            <div class="detail-item">
-                                <strong>Duration:</strong> 2-6 months
-                            </div>
-                        </div>
-                        <div class="global-btn-div tm-2">
-                            <a href="/internship-application.html" class="primary-btn is-black w-inline-block">
-                                <div class="btn-txt-container">
-                                    <div class="btn-txt is-white">Apply Now</div>
-                                    <div class="btn-txt is-white">Apply Now</div>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Add more positions here as needed -->
-            </div>
-        </div>
+    <!-- Standing internship roles. Shown when the CMS has no live listings
+         (original behaviour), and to visitors without JavaScript. -->
+    <div class="grid-3" id="roles" aria-busy="false">
+      <article class="card role" data-standing>
+        <div class="role-tags"><span class="pill">Internship</span><span class="pill">Remote</span></div>
+        <h3 class="h4">Python Backend Developer</h3>
+        <p class="role-sum">Are you a third-year student passionate about backend development? Join us as a Python Backend Developer intern and work on real-world APIs, automation, and scalable backend systems with mentorship from experienced engineers.</p>
+        <ul class="role-meta">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Remote (India)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2-6 months</li>
+        </ul>
+        <details class="role-more">
+          <summary>Role details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <ul class="checks">
+            <li><span><b>Role:</b> Python Backend Developer</span></li>
+            <li><span><b>Eligibility:</b> Third-year students (B.Tech/B.E./MCA/BCA or similar)</span></li>
+            <li><span><b>Skills:</b> Python, Django/Flask, REST APIs, SQL, Git</span></li>
+            <li><span><b>Location:</b> Remote (India)</span></li>
+            <li><span><b>Duration:</b> 2-6 months</span></li>
+          </ul>
+        </details>
+        <div class="role-foot"><a class="btn btn-brand btn-sm" href="/internship-application">Apply now</a></div>
+      </article>
+
+      <article class="card role" data-standing>
+        <div class="role-tags"><span class="pill">Internship</span><span class="pill">Remote/Hybrid</span></div>
+        <h3 class="h4">React Native Developer</h3>
+        <p class="role-sum">Join BSH Technologies as a React Native Developer Intern and build high-quality cross-platform mobile apps for iOS and Android. Work with modern tooling, integrate REST APIs (FastAPI backend), and ship performant features that delight users.</p>
+        <ul class="role-meta">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>India (Remote/Hybrid)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3–6 months</li>
+        </ul>
+        <details class="role-more">
+          <summary>Role details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <ul class="checks">
+            <li><span><b>Position:</b> React Native Developer Intern</span></li>
+            <li><span><b>Company:</b> BSH Technologies</span></li>
+            <li><span><b>Location:</b> India (Remote/Hybrid)</span></li>
+            <li><span><b>Duration:</b> 3–6 months (FT conversion possible)</span></li>
+            <li><span><b>Required:</b> Final or pre-final year; React Native, JavaScript (ES6+)/TypeScript basics, React Hooks, REST APIs, Git, state management (Redux/Context/Zustand)</span></li>
+            <li><span><b>Preferred:</b> TypeScript, native modules basics, FastAPI awareness, testing (Jest/RTL), CI/CD (App Center/Fastlane), app store/play store familiarity</span></li>
+            <li><span><b>Tech:</b> React Native, JavaScript/TypeScript, FastAPI, Redux/Context/Zustand, Expo/CLI</span></li>
+            <li><span><b>What you'll do:</b> Build reusable mobile components, integrate REST APIs, optimize app performance and UX, implement navigation and offline patterns, join reviews and stand-ups</span></li>
+          </ul>
+        </details>
+        <div class="role-foot"><a class="btn btn-brand btn-sm" href="/internship-application">Apply now</a></div>
+      </article>
+
+      <article class="card role" data-standing>
+        <div class="role-tags"><span class="pill">Internship</span><span class="pill">Remote</span></div>
+        <h3 class="h4">Full Stack Developer</h3>
+        <p class="role-sum">Are you a third-year student who loves both backend and frontend? As a Full Stack Developer intern, you'll build end-to-end features, work with modern frameworks, and contribute to impactful projects for nonprofits and social good.</p>
+        <ul class="role-meta">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Remote (India)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2-6 months</li>
+        </ul>
+        <details class="role-more">
+          <summary>Role details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <ul class="checks">
+            <li><span><b>Role:</b> Full Stack Developer</span></li>
+            <li><span><b>Eligibility:</b> Third-year students (B.Tech/B.E./MCA/BCA or similar)</span></li>
+            <li><span><b>Skills:</b> Python, Django/Flask, React/JS, REST APIs, SQL, Git</span></li>
+            <li><span><b>Location:</b> Remote (India)</span></li>
+            <li><span><b>Duration:</b> 2-6 months</span></li>
+          </ul>
+        </details>
+        <div class="role-foot"><a class="btn btn-brand btn-sm" href="/internship-application">Apply now</a></div>
+      </article>
     </div>
+  </section>
 
-    <div class="default-section">
-        <div class="global-wrapper vp-7">
-            <div class="global-headline-div">
-                <h2 class="global-headline-m">Why Work With Us?</h2>
-                <div class="global-subline tm-1-5">
-                    <p class="copytext is-center-aligned">At BSH Technologies, you'll be part of a mission-driven team, enjoy flexible remote work, and have opportunities to grow your skills and career. We value innovation, collaboration, and making a positive impact.</p>
-                </div>
-            </div>
-            <div class="benefits-grid" style="margin-top: 3rem;">
-                <div class="benefit-card" data-benefit="remote">
-                    <div class="benefit-icon">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
-                            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </div>
-                    <h3 class="benefit-title">Remote-First Culture</h3>
-                    <p class="benefit-description">Work from anywhere with our flexible remote-first approach. Balance work and life on your terms.</p>
-                    <div class="benefit-highlight">Flexible Hours</div>
-                </div>
-                
-                <div class="benefit-card" data-benefit="mentorship">
-                    <div class="benefit-icon">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
-                            <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
-                            <path d="M23 21V19C22.9993 18.1137 22.7044 17.2528 22.1614 16.5523C21.6184 15.8519 20.8581 15.3516 20 15.13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M16 3.13C16.8604 3.35031 17.623 3.85071 18.1676 4.55232C18.7122 5.25392 19.0078 6.11683 19.0078 7.005C19.0078 7.89317 18.7122 8.75608 18.1676 9.45768C17.623 10.1593 16.8604 10.6597 16 10.88" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </div>
-                    <h3 class="benefit-title">Expert Mentorship</h3>
-                    <p class="benefit-description">Learn from experienced professionals who guide your growth and help you reach your full potential.</p>
-                    <div class="benefit-highlight">1-on-1 Guidance</div>
-                </div>
-                
-                <div class="benefit-card" data-benefit="growth">
-                    <div class="benefit-icon">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
-                            <path d="M9 22V12L15 7V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M22 12H18L15 21L9 3L6 12H2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </div>
-                    <h3 class="benefit-title">Career Growth</h3>
-                    <p class="benefit-description">Clear path to full-time roles with opportunities to advance and take on leadership positions.</p>
-                    <div class="benefit-highlight">Fast-Track Path</div>
-                </div>
-                
-                <div class="benefit-card" data-benefit="diversity">
-                    <div class="benefit-icon">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
-                            <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
-                            <path d="M23 21V19C22.9993 18.1137 22.7044 17.2528 22.1614 16.5523C21.6184 15.8519 20.8581 15.3516 20 15.13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M16 3.13C16.8604 3.35031 17.623 3.85071 18.1676 4.55232C18.7122 5.25392 19.0078 6.11683 19.0078 7.005C19.0078 7.89317 18.7122 8.75608 18.1676 9.45768C17.623 10.1593 16.8604 10.6597 16 10.88" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </div>
-                    <h3 class="benefit-title">Inclusive Team</h3>
-                    <p class="benefit-description">Join a diverse, welcoming team where every voice matters and collaboration drives innovation.</p>
-                    <div class="benefit-highlight">Diverse Culture</div>
-                </div>
-                
-                <div class="benefit-card" data-benefit="impact">
-                    <div class="benefit-icon">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
-                            <path d="M12 2L3 9H21L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M5 9V20C5 20.5304 5.21071 21.0391 5.58579 21.4142C5.96086 21.7893 6.46957 22 7 22H17C17.5304 22 18.0391 21.7893 18.4142 21.4142C18.7893 21.0391 19 20.5304 19 20V9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M9 22V12H15V22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </div>
-                    <h3 class="benefit-title">Social Impact</h3>
-                    <p class="benefit-description">Work on meaningful projects that help nonprofits and create positive change in communities.</p>
-                    <div class="benefit-highlight">Purpose-Driven</div>
-                </div>
-                
-                <div class="benefit-card" data-benefit="learning">
-                    <div class="benefit-icon">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
-                            <path d="M2 3H6A2 2 0 0 1 8 5V19A2 2 0 0 1 6 21H2V3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M16 3H20A2 2 0 0 1 22 5V19A2 2 0 0 1 20 21H16V3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M9 7H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M9 11H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M9 15H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </div>
-                    <h3 class="benefit-title">Continuous Learning</h3>
-                    <p class="benefit-description">Access to latest technologies, training programs, and skill development opportunities.</p>
-                    <div class="benefit-highlight">Always Growing</div>
-                </div>
-            </div>
-        </div>
+  <section class="wrap sec" aria-labelledby="why-h">
+    <div class="sec-head rise" data-once>
+      <div>
+        <span class="label">Why work with us?</span>
+        <h2 class="h2" id="why-h">Grow your skills on work that matters.</h2>
+      </div>
+      <p class="lede">At BSH Technologies, you'll be part of a mission-driven team, enjoy flexible remote work, and have opportunities to grow your skills and career. We value innovation, collaboration, and making a positive impact.</p>
     </div>
-
-    <div class="cta-section">
-        <div class="cta-container">
-            <div class="cta-background">
-                <div class="cta-gradient-overlay"></div>
-                <div class="cta-pattern"></div>
-            </div>
-            <div class="cta-content">
-                <div class="cta-text-section">
-                    <div class="cta-badge">Join Our Team</div>
-                    <h2 class="cta-headline">Ready to Make an Impact?</h2>
-                    <p class="cta-description">Take the first step towards an exciting career where you'll work on meaningful projects, learn from experts, and grow with a purpose-driven team.</p>
-                    <div class="cta-features">
-                        <div class="cta-feature">
-                            <div class="feature-icon">🚀</div>
-                            <span>Fast Application Process</span>
-                        </div>
-                        <div class="cta-feature">
-                            <div class="feature-icon">💼</div>
-                            <span>Remote Opportunities</span>
-                        </div>
-                        <div class="cta-feature">
-                            <div class="feature-icon">🎯</div>
-                            <span>Immediate Start</span>
-                        </div>
-                    </div>
-                    <div class="cta-buttons">
-                        <a href="/internship-application.html" class="cta-primary-btn">
-                            <span>Apply Now</span>
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </a>
-                        <a href="#open-positions" class="cta-secondary-btn">
-                            <span>View Positions</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="cta-visual">
-                    <div class="cta-image-container">
-                        <img src="images/meeting-summaries-visual.avif" alt="Join BSH Technologies Team" class="cta-image"/>
-                        <div class="cta-image-overlay"></div>
-                    </div>
-                    <div class="floating-elements">
-                        <div class="floating-card" style="--delay: 0s">
-                            <div class="card-icon">💻</div>
-                            <div class="card-text">Remote Work</div>
-                        </div>
-                        <div class="floating-card" style="--delay: 1s">
-                            <div class="card-icon">🎓</div>
-                            <div class="card-text">Learn & Grow</div>
-                        </div>
-                        <div class="floating-card" style="--delay: 2s">
-                            <div class="card-icon">🌟</div>
-                            <div class="card-text">Make Impact</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <div class="grid-3">
+      <article class="card perk rise" data-once>
+        <div class="perk-top">
+          <span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span>
+          <span class="pill">Flexible hours</span>
         </div>
+        <p>Work from anywhere with our flexible remote-first approach. Balance work and life on your terms.</p>
+        <h3 class="h4">Remote-first culture</h3>
+      </article>
+      <article class="card perk rise" style="--d:1" data-once>
+        <div class="perk-top">
+          <span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M1 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+          <span class="pill">1-on-1 guidance</span>
+        </div>
+        <p>Learn from experienced professionals who guide your growth and help you reach your full potential.</p>
+        <h3 class="h4">Expert mentorship</h3>
+      </article>
+      <article class="card perk rise" style="--d:2" data-once>
+        <div class="perk-top">
+          <span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span>
+          <span class="pill">Fast-track path</span>
+        </div>
+        <p>Clear path to full-time roles with opportunities to advance and take on leadership positions.</p>
+        <h3 class="h4">Career growth</h3>
+      </article>
+      <article class="card perk rise" data-once>
+        <div class="perk-top">
+          <span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20v-1a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v1M14 15h4a4 4 0 0 1 4 4v1"/></svg></span>
+          <span class="pill">Diverse culture</span>
+        </div>
+        <p>Join a diverse, welcoming team where every voice matters and collaboration drives innovation.</p>
+        <h3 class="h4">Inclusive team</h3>
+      </article>
+      <article class="card perk rise" style="--d:1" data-once>
+        <div class="perk-top">
+          <span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg></span>
+          <span class="pill">Purpose-driven</span>
+        </div>
+        <p>Work on meaningful projects that help nonprofits and create positive change in communities.</p>
+        <h3 class="h4">Social impact</h3>
+      </article>
+      <article class="card perk rise" style="--d:2" data-once>
+        <div class="perk-top">
+          <span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span>
+          <span class="pill">Always growing</span>
+        </div>
+        <p>Access to latest technologies, training programs, and skill development opportunities.</p>
+        <h3 class="h4">Continuous learning</h3>
+      </article>
     </div>
-</div>
+  </section>
 
-<div data-include="footer"></div>
-<script src="js/includes.js" type="text/javascript"></script>
-<script src="js/sanity-client-browser.js" type="text/javascript"></script>
-<script src="js/jquery.js?site=66b0861f12450487094f1c99" type="text/javascript"></script>
-<script src="js/webflow.schunk.57d5559d2f0cd9f8.js" type="text/javascript"></script>
-<script src="js/webflow.schunk.b925c4c580b79a44.js" type="text/javascript"></script>
-<script src="js/webflow-script-1.js" type="text/javascript"></script>
+  <section class="wrap" aria-labelledby="cta-h">
+    <div class="card final rise" data-once>
+      <span class="label">Join our team</span>
+      <h2 class="h2" id="cta-h">Ready to make an impact?</h2>
+      <p class="lede">Take the first step towards an exciting career where you'll work on meaningful projects, learn from experts, and grow with a purpose-driven team.</p>
+      <div class="meta-row">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Fast application process</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Remote opportunities</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Immediate start</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-brand" href="/internship-application">Apply now
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-soft" href="#open-positions">View positions</a>
+      </div>
+    </div>
+  </section>
+</main>
 
+<!-- @footer -->
+<footer class="wrap site-foot">
+  <div class="card foot-card">
+    <div class="foot-brand">
+      <img src="/images/bsh-logo.png" alt="BSH Technologies" width="136" height="34" loading="lazy">
+      <p>Empowering communities through technology since 2020. Affordable managed IT for non-profits across India.</p>
+    </div>
+    <nav aria-labelledby="f-services">
+      <h2 id="f-services">Services</h2>
+      <ul>
+        <li><a href="/services/it-support">IT Support</a></li>
+        <li><a href="/services/cybersecurity">Cybersecurity</a></li>
+        <li><a href="/services/cloud-services">Cloud Services</a></li>
+        <li><a href="/services/network-management">Network Management</a></li>
+        <li><a href="/services/disaster-recovery">Disaster Recovery</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="f-company">
+      <h2 id="f-company">Company</h2>
+      <ul>
+        <li><a href="/about">About</a></li>
+        <li><a href="/wall-of-love">Wall of Love</a></li>
+        <li><a href="/blog">Blog</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/career">Careers</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:info@bshtechnologies.in">info@bshtechnologies.in</a></li>
+        <li><a href="tel:+917356992173">+91 73569 92173</a></li>
+        <li><a href="/contact">Contact form</a></li>
+        <li><a href="https://bshtech.net">Global portfolio</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-base">
+    <span>© <span data-year>2026</span> BSH Technologies. All rights reserved.</span>
+    <span>MSP in <a href="/msp/bangalore">Bangalore</a> · <a href="/msp/mumbai">Mumbai</a> · <a href="/msp/delhi">Delhi</a> · <a href="/msp/chennai">Chennai</a> · <a href="/msp/pune">Pune</a></span>
+  </div>
+</footer>
+<!-- /@footer -->
+<script src="/js/sanity-client-browser.js"></script>
 <script>
-// Expandable Position Cards Functionality
-function togglePosition(header) {
-    const card = header.closest('.position-card');
-    const isExpanded = card.classList.contains('expanded');
-    
-    // Close all other cards
-    document.querySelectorAll('.position-card').forEach(otherCard => {
-        if (otherCard !== card) {
-            otherCard.classList.remove('expanded');
-        }
-    });
-    
-    // Toggle current card
-    if (isExpanded) {
-        card.classList.remove('expanded');
-    } else {
-        card.classList.add('expanded');
-    }
+/* Open roles: live listings from Sanity, rendered with DOM APIs only
+   (CMS text always goes through textContent, never innerHTML). */
+'use strict';
+
+// Original behaviour: when the CMS has no live listings (or can't be reached),
+// keep showing the standing internship roles written into the page.
+// Set to false to show the "no open roles" / error states instead.
+var SHOW_STANDING_ROLES_WHEN_EMPTY = true;
+var ROLES_SKELETON_COUNT = 3;
+var ROLES_APPLY_URL = '/internship-application';
+var ROLES_CONTACT_EMAIL = 'info@bshtechnologies.in';
+
+var rolesGrid = document.getElementById('roles');
+var rolesStatus = document.getElementById('roles-status');
+var standingRoles = [].slice.call(rolesGrid.querySelectorAll('[data-standing]'));
+
+// Static SVG markup only (constants, never CMS data)
+var ROLE_ICONS = {
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+};
+
+function h(tag, props, children) {
+  var node = document.createElement(tag);
+  Object.keys(props || {}).forEach(function (key) {
+    if (key === 'text') node.textContent = props[key];
+    else if (key === 'className') node.className = props[key];
+    else node.setAttribute(key, props[key]);
+  });
+  (children || []).forEach(function (child) { if (child) node.appendChild(child); });
+  return node;
 }
 
-// Initialize cards on page load
-document.addEventListener('DOMContentLoaded', function() {
-    // Add smooth scroll for anchor links
-    const anchorLinks = document.querySelectorAll('a[href^="#"]');
-    anchorLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            const targetId = this.getAttribute('href').substring(1);
-            const targetElement = document.getElementById(targetId);
-            
-            if (targetElement) {
-                e.preventDefault();
-                targetElement.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        });
-    });
-});
+function withIcon(node, iconName, position) {
+  node.insertAdjacentHTML(position || 'afterbegin', ROLE_ICONS[iconName]);
+  return node;
+}
+
+function jobHref(job) {
+  return '/job/' + encodeURIComponent(job.slug);
+}
+
+function buildRoleCard(job) {
+  var tags = h('div', { className: 'role-tags' }, [
+    job.jobTypeLabel ? h('span', { className: 'pill', text: job.jobTypeLabel }) : null,
+    job.location ? h('span', { className: 'pill', text: jobAPI.getLocationBadge(job.location) }) : null,
+    job.isFeatured ? h('span', { className: 'pill', text: 'Featured' }) : null
+  ]);
+
+  var title = h('h3', { className: 'h4' }, [
+    job.slug ? h('a', { href: jobHref(job), text: job.title }) : document.createTextNode(job.title)
+  ]);
+
+  var meta = h('ul', { className: 'role-meta' }, [
+    job.location ? withIcon(h('li', { text: job.location }), 'pin') : null,
+    job.duration ? withIcon(h('li', { text: job.duration }), 'clock') : null
+  ]);
+
+  var actions = h('div', { className: 'role-foot cta-row' }, [
+    job.slug ? h('a', { className: 'btn btn-soft btn-sm', href: jobHref(job), text: 'View details', 'aria-label': 'View details: ' + job.title }) : null,
+    h('a', { className: 'btn btn-brand btn-sm', href: ROLES_APPLY_URL, text: 'Apply now', 'aria-label': 'Apply now: ' + job.title })
+  ]);
+
+  return h('article', { className: 'card role' }, [
+    tags,
+    title,
+    job.description ? h('p', { className: 'role-sum', text: job.description }) : null,
+    meta.children.length ? meta : null,
+    actions
+  ]);
+}
+
+function buildEmptyState() {
+  var mail = h('a', { className: 'link', href: 'mailto:' + ROLES_CONTACT_EMAIL, text: ROLES_CONTACT_EMAIL });
+  var body = h('p', {}, [
+    document.createTextNode('We don’t have an opening that’s live right now. Send a general application to '),
+    mail,
+    document.createTextNode(' and we’ll be in touch when a role fits.')
+  ]);
+  return h('div', { className: 'empty roles-empty' }, [
+    h('h3', { className: 'h3', text: 'No open roles right now' }),
+    body,
+    h('div', { className: 'cta-row' }, [
+      h('a', { className: 'btn btn-brand', href: ROLES_APPLY_URL, text: 'Apply for an internship' }),
+      h('a', { className: 'btn btn-soft', href: 'mailto:' + ROLES_CONTACT_EMAIL, text: 'Email us' })
+    ])
+  ]);
+}
+
+function buildErrorState() {
+  var retry = h('button', { className: 'btn btn-soft', type: 'button', text: 'Try again' });
+  retry.addEventListener('click', loadOpenRoles);
+  return h('div', { className: 'empty roles-empty' }, [
+    h('h3', { className: 'h3', text: 'We couldn’t load our openings' }),
+    h('p', { text: 'Something went wrong on our side. Try again in a moment, or email ' + ROLES_CONTACT_EMAIL + ' and we’ll tell you what’s open.' }),
+    h('div', { className: 'cta-row' }, [
+      retry,
+      h('a', { className: 'btn btn-brand', href: ROLES_APPLY_URL, text: 'Apply for an internship' })
+    ])
+  ]);
+}
+
+function showRoles(nodes, message, asGrid) {
+  rolesGrid.className = asGrid ? 'grid-3' : '';
+  rolesGrid.replaceChildren.apply(rolesGrid, nodes);
+  rolesGrid.setAttribute('aria-busy', 'false');
+  rolesStatus.textContent = message;
+}
+
+function showSkeletons() {
+  var skeletons = [];
+  for (var i = 0; i < ROLES_SKELETON_COUNT; i++) {
+    skeletons.push(h('div', { className: 'skeleton', 'aria-hidden': 'true' }));
+  }
+  showRoles(skeletons, 'Loading open positions…', true);
+  rolesGrid.setAttribute('aria-busy', 'true');
+}
+
+function roleCountLabel(n) {
+  return n + (n === 1 ? ' open position' : ' open positions');
+}
+
+function showFallbackOr(stateNode) {
+  if (SHOW_STANDING_ROLES_WHEN_EMPTY && standingRoles.length) {
+    showRoles(standingRoles, roleCountLabel(standingRoles.length), true);
+    return;
+  }
+  showRoles([stateNode], stateNode.querySelector('h3').textContent, false);
+}
+
+async function loadOpenRoles() {
+  showSkeletons();
+  try {
+    var raw = await jobAPI.getAllActiveJobs();
+    var jobs = raw.map(jobAPI.formatJob).filter(function (job) { return job.title; });
+    if (!jobs.length) {
+      showFallbackOr(buildEmptyState());
+      return;
+    }
+    showRoles(jobs.map(buildRoleCard), roleCountLabel(jobs.length), true);
+  } catch (error) {
+    console.error('Could not load open positions from Sanity:', error);
+    showFallbackOr(buildErrorState());
+  }
+}
+
+loadOpenRoles();
 </script>
 </body>
-</html> 
+</html>
