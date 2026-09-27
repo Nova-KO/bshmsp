@@ -95,12 +95,14 @@
     els.forEach(function (e) { e.classList.add('run'); });
     return;
   }
+  /* threshold 0 + bottom inset: a ratio threshold never fires on elements
+     taller than the viewport divided by that ratio */
   var io = new IntersectionObserver(function (entries, obs) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
       e.target.classList.add('run');
       obs.unobserve(e.target);
     });
-  }, { threshold: 0.15 });
+  }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
   els.forEach(function (e) { io.observe(e); });
 })();
