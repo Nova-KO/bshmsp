@@ -134,9 +134,11 @@
      ============================================================ */
   var instant = function () { return calm || document.hidden; };
 
-  /* ---- Text Animate: split hero headings into words ---- */
+  /* ---- Text Animate: the page's opening and closing headings rise word by
+         word. Section headings stay still on purpose: the same entrance on
+         every section reads as template motion. ---- */
   var WORD_STAGGER_CAP = 10;
-  document.querySelectorAll('main > :first-child h1').forEach(function (h) {
+  document.querySelectorAll('main > :first-child h1, .final h2').forEach(function (h) {
     var i = 0;
     [].slice.call(h.childNodes).forEach(function (n) {
       if (n.nodeType === 1) {                       /* e.g. the .hl marker: one unit */
