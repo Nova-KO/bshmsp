@@ -18,7 +18,8 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3JRYFK6W1K');</script>
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MRX395N');</script>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="Xnj3UYSo1lJU5yuMIW7O4g" async></script>
-<script src="/js/cumulus.js" defer></script>
+<!-- cumulus.js sets no cookies; exempt it from Cookiebot auto-blocking so the page never waits on consent -->
+<script src="/js/cumulus.js" defer data-cookieconsent="ignore"></script>
 <!-- /@head -->
 <title>Page not found | BSH Technologies</title>
 <meta name="description" content="This page doesn't exist. Find IT support, cybersecurity, cloud and network services from BSH Technologies.">
@@ -30,12 +31,12 @@
   .lost .lede{margin-bottom:28px}
   .route{display:grid;gap:10px}
   .route a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--r-tile);background:var(--card-2);
-    box-shadow:var(--sh-well);font-weight:600;font-size:14.5px;transition:transform var(--d-press) var(--ease-out)}
+    box-shadow:var(--sh-well);font-weight:600;font-size:15px;transition:transform var(--d-press) var(--ease-out)}
   .route a:hover{transform:translateX(3px)}
-  .route a small{display:block;font-weight:400;font-size:12.5px;color:var(--ink-2)}
+  .route a small{display:block;font-weight:400;font-size:12px;color:var(--ink-2)}
   .route .icon-chip{width:34px;height:34px}
   .route .icon-chip svg{width:16px;height:16px}
-  .code{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-2)}
+  .code{font-family:var(--font-mono);font-size:12px;color:var(--ink-2)}
   @media(max-width:960px){.lost{grid-template-columns:1fr}}
 </style>
 </head>
@@ -91,7 +92,6 @@
 <main id="main">
   <section class="wrap lost" aria-labelledby="lost-h">
     <div class="rise" data-once>
-      <span class="pill">Error 404</span>
       <h1 class="display" id="lost-h">This page has gone offline.</h1>
       <p class="lede">The link may be old or mistyped. Everything else is still up and monitored. Try one of these, or tell us what you were looking for.</p>
       <div class="cta-row">
@@ -157,6 +157,6 @@
   </div>
 </footer>
 <!-- /@footer -->
-<script>document.getElementById('lost-path').textContent = location.pathname;</script>
+<script data-cookieconsent="ignore">document.getElementById('lost-path').textContent = location.pathname;</script>
 </body>
 </html>

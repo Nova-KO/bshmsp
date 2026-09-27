@@ -18,7 +18,8 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3JRYFK6W1K');</script>
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MRX395N');</script>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="Xnj3UYSo1lJU5yuMIW7O4g" async></script>
-<script src="/js/cumulus.js" defer></script>
+<!-- cumulus.js sets no cookies; exempt it from Cookiebot auto-blocking so the page never waits on consent -->
+<script src="/js/cumulus.js" defer data-cookieconsent="ignore"></script>
 <!-- /@head -->
 <title>Job Details | Careers at BSH Technologies</title>
 <meta name="description" content="Join our team at BSH Technologies. View job details and apply now.">
@@ -38,7 +39,7 @@
   /* page-local: role header, apply card, loading placeholders */
   .job-pills{display:flex;flex-wrap:wrap;gap:8px;min-height:30px}
   .job-pills .pill svg{width:14px;height:14px;color:var(--ink)}
-  .page-hero .display.is-pending{color:var(--ink-3)}
+  .page-hero .display.is-pending{color:var(--ink-2)}
   .page-hero .lede{margin:18px 0 0}
   .prose>h2:first-child{margin-top:0}
   .job-desc{white-space:pre-line}
@@ -184,8 +185,8 @@
   </div>
 </footer>
 <!-- /@footer -->
-<script src="/js/sanity-client-browser.js"></script>
-<script>
+<script src="/js/sanity-client-browser.js" data-cookieconsent="ignore"></script>
+<script data-cookieconsent="ignore">
 /* Job detail: one role from Sanity, rendered with DOM APIs only
    (CMS text always goes through textContent, never innerHTML). */
 'use strict';

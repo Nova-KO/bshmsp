@@ -18,7 +18,8 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3JRYFK6W1K');</script>
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MRX395N');</script>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="Xnj3UYSo1lJU5yuMIW7O4g" async></script>
-<script src="/js/cumulus.js" defer></script>
+<!-- cumulus.js sets no cookies; exempt it from Cookiebot auto-blocking so the page never waits on consent -->
+<script src="/js/cumulus.js" defer data-cookieconsent="ignore"></script>
 <!-- /@head -->
 <title>Careers at BSH Technologies - Join Our Team</title>
 <meta name="description" content="Explore career opportunities at BSH Technologies. Join our mission to empower communities through technology. See open positions and apply now!">
@@ -53,12 +54,12 @@
   .role-meta{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--ink-2)}
   .role-meta li{display:inline-flex;align-items:center;gap:6px}
   .role-meta svg{width:15px;height:15px;color:var(--ink)}
-  .role-more summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-size:14px;font-weight:600;border-radius:8px}
+  .role-more summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-size:13.5px;font-weight:600;border-radius:8px}
   .role-more summary::-webkit-details-marker{display:none}
   .role-more summary svg{width:15px;height:15px;transition:transform var(--d-menu) var(--ease-out)}
   .role-more[open] summary svg{transform:rotate(180deg)}
   .role-more .checks{margin-top:14px}
-  .role-more .checks li{font-size:14px}
+  .role-more .checks li{font-size:13.5px}
   .role-foot{margin-top:auto;padding-top:6px}
   .roles-empty .h3{color:var(--ink);margin-bottom:10px}
   .roles-empty p{max-width:52ch;margin:0 auto 24px}
@@ -146,7 +147,6 @@
   <section class="wrap sec" id="open-positions" aria-labelledby="roles-h">
     <div class="sec-head rise" data-once>
       <div>
-        <span class="label">Open positions</span>
         <h2 class="h2" id="roles-h">Find your role.</h2>
       </div>
       <p class="lede">We're always looking for talented individuals to join our growing team. Explore our current openings below.</p>
@@ -228,7 +228,6 @@
   <section class="wrap sec" aria-labelledby="why-h">
     <div class="sec-head rise" data-once>
       <div>
-        <span class="label">Why work with us?</span>
         <h2 class="h2" id="why-h">Grow your skills on work that matters.</h2>
       </div>
       <p class="lede">At BSH Technologies, you'll be part of a mission-driven team, enjoy flexible remote work, and have opportunities to grow your skills and career. We value innovation, collaboration, and making a positive impact.</p>
@@ -287,7 +286,6 @@
 
   <section class="wrap" aria-labelledby="cta-h">
     <div class="card final rise" data-once>
-      <span class="label">Join our team</span>
       <h2 class="h2" id="cta-h">Ready to make an impact?</h2>
       <p class="lede">Take the first step towards an exciting career where you'll work on meaningful projects, learn from experts, and grow with a purpose-driven team.</p>
       <div class="meta-row">
@@ -348,8 +346,8 @@
   </div>
 </footer>
 <!-- /@footer -->
-<script src="/js/sanity-client-browser.js"></script>
-<script>
+<script src="/js/sanity-client-browser.js" data-cookieconsent="ignore"></script>
+<script data-cookieconsent="ignore">
 /* Open roles: live listings from Sanity, rendered with DOM APIs only
    (CMS text always goes through textContent, never innerHTML). */
 'use strict';

@@ -18,7 +18,8 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3JRYFK6W1K');</script>
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MRX395N');</script>
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="Xnj3UYSo1lJU5yuMIW7O4g" async></script>
-<script src="/js/cumulus.js" defer></script>
+<!-- cumulus.js sets no cookies; exempt it from Cookiebot auto-blocking so the page never waits on consent -->
+<script src="/js/cumulus.js" defer data-cookieconsent="ignore"></script>
 <!-- /@head -->
 <title>Technology Insights &amp; Resources - BSH Technologies Blog</title>
 <meta name="description" content="Latest insights on technology solutions for nonprofits and organizations. Curated by the BSH Technologies team.">
@@ -145,23 +146,23 @@
   /* page-local: blog listing */
   .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
   .post-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .post .meta span[aria-hidden]{color:var(--ink-3)}
+  .post .meta span[aria-hidden]{color:var(--ink-2)}
   .post:hover .h4,.post:hover .h3{color:var(--brand)}
   .post .h4,.post .h3{transition:color var(--d-tip) ease}
   .featured{grid-column:span 2;grid-row:span 2;min-height:420px;padding:clamp(24px,3vw,44px)}
   .featured .h3{margin-top:auto;font-size:clamp(28px,3vw,40px);max-width:18ch}
   .featured p{font-size:16.5px;max-width:52ch}
-  .featured .go{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:14.5px;font-weight:600;color:var(--brand)}
+  .featured .go{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:15px;font-weight:600;color:var(--brand)}
   .featured .go svg{width:16px;height:16px;transition:transform var(--d-tip) var(--ease-out)}
   .featured:hover .go svg{transform:translateX(3px)}
   @media(max-width:1000px){.posts{grid-template-columns:repeat(2,1fr)}.featured{grid-row:auto;min-height:340px}}
   @media(max-width:640px){.posts{grid-template-columns:1fr}.featured{grid-column:auto}}
   .mini-steps{list-style:none;margin:36px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;counter-reset:ms}
   .mini-steps li{counter-increment:ms;display:flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:var(--r-pill);
-    background:var(--card-2);font-size:14.5px;font-weight:500;color:var(--ink-2)}
+    background:var(--card-2);font-size:15px;font-weight:500;color:var(--ink-2)}
   .mini-steps li::before{content:counter(ms);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
-    background:var(--card);box-shadow:var(--sh-chip);font-weight:700;font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums}
-  .final .note{margin-top:14px;font-size:13.5px;color:var(--ink-3)}
+    background:var(--card);box-shadow:var(--sh-chip);font-weight:700;font-size:13.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .final .note{margin-top:14px;font-size:13.5px;color:var(--ink-2)}
 </style>
 </head>
 <body>
@@ -287,7 +288,6 @@
 
   <section class="wrap" aria-labelledby="cta-h">
     <div class="card final rise" data-once>
-      <span class="label">Get expert IT support</span>
       <h2 class="h2" id="cta-h">Ready to Transform Your Organization?</h2>
       <p class="lede">Get expert IT support that empowers your mission.</p>
       <div class="cta-row">

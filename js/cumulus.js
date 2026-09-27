@@ -81,6 +81,52 @@
     });
   });
 
+  var canHover = matchMedia('(hover: hover)').matches;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- pointer sheen: rAF-throttled, pointer position as CSS vars ---- */
+  if (canHover && !calm) {
+    document.querySelectorAll('.sheen').forEach(function (el) {
+      var queued = false, x = 0, y = 0;
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        x = e.clientX - r.left; y = e.clientY - r.top;
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(function () {
+          el.style.setProperty('--mx', x + 'px');
+          el.style.setProperty('--my', y + 'px');
+          queued = false;
+        });
+      });
+    });
+  }
+
+  /* ---- rolling nav links: split text into characters, 20ms stagger ---- */
+  var ROLL_STEP_MS = 20;
+  if (canHover && !calm) {
+    document.querySelectorAll('.nav-links > li > a, .nav-links > li > button').forEach(function (el) {
+      var node = [].filter.call(el.childNodes, function (n) {
+        return n.nodeType === 3 && n.textContent.trim();
+      })[0];
+      if (!node) return;
+      var text = node.textContent.trim();
+      var wrap = document.createElement('span');
+      wrap.className = 'roll';
+      wrap.setAttribute('aria-hidden', 'true');
+      text.split('').forEach(function (c, i) {
+        var ch = document.createElement('span');
+        ch.className = 'ch';
+        ch.textContent = c;
+        ch.setAttribute('data-c', c);
+        ch.style.transitionDelay = (i * ROLL_STEP_MS) + 'ms';
+        wrap.appendChild(ch);
+      });
+      el.setAttribute('aria-label', text);
+      el.replaceChild(wrap, node);
+    });
+  }
+
   /* ---- staged children: delay derived from position, never hardcoded ---- */
   var STAGE_STEP_MS = 520;
   document.querySelectorAll('.stage').forEach(function (s) {
