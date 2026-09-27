@@ -1,27 +1,11 @@
+# One group for every crawler (named groups would override these rules).
 User-agent: *
 Allow: /
-
-# Allow all search engines
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: GPTBot
-Allow: /
-
-User-agent: OpenAI-GPTBot
-Allow: /
-
-User-agent: CCBot
-Allow: /
-
-# Sitemap location
-Sitemap: https://bshtechnologies.in/sitemap.xml
-
-# Crawl delay
+Disallow: /admin-login
+Disallow: /admin-dashboard
+Disallow: /admin-jobs
+Disallow: /analytics-setup
+Disallow: /test-contact-form
 Crawl-delay: 1
 
-# Disallow admin or sensitive areas (none currently)
-# Disallow: /admin/ 
+Sitemap: https://bshtechnologies.in/sitemap.xml
