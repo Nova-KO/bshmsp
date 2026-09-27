@@ -19,7 +19,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PARTIALS = ("head", "header", "footer")
-SKIP_DIRS = {"partials", "includes", "sanity-cms", "node_modules", ".git", "tools"}
+SKIP_DIRS = {"partials", "sanity-cms", "node_modules", ".git", "tools"}
 
 
 def pages(only=None):
