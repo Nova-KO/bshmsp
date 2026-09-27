@@ -1,328 +1,131 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Login - BSH Technologies</title>
-    
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="BSH Technologies Admin Login - Secure access to job management dashboard">
-    <meta name="robots" content="noindex, nofollow">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="/images/favicon.png">
-    
-    <!-- CSS -->
-    <link rel="stylesheet" href="/css/jamie-relaunch.webflow.shared.461e702e6.min.css">
-    <style>
-        /* Admin Login Styles - Matching Homepage Design */
-        .login-container {
-            min-height: 100vh;
-            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem;
-        }
-
-        .login-card {
-            background: white;
-            border-radius: 20px;
-            padding: 3rem;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
-            border: 1px solid #e2e8f0;
-            max-width: 400px;
-            width: 100%;
-            text-align: center;
-        }
-
-        .login-header {
-            margin-bottom: 2rem;
-        }
-
-        .login-logo {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(135deg, #8b4ff7 0%, #a855f7 100%);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1rem;
-            color: white;
-            font-size: 1.5rem;
-            font-weight: 700;
-        }
-
-        .login-title {
-            font-size: 1.75rem;
-            font-weight: 700;
-            color: #1f2937;
-            margin-bottom: 0.5rem;
-        }
-
-        .login-subtitle {
-            color: #6b7280;
-            font-size: 1rem;
-        }
-
-        .login-form {
-            text-align: left;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-label {
-            display: block;
-            font-weight: 600;
-            color: #374151;
-            margin-bottom: 0.5rem;
-            font-size: 0.9rem;
-        }
-
-        .form-input {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            border: 2px solid #e2e8f0;
-            border-radius: 12px;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            background: white;
-        }
-
-        .form-input:focus {
-            outline: none;
-            border-color: #8b4ff7;
-            box-shadow: 0 0 0 3px rgba(139, 79, 247, 0.1);
-        }
-
-        .btn-primary {
-            width: 100%;
-            background: linear-gradient(135deg, #8b4ff7 0%, #a855f7 100%);
-            color: white;
-            padding: 1rem;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-            font-size: 1rem;
-            margin-bottom: 1rem;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(139, 79, 247, 0.3);
-        }
-
-        .btn-primary:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .btn-secondary {
-            width: 100%;
-            background: white;
-            color: #8b4ff7;
-            border: 2px solid #8b4ff7;
-            padding: 1rem;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            font-size: 1rem;
-            margin-bottom: 1rem;
-        }
-
-        .btn-secondary:hover {
-            background: #8b4ff7;
-            color: white;
-        }
-
-        .forgot-password {
-            text-align: center;
-            margin-top: 1rem;
-        }
-
-        .forgot-password a {
-            color: #8b4ff7;
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
-        .forgot-password a:hover {
-            text-decoration: underline;
-        }
-
-        .back-to-login {
-            text-align: center;
-            margin-top: 1rem;
-        }
-
-        .back-to-login a {
-            color: #8b4ff7;
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
-        .back-to-login a:hover {
-            text-decoration: underline;
-        }
-
-        .alert {
-            padding: 1rem;
-            border-radius: 12px;
-            margin-bottom: 1.5rem;
-            font-size: 0.9rem;
-        }
-
-        .alert-success {
-            background: #dcfce7;
-            color: #166534;
-            border: 1px solid #bbf7d0;
-        }
-
-        .alert-error {
-            background: #fef2f2;
-            color: #dc2626;
-            border: 1px solid #fecaca;
-        }
-
-        .alert-info {
-            background: #dbeafe;
-            color: #1e40af;
-            border: 1px solid #bfdbfe;
-        }
-
-        .loading {
-            display: inline-block;
-            width: 20px;
-            height: 20px;
-            border: 3px solid rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            border-top-color: white;
-            animation: spin 1s ease-in-out infinite;
-            margin-right: 0.5rem;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        .form-toggle {
-            display: none;
-        }
-
-        .form-toggle.active {
-            display: block;
-        }
-
-        @media (max-width: 768px) {
-            .login-container {
-                padding: 1rem;
-            }
-            
-            .login-card {
-                padding: 2rem;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ECECEA">
+<title>Admin Sign In · BSH Technologies</title>
+<meta name="description" content="BSH Technologies admin sign in: restricted access to the job and team dashboard.">
+<link rel="icon" href="/images/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/css/cumulus.css">
+<script src="/js/cumulus.js" defer></script>
+<style>
+  /* page-local: centered sign-in card */
+  .auth{min-height:100vh;display:grid;place-items:center;padding:32px 16px}
+  .auth-card{width:100%;max-width:420px;padding:clamp(28px,4vw,40px)}
+  .auth-logo{display:inline-flex;margin-bottom:28px}
+  .auth-logo img{height:32px;width:auto}
+  .auth-head{margin-bottom:24px}
+  .auth-head .h3{margin-top:4px}
+  .auth-head .body{margin-top:8px}
+  .auth-card .btn{width:100%}
+  .auth-alt{margin-top:18px;text-align:center}
+  .auth-alt .link{font-size:14px}
+  .auth-note{margin-top:20px;text-align:center;font-size:12.5px;color:var(--ink-3)}
+  .form-status{margin-bottom:16px}
+  .form-status.info{display:block;background:rgba(47,124,246,.1);color:var(--ink)}
+  .field .hint{font-size:14px;color:var(--ink-2)}
+  /* views toggled by script */
+  .form-toggle{display:none}
+  .form-toggle.active{display:block}
+</style>
 </head>
-<body class="global-body">
-    <!-- Header -->
-    <div data-include="header"></div>
+<body>
+<main class="auth">
+  <div class="card auth-card">
+    <a class="auth-logo" href="/" aria-label="BSH Technologies home">
+      <img src="/images/bsh-technologies.png" alt="BSH Technologies" width="128" height="32">
+    </a>
 
-    <!-- Login Container -->
-    <div class="login-container">
-        <div class="login-card">
-            <!-- Login Form -->
-            <div id="loginForm" class="form-toggle active">
-                <div class="login-header">
-                    <div class="login-logo">BSH</div>
-                    <h1 class="login-title">Admin Login</h1>
-                    <p class="login-subtitle">Access your job management dashboard</p>
-                </div>
+    <!-- Sign in -->
+    <section id="loginForm" class="form-toggle active" aria-labelledby="login-heading">
+      <header class="auth-head">
+        <p class="label">Admin</p>
+        <h1 class="h3" id="login-heading">Sign in</h1>
+        <p class="body">Access the job and team management dashboard.</p>
+      </header>
 
-                <div id="loginAlert" class="alert" style="display: none;"></div>
+      <div id="loginAlert" class="form-status" role="alert" aria-live="assertive" style="display: none;"></div>
 
-                <form class="login-form" id="adminLoginForm">
-                    <div class="form-group">
-                        <label for="username" class="form-label">Username</label>
-                        <input type="text" id="username" name="username" class="form-input" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="password" class="form-label">Password</label>
-                        <input type="password" id="password" name="password" class="form-input" required>
-                    </div>
-
-                    <button type="submit" class="btn-primary" id="loginBtn">
-                        <span id="loginBtnText">Sign In</span>
-                    </button>
-                </form>
-
-                <div class="forgot-password">
-                    <a href="#" onclick="showForgotPassword()">Forgot your password?</a>
-                </div>
-            </div>
-
-            <!-- Forgot Password Form -->
-            <div id="forgotPasswordForm" class="form-toggle">
-                <div class="login-header">
-                    <div class="login-logo">BSH</div>
-                    <h1 class="login-title">Reset Password</h1>
-                    <p class="login-subtitle">Enter your username to reset your password</p>
-                </div>
-
-                <div id="resetAlert" class="alert" style="display: none;"></div>
-
-                <form class="login-form" id="passwordResetForm">
-                    <div class="form-group">
-                        <label for="resetUsername" class="form-label">Username</label>
-                        <input type="text" id="resetUsername" name="resetUsername" class="form-input" required>
-                    </div>
-
-                    <div class="form-group" id="securityQuestionGroup" style="display: none;">
-                        <label for="securityAnswer" class="form-label">Security Question</label>
-                        <p id="securityQuestion" style="color: #6b7280; font-size: 0.9rem; margin-bottom: 0.5rem;"></p>
-                        <input type="text" id="securityAnswer" name="securityAnswer" class="form-input" placeholder="Your answer">
-                    </div>
-
-                    <div class="form-group" id="newPasswordGroup" style="display: none;">
-                        <label for="newPassword" class="form-label">New Password</label>
-                        <input type="password" id="newPassword" name="newPassword" class="form-input" minlength="8">
-                    </div>
-
-                    <div class="form-group" id="confirmPasswordGroup" style="display: none;">
-                        <label for="confirmPassword" class="form-label">Confirm New Password</label>
-                        <input type="password" id="confirmPassword" name="confirmPassword" class="form-input" minlength="8">
-                    </div>
-
-                    <button type="submit" class="btn-primary" id="resetBtn">
-                        <span id="resetBtnText">Send Reset Link</span>
-                    </button>
-                </form>
-
-                <div class="back-to-login">
-                    <a href="#" onclick="showLogin()">← Back to Login</a>
-                </div>
-            </div>
+      <form class="form" id="adminLoginForm">
+        <div class="field">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" class="input" autocomplete="username" autocapitalize="none" spellcheck="false" required>
         </div>
-    </div>
 
-    <!-- Footer -->
-    <div data-include="footer"></div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" class="input" autocomplete="current-password" required>
+        </div>
 
-    <!-- Scripts -->
-    <script src="/js/includes.js"></script>
-    <script>
+        <button type="submit" class="btn btn-brand" id="loginBtn">
+          <span id="loginBtnText">Sign in</span>
+        </button>
+      </form>
+
+      <p class="auth-alt">
+        <button type="button" class="link" onclick="showForgotPassword()">Forgot your password?</button>
+      </p>
+    </section>
+
+    <!-- Reset password -->
+    <section id="forgotPasswordForm" class="form-toggle" aria-labelledby="reset-heading">
+      <header class="auth-head">
+        <p class="label">Admin</p>
+        <h1 class="h3" id="reset-heading">Reset password</h1>
+        <p class="body">Enter your username to reset your password.</p>
+      </header>
+
+      <div id="resetAlert" class="form-status" role="alert" aria-live="assertive" style="display: none;"></div>
+
+      <form class="form" id="passwordResetForm">
+        <div class="field">
+          <label for="resetUsername">Username</label>
+          <input type="text" id="resetUsername" name="resetUsername" class="input" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        </div>
+
+        <div id="securityQuestionGroup" style="display: none;">
+          <div class="field">
+            <label for="securityAnswer">Security question</label>
+            <p id="securityQuestion" class="hint"></p>
+            <input type="text" id="securityAnswer" name="securityAnswer" class="input" autocomplete="off" placeholder="Your answer">
+          </div>
+        </div>
+
+        <div id="newPasswordGroup" style="display: none;">
+          <div class="field">
+            <label for="newPassword">New password</label>
+            <input type="password" id="newPassword" name="newPassword" class="input" autocomplete="new-password" minlength="8">
+          </div>
+        </div>
+
+        <div id="confirmPasswordGroup" style="display: none;">
+          <div class="field">
+            <label for="confirmPassword">Confirm new password</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" class="input" autocomplete="new-password" minlength="8">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-brand" id="resetBtn">
+          <span id="resetBtnText">Send Reset Link</span>
+        </button>
+      </form>
+
+      <p class="auth-alt">
+        <button type="button" class="link" onclick="showLogin()">Back to sign in</button>
+      </p>
+    </section>
+
+    <p class="auth-note">Restricted area. Sessions expire after 8 hours.</p>
+  </div>
+</main>
+
+<script>
         // Admin credentials with security question
         const ADMIN_CREDENTIALS = {
             username: 'admin',
@@ -362,11 +165,14 @@
             hideAlert('resetAlert');
         }
 
+        // Alert type -> Cumulus status style
+        const STATUS_CLASS = { error: 'err', success: 'ok', info: 'info' };
+
         // Show alert
         function showAlert(alertId, message, type) {
             const alert = document.getElementById(alertId);
             alert.textContent = message;
-            alert.className = `alert alert-${type}`;
+            alert.className = `form-status ${STATUS_CLASS[type] || 'info'}`;
             alert.style.display = 'block';
         }
 
@@ -378,7 +184,7 @@
         // Login form submission
         document.getElementById('adminLoginForm').addEventListener('submit', async function(e) {
             e.preventDefault();
-            
+
             const username = document.getElementById('username').value;
             const password = document.getElementById('password').value;
             const loginBtn = document.getElementById('loginBtn');
@@ -386,7 +192,7 @@
 
             // Show loading
             loginBtn.disabled = true;
-            loginBtnText.innerHTML = '<span class="loading"></span>Signing in...';
+            loginBtnText.textContent = 'Signing in…';
             hideAlert('loginAlert');
 
             // Simulate API delay
@@ -397,7 +203,7 @@
                     // Store authentication
                     sessionStorage.setItem('adminAuthenticated', 'true');
                     sessionStorage.setItem('adminLoginTime', Date.now().toString());
-                    
+
                     // Redirect to dashboard
                     window.location.href = '/admin-dashboard.html';
                 } else {
@@ -408,20 +214,20 @@
             } finally {
                 // Reset button
                 loginBtn.disabled = false;
-                loginBtnText.textContent = 'Sign In';
+                loginBtnText.textContent = 'Sign in';
             }
         });
 
         // Password reset form submission
         document.getElementById('passwordResetForm').addEventListener('submit', async function(e) {
             e.preventDefault();
-            
+
             const resetBtn = document.getElementById('resetBtn');
             const resetBtnText = document.getElementById('resetBtnText');
 
             // Show loading
             resetBtn.disabled = true;
-            resetBtnText.innerHTML = '<span class="loading"></span>Processing...';
+            resetBtnText.textContent = 'Processing…';
             hideAlert('resetAlert');
 
             // Simulate API delay
@@ -431,7 +237,7 @@
                 if (resetStep === 1) {
                     // Step 1: Check username
                     const username = document.getElementById('resetUsername').value;
-                    
+
                     if (username === ADMIN_CREDENTIALS.username) {
                         // Show security question
                         document.getElementById('securityQuestion').textContent = ADMIN_CREDENTIALS.securityQuestion;
@@ -445,7 +251,7 @@
                 } else if (resetStep === 2) {
                     // Step 2: Verify security answer
                     const securityAnswer = document.getElementById('securityAnswer').value.toLowerCase().trim();
-                    
+
                     if (securityAnswer === ADMIN_CREDENTIALS.securityAnswer.toLowerCase()) {
                         // Show new password fields
                         document.getElementById('newPasswordGroup').style.display = 'block';
@@ -460,7 +266,7 @@
                     // Step 3: Set new password
                     const newPassword = document.getElementById('newPassword').value;
                     const confirmPassword = document.getElementById('confirmPassword').value;
-                    
+
                     if (newPassword.length < 8) {
                         showAlert('resetAlert', 'Password must be at least 8 characters long.', 'error');
                     } else if (newPassword !== confirmPassword) {
@@ -468,9 +274,9 @@
                     } else {
                         // Update password (in production, this would be stored securely)
                         ADMIN_CREDENTIALS.password = newPassword;
-                        
+
                         showAlert('resetAlert', 'Password reset successfully! You can now login with your new password.', 'success');
-                        
+
                         // Reset form and go back to login
                         setTimeout(() => {
                             showLogin();
@@ -498,11 +304,11 @@
             const loginTime = sessionStorage.getItem('adminLoginTime');
             const sessionExpiry = 8 * 60 * 60 * 1000; // 8 hours
             const isExpired = loginTime && (Date.now() - parseInt(loginTime)) > sessionExpiry;
-            
+
             if (isAuthenticated && !isExpired) {
                 window.location.href = '/admin-dashboard.html';
             }
         });
-    </script>
+</script>
 </body>
-</html> 
+</html>

@@ -1,1200 +1,462 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - BSH Technologies</title>
-    
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="BSH Technologies Admin Dashboard - Manage job postings and career opportunities">
-    <meta name="robots" content="noindex, nofollow">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="/images/favicon.png">
-    
-    <!-- CSS -->
-    <link rel="stylesheet" href="/css/jamie-relaunch.webflow.shared.461e702e6.min.css">
-    
-    <!-- Modern Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        /* Modern Admin Dashboard - BSH Technologies */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: #f8fafc;
-            color: #1e293b;
-            line-height: 1.6;
-        }
-
-        .admin-container {
-            min-height: 100vh;
-            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
-        }
-
-        /* Header */
-        .admin-header {
-            background: white;
-            border-bottom: 1px solid #e2e8f0;
-            padding: 1rem 0;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .admin-header-inner {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .admin-logo {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: #8b4ff7;
-            text-decoration: none;
-        }
-
-        .admin-logo i {
-            font-size: 1.5rem;
-        }
-
-        .admin-nav {
-            display: flex;
-            gap: 1rem;
-            align-items: center;
-        }
-
-        /* Main Content */
-        .admin-main {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-
-        .page-header {
-            margin-bottom: 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .page-title {
-            font-size: 2rem;
-            font-weight: 700;
-            color: #1e293b;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .page-subtitle {
-            font-size: 1rem;
-            color: #64748b;
-            margin-top: 0.25rem;
-        }
-
-        /* Stats Grid */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        .stat-card {
-            background: white;
-            border-radius: 12px;
-            padding: 1.5rem;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .stat-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, #8b4ff7, #a855f7);
-        }
-
-        .stat-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-        }
-
-        .stat-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 1rem;
-        }
-
-        .stat-title {
-            font-size: 0.875rem;
-            font-weight: 600;
-            color: #64748b;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .stat-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 8px;
-            background: linear-gradient(135deg, #8b4ff7, #a855f7);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.25rem;
-        }
-
-        .stat-value {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: #1e293b;
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-description {
-            font-size: 0.875rem;
-            color: #64748b;
-        }
-
-        /* Dashboard Section */
-        .dashboard-section {
-            background: white;
-            border-radius: 12px;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-            overflow: hidden;
-            margin-bottom: 2rem;
-        }
-
-        .section-header {
-            padding: 1.5rem 2rem;
-            border-bottom: 1px solid #e2e8f0;
-            background: #f8fafc;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .section-title {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: #1e293b;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .section-content {
-            padding: 2rem;
-        }
-
-        /* Buttons */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 0.875rem;
-            text-decoration: none;
-            border: none;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            white-space: nowrap;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #8b4ff7, #a855f7);
-            color: white;
-            box-shadow: 0 1px 3px rgba(139, 79, 247, 0.3);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(139, 79, 247, 0.4);
-        }
-
-        .btn-secondary {
-            background: white;
-            color: #8b4ff7;
-            border: 1px solid #8b4ff7;
-        }
-
-        .btn-secondary:hover {
-            background: #8b4ff7;
-            color: white;
-        }
-
-        .btn-sm {
-            padding: 0.5rem 1rem;
-            font-size: 0.8rem;
-        }
-
-        .btn-danger {
-            background: #ef4444;
-            color: white;
-        }
-
-        .btn-danger:hover {
-            background: #dc2626;
-        }
-
-        .btn-success {
-            background: #10b981;
-            color: white;
-        }
-
-        .btn-success:hover {
-            background: #059669;
-        }
-
-        .btn-warning {
-            background: #f59e0b;
-            color: white;
-        }
-
-        .btn-warning:hover {
-            background: #d97706;
-        }
-
-        /* Notification System */
-        .notification {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            padding: 1rem 1.5rem;
-            border-radius: 8px;
-            color: white;
-            font-weight: 500;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-            z-index: 1000;
-            transform: translateX(400px);
-            transition: transform 0.3s ease;
-        }
-
-        .notification.show {
-            transform: translateX(0);
-        }
-
-        .notification.success {
-            background: #10b981;
-        }
-
-        .notification.error {
-            background: #ef4444;
-        }
-
-        .notification.warning {
-            background: #f59e0b;
-        }
-
-        .notification.info {
-            background: #3b82f6;
-        }
-
-        /* Loading States */
-        .loading-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1001;
-        }
-
-        .loading-spinner {
-            width: 50px;
-            height: 50px;
-            border: 4px solid rgba(255, 255, 255, 0.3);
-            border-top: 4px solid white;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        /* Empty State */
-        .empty-state {
-            text-align: center;
-            padding: 3rem;
-            color: #64748b;
-        }
-
-        .empty-state i {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-            color: #cbd5e1;
-        }
-
-        .empty-state h3 {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: #475569;
-            margin-bottom: 0.5rem;
-        }
-
-        .empty-state p {
-            margin-bottom: 1.5rem;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #8b4ff7 0%, #a855f7 100%);
-            color: white;
-            padding: 0.75rem 1.5rem;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-            font-size: 0.9rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(139, 79, 247, 0.3);
-        }
-
-        .btn-secondary {
-            background: white;
-            color: #8b4ff7;
-            border: 2px solid #8b4ff7;
-            padding: 0.75rem 1.5rem;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            font-size: 0.9rem;
-        }
-
-        .btn-secondary:hover {
-            background: #8b4ff7;
-            color: white;
-        }
-
-        .btn-small {
-            padding: 0.5rem 1rem;
-            font-size: 0.8rem;
-            border-radius: 8px;
-        }
-
-        .btn-edit {
-            background: #3b82f6;
-            color: white;
-            border: none;
-        }
-
-        .btn-toggle {
-            background: #f59e0b;
-            color: white;
-            border: none;
-        }
-
-        .btn-delete {
-            background: #ef4444;
-            color: white;
-            border: none;
-        }
-
-        .filter-controls {
-            display: flex;
-            gap: 1rem;
-            align-items: center;
-            margin-bottom: 1.5rem;
-        }
-
-        .filter-select {
-            padding: 0.5rem 1rem;
-            border: 2px solid #e2e8f0;
-            border-radius: 8px;
-            background: white;
-            font-size: 0.9rem;
-            color: #374151;
-        }
-
-        .jobs-table {
-            width: 100%;
-            border-collapse: collapse;
-            background: white;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        .jobs-table th {
-            background: #f8fafc;
-            padding: 1rem;
-            text-align: left;
-            font-weight: 600;
-            color: #374151;
-            border-bottom: 2px solid #e2e8f0;
-        }
-
-        .jobs-table td {
-            padding: 1rem;
-            border-bottom: 1px solid #f1f5f9;
-            vertical-align: middle;
-        }
-
-        .jobs-table tr:hover {
-            background: #f8fafc;
-        }
-
-        .status-badge {
-            padding: 0.25rem 0.75rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 500;
-        }
-
-        .status-active {
-            background: #dcfce7;
-            color: #166534;
-        }
-
-        .status-inactive {
-            background: #fef2f2;
-            color: #dc2626;
-        }
-
-        .status-featured {
-            background: #fef3c7;
-            color: #d97706;
-            margin-left: 0.5rem;
-        }
-
-        .action-buttons {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
-
-        .modal {
-            background: white;
-            border-radius: 16px;
-            padding: 2rem;
-            max-width: 600px;
-            width: 90%;
-            max-height: 90vh;
-            overflow-y: auto;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-            padding-bottom: 1rem;
-            border-bottom: 2px solid #f1f5f9;
-        }
-
-        .modal-title {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: #1f2937;
-            margin: 0;
-        }
-
-        .close-btn {
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-            color: #6b7280;
-            padding: 0.5rem;
-            border-radius: 8px;
-            transition: all 0.3s ease;
-        }
-
-        .close-btn:hover {
-            background: #f3f4f6;
-            color: #374151;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-label {
-            display: block;
-            font-weight: 600;
-            color: #374151;
-            margin-bottom: 0.5rem;
-        }
-
-        .form-input {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            border: 2px solid #e2e8f0;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            transition: all 0.3s ease;
-        }
-
-        .form-input:focus {
-            outline: none;
-            border-color: #8b4ff7;
-            box-shadow: 0 0 0 3px rgba(139, 79, 247, 0.1);
-        }
-
-        .form-textarea {
-            min-height: 100px;
-            resize: vertical;
-        }
-
-        .form-select {
-            background: white;
-        }
-
-        .array-container {
-            border: 2px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 1rem;
-            background: #f8fafc;
-        }
-
-        .array-item {
-            display: flex;
-            gap: 0.5rem;
-            margin-bottom: 0.5rem;
-            align-items: center;
-        }
-
-        .array-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .array-item input {
-            flex: 1;
-        }
-
-        .btn-danger {
-            background: #ef4444;
-            color: white;
-            border: none;
-            padding: 0.5rem 1rem;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            cursor: pointer;
-        }
-
-        .btn-danger:hover {
-            background: #dc2626;
-        }
-
-        .loading {
-            text-align: center;
-            padding: 2rem;
-            color: #6b7280;
-        }
-
-        .spinner {
-            border: 4px solid #f3f4f6;
-            border-top: 4px solid #8b4ff7;
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 1rem;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 3rem 2rem;
-            color: #6b7280;
-        }
-
-        .empty-state h3 {
-            color: #374151;
-            margin-bottom: 1rem;
-        }
-
-        .checkbox-group {
-            display: flex;
-            gap: 1rem;
-            align-items: center;
-        }
-
-        .checkbox-item {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .checkbox-item input[type="checkbox"] {
-            width: auto;
-            margin: 0;
-        }
-
-        /* Team Grid Styles */
-        .team-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.5rem;
-            margin-top: 1rem;
-        }
-
-        .team-card {
-            background: white;
-            border-radius: 16px;
-            padding: 1.5rem;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-            border: 1px solid #e2e8f0;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .team-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
-        }
-
-        .team-card-header {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 1rem;
-        }
-
-        .team-member-image {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            object-fit: cover;
-            background: linear-gradient(135deg, #8b4ff7 0%, #a855f7 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: 600;
-            font-size: 1.2rem;
-        }
-
-        .team-member-info h3 {
-            margin: 0 0 0.25rem 0;
-            color: #1f2937;
-            font-size: 1.1rem;
-            font-weight: 600;
-        }
-
-        .team-member-info p {
-            margin: 0;
-            color: #6b7280;
-            font-size: 0.9rem;
-        }
-
-        .team-member-bio {
-            color: #374151;
-            font-size: 0.9rem;
-            line-height: 1.5;
-            margin-bottom: 1rem;
-        }
-
-        .team-card-actions {
-            display: flex;
-            gap: 0.5rem;
-            justify-content: flex-end;
-        }
-
-        .team-status-badge {
-            position: absolute;
-            top: 1rem;
-            right: 1rem;
-            padding: 0.25rem 0.5rem;
-            border-radius: 12px;
-            font-size: 0.75rem;
-            font-weight: 500;
-        }
-
-        .team-status-badge.active {
-            background: rgba(34, 197, 94, 0.1);
-            color: #16a34a;
-        }
-
-        .team-status-badge.inactive {
-            background: rgba(239, 68, 68, 0.1);
-            color: #dc2626;
-        }
-
-        .team-status-badge.featured {
-            background: rgba(245, 158, 11, 0.1);
-            color: #d97706;
-        }
-
-        @media (max-width: 768px) {
-            .admin-header-inner {
-                flex-direction: column;
-                gap: 1rem;
-                text-align: center;
-            }
-
-            .admin-main {
-                padding: 1rem;
-            }
-
-            .stats-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .filter-controls {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .jobs-table {
-                font-size: 0.8rem;
-            }
-
-            .jobs-table th,
-            .jobs-table td {
-                padding: 0.5rem;
-            }
-
-            .action-buttons {
-                flex-direction: column;
-            }
-
-            .modal {
-                margin: 1rem;
-                padding: 1rem;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ECECEA">
+<title>Admin Dashboard · BSH Technologies</title>
+<meta name="description" content="BSH Technologies admin dashboard: manage job postings and team members.">
+<link rel="icon" href="/images/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/css/cumulus.css">
+<script src="/js/cumulus.js" defer></script>
+<style>
+  /* ---- page-local: admin shell ---- */
+  .admin{padding-bottom:64px}
+  .topbar{position:sticky;top:12px;z-index:20;margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;
+    background:var(--card);border-radius:22px;box-shadow:var(--sh-card);padding:10px 10px 10px 18px}
+  .topbar-brand{display:flex;align-items:center;gap:14px;min-width:0}
+  .topbar-brand img{height:30px;width:auto}
+  .topbar-title{font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+  .topbar-nav{display:flex;flex-wrap:wrap;gap:8px}
+  .btn-xs{height:36px;padding:0 14px;font-size:13.5px;gap:8px}
+  .btn-xs svg{width:15px;height:15px}
+  .btn-danger{background:var(--orange);color:#fff;box-shadow:var(--sh-chip)}
+
+  .intro{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;padding:clamp(32px,4vw,48px) 0 clamp(20px,2.5vw,28px)}
+  .intro .h2{margin-top:8px}
+  .intro .body{margin-top:8px}
+
+  /* stats */
+  .stats{margin-bottom:var(--gap)}
+  .stat-tile{display:flex;flex-direction:column;gap:6px;min-height:150px}
+  .stat-tile .v{margin-top:auto;font-size:clamp(34px,3.2vw,46px);font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+  .stat-tile .d{font-size:13.5px;color:var(--ink-2)}
+
+  /* sections */
+  .panel-card{margin-bottom:var(--gap)}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-bottom:20px}
+  .panel-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .panel-tools label{font-size:13.5px;font-weight:600;color:var(--ink-2)}
+  .panel-tools select.input{min-height:40px;width:auto;padding-top:8px;padding-bottom:8px;font-size:14px}
+  .team-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin:clamp(28px,3.5vw,44px) 0 20px}
+
+  /* table: hairline rows, mono numerals */
+  .data-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:760px}
+  .data-table th{text-align:left;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding:0 12px 12px}
+  .data-table td{padding:14px 12px;border-top:1px solid var(--line);vertical-align:middle}
+  .data-table td:first-child,.data-table th:first-child{padding-left:0}
+  .cell-title{font-weight:600}
+  .cell-muted{color:var(--ink-2)}
+  .num{font-family:var(--font-mono);font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--ink-2);white-space:nowrap}
+  .pills{display:flex;flex-wrap:wrap;gap:6px}
+  .pill .dt{width:8px;height:8px;border-radius:50%;background:var(--ink-3);flex:none}
+  .pill.live .dt{background:var(--mint);box-shadow:0 0 0 3px rgba(143,227,222,.25)}
+  .pill.live{color:var(--ink)}
+  .row-actions{display:flex;flex-wrap:wrap;gap:6px}
+
+  /* team grid */
+  .team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--gap)}
+  .team-card{display:flex;flex-direction:column;gap:14px}
+  .team-card-header{display:flex;align-items:center;gap:14px}
+  .avatar{width:56px;height:56px;border-radius:50%;flex:none;overflow:hidden;display:grid;place-items:center;background:var(--card-2);box-shadow:var(--sh-well);font-weight:700;font-size:20px}
+  .avatar img{width:100%;height:100%;object-fit:cover;filter:saturate(.72) sepia(.06)}
+  .team-card h3{font-size:17px;font-weight:700;line-height:1.25}
+  .team-card-header p{font-size:14px;color:var(--ink-2)}
+  .team-member-bio{font-size:14.5px;color:var(--ink-2)}
+  .team-card .row-actions{margin-top:auto;padding-top:4px}
+
+  /* empty + loading */
+  .empty h3{font-size:19px;font-weight:700;color:var(--ink);margin-bottom:6px}
+  .empty p{margin-bottom:20px}
+  .empty .btn{margin:0 auto}
+  .skeleton.short{min-height:160px}
+
+  /* dialogs (native <dialog>) */
+  dialog.sheet{border:0;padding:0;margin:auto;color:var(--ink);background:var(--card);border-radius:var(--r-card);
+    box-shadow:var(--sh-card),0 24px 48px -16px rgba(28,25,23,.18);width:min(640px,calc(100vw - 32px));max-height:calc(100dvh - 48px)}
+  dialog.sheet.narrow{width:min(440px,calc(100vw - 32px))}
+  dialog.sheet::backdrop{background:rgba(20,20,20,.28)}
+  dialog.sheet[open]{animation:sheetIn var(--d-menu) var(--ease-out)}
+  @keyframes sheetIn{from{opacity:0;transform:translateY(8px) scale(.98)}}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 24px 4px}
+  .sheet-body{padding:16px 24px 24px}
+  .sheet-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;padding-top:4px}
+  .icon-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--card);box-shadow:var(--sh-raise);flex:none;
+    transition:transform var(--d-press) var(--ease-out)}
+  .icon-btn:active{transform:scale(.94)}
+  .icon-btn svg{width:16px;height:16px}
+  .field .hint{font-size:13px;color:var(--ink-2)}
+  .field .hint code{font-family:var(--font-mono);font-size:12px}
+  .array-container{display:grid;gap:8px}
+  .array-item{display:flex;gap:8px;align-items:center}
+  .array-item .input{flex:1;min-width:0}
+  .field > .btn{justify-self:start}
+  .checks-row{display:flex;flex-wrap:wrap;gap:12px 24px}
+  .check{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:500}
+  .check input{width:18px;height:18px;accent-color:var(--brand);margin:0}
+  .form-status{margin:0}
+  .form-status.info{display:block;background:rgba(47,124,246,.1);color:var(--ink)}
+
+  /* toast notifications */
+  .toasts{position:fixed;top:20px;right:20px;left:auto;z-index:60;display:grid;gap:10px;max-width:min(380px,calc(100vw - 40px));pointer-events:none}
+  .notification{display:flex;align-items:flex-start;gap:12px;padding:14px 18px;border-radius:var(--r-tile);background:var(--card);
+    box-shadow:var(--sh-card),0 24px 48px -16px rgba(28,25,23,.18);font-size:14.5px;font-weight:500;
+    opacity:0;transform:translateY(-8px);transition:opacity var(--d-menu) var(--ease-out),transform var(--d-menu) var(--ease-out)}
+  .notification.show{opacity:1;transform:none}
+  .notification .dt{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:none;background:var(--blue)}
+  .notification.success .dt{background:var(--mint)}
+  .notification.error .dt,.notification.warning .dt{background:var(--orange)}
+
+  @media(max-width:640px){
+    .topbar{position:static;border-radius:var(--r-card);padding:12px}
+    .topbar-title{display:none}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat-tile{min-height:120px;padding:18px}
+    .sheet-head{padding:20px 18px 4px}
+    .sheet-body{padding:14px 18px 20px}
+  }
+</style>
 </head>
-<body class="global-body">
-    <!-- Modern Admin Dashboard -->
-    <div class="admin-container">
-        <!-- Modern Header -->
-        <header class="admin-header">
-            <div class="admin-header-inner">
-                <a href="/" class="admin-logo">
-                    <i class="fas fa-briefcase"></i>
-                    BSH Technologies Admin
-                </a>
-                <nav class="admin-nav">
-                    <button onclick="refreshJobs()" class="btn btn-secondary btn-sm">
-                        <i class="fas fa-sync-alt"></i> Refresh
-                    </button>
-                    <a href="/" class="btn btn-secondary btn-sm">
-                        <i class="fas fa-home"></i> Website
-                    </a>
-                    <button onclick="changePassword()" class="btn btn-secondary btn-sm">
-                        <i class="fas fa-key"></i> Change Password
-                    </button>
-                    <button onclick="logout()" class="btn btn-danger btn-sm">
-                        <i class="fas fa-sign-out-alt"></i> Logout
-                    </button>
-                </nav>
-            </div>
-        </header>
-
-        <!-- Main Content -->
-        <main class="admin-main">
-            <!-- Page Header -->
-            <div class="page-header">
-                <div>
-                    <h1 class="page-title">
-                        <i class="fas fa-briefcase"></i>
-                        Job Postings Management
-                    </h1>
-                    <p class="page-subtitle">Manage and monitor all career opportunities</p>
-                </div>
-                <button onclick="openModal()" class="btn btn-primary">
-                    <i class="fas fa-plus"></i> Add New Job
-                </button>
-            </div>
-            
-            <!-- Statistics -->
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-header">
-                        <div class="stat-title">Total Jobs</div>
-                        <div class="stat-icon">
-                            <i class="fas fa-briefcase"></i>
-                        </div>
-                    </div>
-                    <div class="stat-value" id="totalJobs">0</div>
-                    <div class="stat-description">All job postings</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-header">
-                        <div class="stat-title">Active Jobs</div>
-                        <div class="stat-icon">
-                            <i class="fas fa-check-circle"></i>
-                        </div>
-                    </div>
-                    <div class="stat-value" id="activeJobs">0</div>
-                    <div class="stat-description">Currently published</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-header">
-                        <div class="stat-title">Featured Jobs</div>
-                        <div class="stat-icon">
-                            <i class="fas fa-star"></i>
-                        </div>
-                    </div>
-                    <div class="stat-value" id="featuredJobs">0</div>
-                    <div class="stat-description">Highlighted positions</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-header">
-                        <div class="stat-title">Added This Week</div>
-                        <div class="stat-icon">
-                            <i class="fas fa-calendar-plus"></i>
-                        </div>
-                    </div>
-                    <div class="stat-value" id="recentJobs">0</div>
-                    <div class="stat-description">New this week</div>
-                </div>
-            </div>
-
-            <!-- Jobs Management -->
-            <div class="dashboard-section">
-                <div class="section-header">
-                    <h2 class="section-title">
-                        <i class="fas fa-list"></i>
-                        All Job Postings
-                    </h2>
-                    <div style="display: flex; gap: 1rem; align-items: center;">
-                        <select id="filterStatus" onchange="filterJobs()" class="btn btn-secondary btn-sm">
-                            <option value="all">All Jobs</option>
-                            <option value="active">Active Only</option>
-                            <option value="inactive">Inactive Only</option>
-                        </select>
-                        <button onclick="openModal()" class="btn btn-primary">
-                            <i class="fas fa-plus"></i>
-                            Add Job
-                        </button>
-                    </div>
-                </div>
-
-                <div class="section-content" id="jobsContent">
-                    <!-- Content will be dynamically loaded here -->
-                </div>
-
-                <!-- Jobs Table -->
-                <div id="jobsTable" style="display: none;">
-                    <table class="jobs-table">
-                        <thead>
-                            <tr>
-                                <th>Job Title</th>
-                                <th>Location</th>
-                                <th>Type</th>
-                                <th>Status</th>
-                                <th>Published</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody id="jobsTableBody">
-                            <!-- Jobs will be loaded here -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- Team Management -->
-            <div class="dashboard-section">
-                <div class="section-header">
-                    <h2 class="section-title">Meet Our Team</h2>
-                    <button onclick="openTeamModal()" class="btn-primary">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                            <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                        Add Team Member
-                    </button>
-                </div>
-
-                <!-- Team Loading State -->
-                <div id="teamLoading" class="loading" style="display: none;">
-                    <div class="spinner"></div>
-                    <p>Loading team members...</p>
-                </div>
-
-                <!-- Team Empty State -->
-                <div id="teamEmptyState" class="empty-state" style="display: none;">
-                    <h3>No team members found</h3>
-                    <p>Get started by adding your first team member.</p>
-                    <button onclick="openTeamModal()" class="btn-primary">Add First Team Member</button>
-                </div>
-
-                <!-- Team Members Grid -->
-                <div id="teamGrid" style="display: none;">
-                    <div class="team-grid" id="teamGridContent">
-                        <!-- Team members will be loaded here -->
-                    </div>
-                </div>
-            </div>
-        </div>
+<body>
+<div class="wrap admin">
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <a href="/" aria-label="BSH Technologies website"><img src="/images/bsh-technologies.png" alt="BSH Technologies" width="120" height="30"></a>
+      <span class="topbar-title">Admin dashboard</span>
     </div>
+    <nav class="topbar-nav" aria-label="Admin actions">
+      <button type="button" onclick="refreshJobs()" class="btn btn-soft btn-xs">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+        Refresh
+      </button>
+      <a href="/" class="btn btn-soft btn-xs">Website</a>
+      <button type="button" onclick="changePassword()" class="btn btn-soft btn-xs">Change password</button>
+      <button type="button" onclick="logout()" class="btn btn-soft btn-xs">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg>
+        Log out
+      </button>
+    </nav>
+  </header>
 
-    <!-- Add/Edit Job Modal -->
-    <div id="modal" class="modal-overlay">
-        <div class="modal">
-            <div class="modal-header">
-                <h3 class="modal-title" id="modalTitle">Add New Job</h3>
-                <button onclick="closeModal()" class="close-btn">&times;</button>
-            </div>
-            
-            <form id="jobForm">
-                <div class="form-group">
-                    <label for="title" class="form-label">Job Title *</label>
-                    <input type="text" id="title" name="title" class="form-input" required>
-                </div>
+  <main id="main">
+    <!-- Page intro -->
+    <section class="intro" aria-labelledby="page-heading">
+      <div>
+        <p class="label">Careers</p>
+        <h1 class="h2" id="page-heading">Job postings</h1>
+        <p class="body">Manage and monitor all career opportunities.</p>
+      </div>
+      <button type="button" onclick="openModal()" class="btn btn-brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Add new job
+      </button>
+    </section>
 
-                <div class="form-group">
-                    <label for="description" class="form-label">Job Description *</label>
-                    <textarea id="description" name="description" class="form-input form-textarea" required></textarea>
-                </div>
+    <!-- Statistics -->
+    <section class="grid-4 stats" aria-label="Job statistics">
+      <div class="card stat-tile">
+        <span class="label">Total jobs</span>
+        <span class="v" id="totalJobs">0</span>
+        <span class="d">All job postings</span>
+      </div>
+      <div class="card stat-tile">
+        <span class="label">Active jobs</span>
+        <span class="v" id="activeJobs">0</span>
+        <span class="d">Currently published</span>
+      </div>
+      <div class="card stat-tile">
+        <span class="label">Featured jobs</span>
+        <span class="v" id="featuredJobs">0</span>
+        <span class="d">Highlighted positions</span>
+      </div>
+      <div class="card stat-tile">
+        <span class="label">Added this week</span>
+        <span class="v" id="recentJobs">0</span>
+        <span class="d">New this week</span>
+      </div>
+    </section>
 
-                <div class="form-group">
-                    <label class="form-label">Requirements *</label>
-                    <div id="requirementsContainer" class="array-container">
-                        <div class="array-item">
-                            <input type="text" placeholder="e.g., Strong Python programming skills" class="requirement form-input">
-                            <button type="button" class="btn-danger" onclick="removeArrayItem(this)">Remove</button>
-                        </div>
-                    </div>
-                    <button type="button" class="btn-secondary btn-small" onclick="addArrayItem('requirementsContainer', 'requirement')">Add Requirement</button>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">Required Skills *</label>
-                    <div id="skillsContainer" class="array-container">
-                        <div class="array-item">
-                            <input type="text" placeholder="e.g., Python" class="skill form-input">
-                            <button type="button" class="btn-danger" onclick="removeArrayItem(this)">Remove</button>
-                        </div>
-                    </div>
-                    <button type="button" class="btn-secondary btn-small" onclick="addArrayItem('skillsContainer', 'skill')">Add Skill</button>
-                </div>
-
-                <div class="form-group">
-                    <label for="eligibility" class="form-label">Eligibility *</label>
-                    <input type="text" id="eligibility" name="eligibility" class="form-input" value="Third-year students (B.Tech/B.E./MCA/BCA or similar)" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="location" class="form-label">Location *</label>
-                    <input type="text" id="location" name="location" class="form-input" value="Remote (India)" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="duration" class="form-label">Duration *</label>
-                    <input type="text" id="duration" name="duration" class="form-input" value="2-6 months" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="jobType" class="form-label">Job Type *</label>
-                    <select id="jobType" name="jobType" class="form-input form-select" required>
-                        <option value="internship">Internship</option>
-                        <option value="fulltime">Full-time</option>
-                        <option value="parttime">Part-time</option>
-                        <option value="contract">Contract</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <input type="hidden" id="applicationUrl" name="applicationUrl" value="/internship-application.html">
-                    <small style="color: #6b7280; margin-top: 0.25rem; display: block;">
-                        Job detail page will be available at: <code>/job/[auto-generated-slug]</code>
-                    </small>
-                </div>
-
-                <div class="form-group">
-                    <div class="checkbox-group">
-                        <div class="checkbox-item">
-                            <input type="checkbox" id="isActive" name="isActive" checked>
-                            <label for="isActive">Published (Show on website)</label>
-                        </div>
-                        <div class="checkbox-item">
-                            <input type="checkbox" id="featured" name="featured">
-                            <label for="featured">Featured Position (Highlight with ⭐)</label>
-                        </div>
-                    </div>
-                </div>
-
-                <div style="display: flex; gap: 1rem; justify-content: flex-end;">
-                    <button type="button" onclick="closeModal()" class="btn-secondary">Cancel</button>
-                    <button type="submit" class="btn-primary">Save Job</button>
-                </div>
-            </form>
+    <!-- Jobs management -->
+    <section class="card panel-card" aria-labelledby="jobs-heading">
+      <div class="panel-head">
+        <h2 class="h4" id="jobs-heading">All job postings</h2>
+        <div class="panel-tools">
+          <label for="filterStatus">Show</label>
+          <select id="filterStatus" onchange="filterJobs()" class="input">
+            <option value="all">All Jobs</option>
+            <option value="active">Active Only</option>
+            <option value="inactive">Inactive Only</option>
+          </select>
+          <button type="button" onclick="openModal()" class="btn btn-soft btn-xs">Add job</button>
         </div>
-    </div>
+      </div>
 
-    <!-- Change Password Modal -->
-    <div id="passwordModal" class="modal-overlay">
-        <div class="modal">
-            <div class="modal-header">
-                <h3 class="modal-title">Change Password</h3>
-                <button onclick="closePasswordModal()" class="close-btn">&times;</button>
-            </div>
-            
-            <form id="passwordForm">
-                <div class="form-group">
-                    <label for="currentPassword" class="form-label">Current Password *</label>
-                    <input type="password" id="currentPassword" name="currentPassword" class="form-input" required>
-                </div>
+      <div id="loading" class="skeleton short" role="status" aria-label="Loading jobs" style="display: none;"></div>
 
-                <div class="form-group">
-                    <label for="newPassword" class="form-label">New Password *</label>
-                    <input type="password" id="newPassword" name="newPassword" class="form-input" minlength="8" required>
-                    <small style="color: #6b7280; margin-top: 0.25rem; display: block;">
-                        Password must be at least 8 characters long
-                    </small>
-                </div>
+      <div class="section-content" id="jobsContent" aria-live="polite">
+        <!-- Content will be dynamically loaded here -->
+      </div>
 
-                <div class="form-group">
-                    <label for="confirmNewPassword" class="form-label">Confirm New Password *</label>
-                    <input type="password" id="confirmNewPassword" name="confirmNewPassword" class="form-input" minlength="8" required>
-                </div>
+      <!-- Legacy container toggled by showLoading(); rows render into #jobsContent -->
+      <div id="jobsTable" style="display: none;"></div>
+    </section>
 
-                <div id="passwordAlert" class="alert" style="display: none;"></div>
-
-                <div style="display: flex; gap: 1rem; justify-content: flex-end;">
-                    <button type="button" onclick="closePasswordModal()" class="btn-secondary">Cancel</button>
-                    <button type="submit" class="btn-primary">Change Password</button>
-                </div>
-            </form>
+    <!-- Team management -->
+    <section aria-labelledby="team-heading">
+      <div class="team-head">
+        <div>
+          <p class="label">About page</p>
+          <h2 class="h3" id="team-heading">Meet our team</h2>
         </div>
-    </div>
+        <button type="button" onclick="openTeamModal()" class="btn btn-soft btn-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Add team member
+        </button>
+      </div>
 
-    <!-- Add/Edit Team Member Modal -->
-    <div id="teamModal" class="modal-overlay">
-        <div class="modal">
-            <div class="modal-header">
-                <h3 class="modal-title" id="teamModalTitle">Add Team Member</h3>
-                <button onclick="closeTeamModal()" class="close-btn">&times;</button>
-            </div>
-            
-            <form id="teamForm">
-                <div class="form-group">
-                    <label for="memberName" class="form-label">Full Name *</label>
-                    <input type="text" id="memberName" name="memberName" class="form-input" required>
-                </div>
+      <!-- Team Loading State -->
+      <div id="teamLoading" class="skeleton" role="status" style="display: none;">
+        <p class="sr-only">Loading team members...</p>
+      </div>
 
-                <div class="form-group">
-                    <label for="memberPosition" class="form-label">Position/Title *</label>
-                    <input type="text" id="memberPosition" name="memberPosition" class="form-input" required>
-                </div>
+      <!-- Team Empty State -->
+      <div id="teamEmptyState" class="empty" style="display: none;">
+        <h3>No team members found</h3>
+        <p>Get started by adding your first team member.</p>
+        <button type="button" onclick="openTeamModal()" class="btn btn-soft btn-sm">Add first team member</button>
+      </div>
 
-                <div class="form-group">
-                    <label for="memberBio" class="form-label">Bio/Description *</label>
-                    <textarea id="memberBio" name="memberBio" class="form-input" rows="4" required placeholder="Brief description of the team member's role, expertise, and background..."></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label for="memberImage" class="form-label">Profile Image URL</label>
-                    <input type="url" id="memberImage" name="memberImage" class="form-input" placeholder="https://example.com/image.jpg">
-                    <small style="color: #6b7280; margin-top: 0.25rem; display: block;">
-                        Optional: URL to profile image (recommended size: 300x300px)
-                    </small>
-                </div>
-
-                <div class="form-group">
-                    <label for="memberEmail" class="form-label">Email Address</label>
-                    <input type="email" id="memberEmail" name="memberEmail" class="form-input" placeholder="team.member@bshtech.com">
-                </div>
-
-                <div class="form-group">
-                    <label for="memberLinkedIn" class="form-label">LinkedIn Profile</label>
-                    <input type="url" id="memberLinkedIn" name="memberLinkedIn" class="form-input" placeholder="https://linkedin.com/in/username">
-                </div>
-
-                <div class="form-group">
-                    <label for="memberOrder" class="form-label">Display Order</label>
-                    <input type="number" id="memberOrder" name="memberOrder" class="form-input" value="1" min="1">
-                    <small style="color: #6b7280; margin-top: 0.25rem; display: block;">
-                        Order in which team members appear (1 = first, 2 = second, etc.)
-                    </small>
-                </div>
-
-                <div class="form-group">
-                    <div class="checkbox-group">
-                        <div class="checkbox-item">
-                            <input type="checkbox" id="memberActive" name="memberActive" checked>
-                            <label for="memberActive">Active (Show on website)</label>
-                        </div>
-                        <div class="checkbox-item">
-                            <input type="checkbox" id="memberFeatured" name="memberFeatured">
-                            <label for="memberFeatured">Featured Member (Highlight on team page)</label>
-                        </div>
-                    </div>
-                </div>
-
-                <div style="display: flex; gap: 1rem; justify-content: flex-end;">
-                    <button type="button" onclick="closeTeamModal()" class="btn-secondary">Cancel</button>
-                    <button type="submit" class="btn-primary">Save Team Member</button>
-                </div>
-            </form>
+      <!-- Team Members Grid -->
+      <div id="teamGrid" style="display: none;">
+        <div class="team-grid" id="teamGridContent">
+          <!-- Team members will be loaded here -->
         </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Toast notifications -->
+<div class="toasts" id="toastRegion" role="status" aria-live="polite"></div>
+
+<!-- Add/Edit Job dialog -->
+<dialog id="modal" class="sheet" aria-labelledby="modalTitle">
+  <div class="sheet-head">
+    <h2 class="h4" id="modalTitle">Add New Job</h2>
+    <button type="button" onclick="closeModal()" class="icon-btn" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="sheet-body">
+    <form id="jobForm" class="form">
+      <div class="field">
+        <label for="title">Job title</label>
+        <input type="text" id="title" name="title" class="input" required>
+      </div>
+
+      <div class="field">
+        <label for="description">Job description</label>
+        <textarea id="description" name="description" class="input" required></textarea>
+      </div>
+
+      <div class="field">
+        <label id="requirements-label">Requirements <span class="opt">(at least 3)</span></label>
+        <div id="requirementsContainer" class="array-container" role="group" aria-labelledby="requirements-label">
+          <div class="array-item">
+            <input type="text" placeholder="e.g., Strong Python programming skills" class="requirement input" aria-label="Requirement">
+            <button type="button" class="btn btn-soft btn-xs" onclick="removeArrayItem(this)">Remove</button>
+          </div>
+        </div>
+        <button type="button" class="btn btn-soft btn-xs" onclick="addArrayItem('requirementsContainer', 'requirement')">Add requirement</button>
+      </div>
+
+      <div class="field">
+        <label id="skills-label">Required skills <span class="opt">(at least 3)</span></label>
+        <div id="skillsContainer" class="array-container" role="group" aria-labelledby="skills-label">
+          <div class="array-item">
+            <input type="text" placeholder="e.g., Python" class="skill input" aria-label="Skill">
+            <button type="button" class="btn btn-soft btn-xs" onclick="removeArrayItem(this)">Remove</button>
+          </div>
+        </div>
+        <button type="button" class="btn btn-soft btn-xs" onclick="addArrayItem('skillsContainer', 'skill')">Add skill</button>
+      </div>
+
+      <div class="field">
+        <label for="eligibility">Eligibility</label>
+        <input type="text" id="eligibility" name="eligibility" class="input" value="Third-year students (B.Tech/B.E./MCA/BCA or similar)" required>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="location">Location</label>
+          <input type="text" id="location" name="location" class="input" value="Remote (India)" required>
+        </div>
+        <div class="field">
+          <label for="duration">Duration</label>
+          <input type="text" id="duration" name="duration" class="input" value="2-6 months" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="jobType">Job type</label>
+        <select id="jobType" name="jobType" class="input" required>
+          <option value="internship">Internship</option>
+          <option value="fulltime">Full-time</option>
+          <option value="parttime">Part-time</option>
+          <option value="contract">Contract</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <input type="hidden" id="applicationUrl" name="applicationUrl" value="/internship-application.html">
+        <p class="hint">Job detail page will be available at <code>/job/[auto-generated-slug]</code></p>
+      </div>
+
+      <div class="checks-row">
+        <label class="check" for="isActive">
+          <input type="checkbox" id="isActive" name="isActive" checked>
+          Published (show on website)
+        </label>
+        <label class="check" for="featured">
+          <input type="checkbox" id="featured" name="featured">
+          Featured position
+        </label>
+      </div>
+
+      <div class="sheet-actions">
+        <button type="button" onclick="closeModal()" class="btn btn-soft btn-sm">Cancel</button>
+        <button type="submit" class="btn btn-brand btn-sm">Save job</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<!-- Change Password dialog -->
+<dialog id="passwordModal" class="sheet narrow" aria-labelledby="passwordModalTitle">
+  <div class="sheet-head">
+    <h2 class="h4" id="passwordModalTitle">Change password</h2>
+    <button type="button" onclick="closePasswordModal()" class="icon-btn" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="sheet-body">
+    <form id="passwordForm" class="form">
+      <div class="field">
+        <label for="currentPassword">Current password</label>
+        <input type="password" id="currentPassword" name="currentPassword" class="input" autocomplete="current-password" required>
+      </div>
+
+      <div class="field">
+        <label for="newPassword">New password</label>
+        <input type="password" id="newPassword" name="newPassword" class="input" autocomplete="new-password" minlength="8" required aria-describedby="newPasswordHint">
+        <p class="hint" id="newPasswordHint">At least 8 characters.</p>
+      </div>
+
+      <div class="field">
+        <label for="confirmNewPassword">Confirm new password</label>
+        <input type="password" id="confirmNewPassword" name="confirmNewPassword" class="input" autocomplete="new-password" minlength="8" required>
+      </div>
+
+      <div id="passwordAlert" class="form-status" role="alert" aria-live="assertive" style="display: none;"></div>
+
+      <div class="sheet-actions">
+        <button type="button" onclick="closePasswordModal()" class="btn btn-soft btn-sm">Cancel</button>
+        <button type="submit" class="btn btn-brand btn-sm">Change password</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<!-- Add/Edit Team Member dialog -->
+<dialog id="teamModal" class="sheet" aria-labelledby="teamModalTitle">
+  <div class="sheet-head">
+    <h2 class="h4" id="teamModalTitle">Add Team Member</h2>
+    <button type="button" onclick="closeTeamModal()" class="icon-btn" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="sheet-body">
+    <form id="teamForm" class="form">
+      <div class="row">
+        <div class="field">
+          <label for="memberName">Full name</label>
+          <input type="text" id="memberName" name="memberName" class="input" autocomplete="off" required>
+        </div>
+        <div class="field">
+          <label for="memberPosition">Position / title</label>
+          <input type="text" id="memberPosition" name="memberPosition" class="input" autocomplete="off" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="memberBio">Bio / description</label>
+        <textarea id="memberBio" name="memberBio" class="input" rows="4" required placeholder="Brief description of the team member's role, expertise, and background..."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="memberImage">Profile image URL <span class="opt">(optional)</span></label>
+        <input type="url" id="memberImage" name="memberImage" class="input" placeholder="https://example.com/image.jpg" aria-describedby="memberImageHint">
+        <p class="hint" id="memberImageHint">Recommended size: 300 x 300 px.</p>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="memberEmail">Email address <span class="opt">(optional)</span></label>
+          <input type="email" id="memberEmail" name="memberEmail" class="input" autocomplete="off" placeholder="team.member@bshtech.com">
+        </div>
+        <div class="field">
+          <label for="memberLinkedIn">LinkedIn profile <span class="opt">(optional)</span></label>
+          <input type="url" id="memberLinkedIn" name="memberLinkedIn" class="input" placeholder="https://linkedin.com/in/username">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="memberOrder">Display order</label>
+        <input type="number" id="memberOrder" name="memberOrder" class="input" value="1" min="1" aria-describedby="memberOrderHint">
+        <p class="hint" id="memberOrderHint">Order in which team members appear (1 = first, 2 = second, and so on).</p>
+      </div>
+
+      <div class="checks-row">
+        <label class="check" for="memberActive">
+          <input type="checkbox" id="memberActive" name="memberActive" checked>
+          Active (show on website)
+        </label>
+        <label class="check" for="memberFeatured">
+          <input type="checkbox" id="memberFeatured" name="memberFeatured">
+          Featured member
+        </label>
+      </div>
+
+      <div class="sheet-actions">
+        <button type="button" onclick="closeTeamModal()" class="btn btn-soft btn-sm">Cancel</button>
+        <button type="submit" class="btn btn-brand btn-sm">Save team member</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<!-- Destructive-action confirm dialog -->
+<dialog id="confirmDialog" class="sheet narrow" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+  <form method="dialog" class="sheet-body">
+    <h2 class="h4" id="confirmTitle">Are you sure?</h2>
+    <p class="body" id="confirmMessage" style="margin:8px 0 20px"></p>
+    <div class="sheet-actions">
+      <button type="submit" value="cancel" class="btn btn-soft btn-sm" autofocus>Cancel</button>
+      <button type="submit" value="confirm" class="btn btn-danger btn-sm" id="confirmOk">Delete</button>
     </div>
+  </form>
+</dialog>
 
-    <!-- Footer -->
-    <div data-include="footer"></div>
-
-    <!-- Scripts -->
-    <script src="/js/includes.js"></script>
-    <script src="/js/admin-auth.js"></script>
-    <script src="/js/sanity-config.js"></script>
-    <script>
+<!-- Scripts -->
+<script src="/js/admin-auth.js"></script>
+<script src="/js/sanity-config.js"></script>
+<script>
         let jobs = [];
         let editingJobId = null;
 
@@ -1202,6 +464,52 @@
         document.addEventListener('DOMContentLoaded', function() {
             loadJobs();
         });
+
+        // ---- DOM helpers: CMS data is only ever written with textContent / properties ----
+        function el(tag, className, text) {
+            const node = document.createElement(tag);
+            if (className) node.className = className;
+            if (text !== undefined && text !== null) node.textContent = String(text);
+            return node;
+        }
+
+        function actionButton(label, onClick, title) {
+            const button = el('button', 'btn btn-soft btn-xs', label);
+            button.type = 'button';
+            if (title) button.title = title;
+            button.addEventListener('click', onClick);
+            return button;
+        }
+
+        function statusPill(isLive, label) {
+            const pill = el('span', isLive ? 'pill live' : 'pill');
+            pill.append(el('span', 'dt'), document.createTextNode(label));
+            return pill;
+        }
+
+        // Native <dialog> open/close
+        function openDialog(dialog) {
+            if (!dialog.open) dialog.showModal();
+        }
+
+        function closeDialog(dialog) {
+            if (dialog.open) dialog.close();
+        }
+
+        // Confirm step for destructive actions (resolves true only on explicit confirm)
+        function confirmDestructive(message, actionLabel) {
+            const dialog = document.getElementById('confirmDialog');
+            if (!dialog || typeof dialog.showModal !== 'function') {
+                return Promise.resolve(window.confirm(message));
+            }
+            document.getElementById('confirmMessage').textContent = message;
+            document.getElementById('confirmOk').textContent = actionLabel || 'Delete';
+            dialog.returnValue = '';
+            return new Promise(resolve => {
+                dialog.addEventListener('close', () => resolve(dialog.returnValue === 'confirm'), { once: true });
+                dialog.showModal();
+            });
+        }
 
         // Notification system
         function showNotification(message, type = 'info', duration = 5000) {
@@ -1212,16 +520,10 @@
             }
 
             // Create notification
-            const notification = document.createElement('div');
-            notification.className = `notification ${type}`;
-            notification.innerHTML = `
-                <div style="display: flex; align-items: center; gap: 0.5rem;">
-                    <i class="fas ${getNotificationIcon(type)}"></i>
-                    <span>${message}</span>
-                </div>
-            `;
+            const notification = el('div', `notification ${type}`);
+            notification.append(el('span', 'dt'), el('span', null, message));
 
-            document.body.appendChild(notification);
+            document.getElementById('toastRegion').appendChild(notification);
 
             // Show notification
             setTimeout(() => notification.classList.add('show'), 100);
@@ -1233,37 +535,12 @@
             }, duration);
         }
 
-        function getNotificationIcon(type) {
-            switch (type) {
-                case 'success': return 'fa-check-circle';
-                case 'error': return 'fa-times-circle';
-                case 'warning': return 'fa-exclamation-triangle';
-                case 'info': return 'fa-info-circle';
-                default: return 'fa-info-circle';
-            }
-        }
-
-        // Loading system
-        function showLoading(show) {
-            const existing = document.querySelector('.loading-overlay');
-            if (existing) {
-                existing.remove();
-            }
-
-            if (show) {
-                const overlay = document.createElement('div');
-                overlay.className = 'loading-overlay';
-                overlay.innerHTML = '<div class="loading-spinner"></div>';
-                document.body.appendChild(overlay);
-            }
-        }
-
         // Modal functions
         function openModal(jobId = null) {
             editingJobId = jobId;
             const modal = document.getElementById('modal');
             const modalTitle = document.getElementById('modalTitle');
-            
+
             if (jobId) {
                 modalTitle.textContent = 'Edit Job';
                 const job = jobs.find(j => j._id === jobId);
@@ -1274,25 +551,15 @@
                 modalTitle.textContent = 'Add New Job';
                 document.getElementById('jobForm').reset();
                 // Reset arrays
-                document.getElementById('requirementsContainer').innerHTML = `
-                    <div class="array-item">
-                        <input type="text" placeholder="e.g., Strong Python programming skills" class="requirement form-input">
-                        <button type="button" class="btn-danger" onclick="removeArrayItem(this)">Remove</button>
-                    </div>
-                `;
-                document.getElementById('skillsContainer').innerHTML = `
-                    <div class="array-item">
-                        <input type="text" placeholder="e.g., Python" class="skill form-input">
-                        <button type="button" class="btn-danger" onclick="removeArrayItem(this)">Remove</button>
-                    </div>
-                `;
+                fillArrayContainer('requirementsContainer', 'requirement', [''], 'e.g., Strong Python programming skills');
+                fillArrayContainer('skillsContainer', 'skill', [''], 'e.g., Python');
             }
-            
-            modal.style.display = 'flex';
+
+            openDialog(modal);
         }
 
         function closeModal() {
-            document.getElementById('modal').style.display = 'none';
+            closeDialog(document.getElementById('modal'));
             editingJobId = null;
         }
 
@@ -1306,35 +573,36 @@
             document.getElementById('isActive').checked = job.isActive;
             document.getElementById('featured').checked = job.featured;
 
-            // Populate requirements
-            const requirementsContainer = document.getElementById('requirementsContainer');
-            requirementsContainer.innerHTML = job.requirements.map(req => `
-                <div class="array-item">
-                    <input type="text" value="${req}" class="requirement form-input">
-                    <button type="button" class="btn-danger" onclick="removeArrayItem(this)">Remove</button>
-                </div>
-            `).join('');
-
-            // Populate skills
-            const skillsContainer = document.getElementById('skillsContainer');
-            skillsContainer.innerHTML = job.skills.map(skill => `
-                <div class="array-item">
-                    <input type="text" value="${skill}" class="skill form-input">
-                    <button type="button" class="btn-danger" onclick="removeArrayItem(this)">Remove</button>
-                </div>
-            `).join('');
+            // Populate requirements and skills (values set as properties, never as HTML)
+            fillArrayContainer('requirementsContainer', 'requirement', job.requirements || []);
+            fillArrayContainer('skillsContainer', 'skill', job.skills || []);
         }
 
         // Array management functions
+        const ARRAY_ITEM_LABELS = { requirement: 'Requirement', skill: 'Skill' };
+
+        function createArrayItem(className, value, placeholder) {
+            const item = el('div', 'array-item');
+            const input = el('input', `${className} input`);
+            input.type = 'text';
+            input.placeholder = placeholder || 'Add new item';
+            input.setAttribute('aria-label', ARRAY_ITEM_LABELS[className] || 'Item');
+            if (value) input.value = value;
+            const remove = el('button', 'btn btn-soft btn-xs', 'Remove');
+            remove.type = 'button';
+            remove.addEventListener('click', () => removeArrayItem(remove));
+            item.append(input, remove);
+            return item;
+        }
+
+        function fillArrayContainer(containerId, className, values, placeholder) {
+            const container = document.getElementById(containerId);
+            container.replaceChildren(...values.map(value => createArrayItem(className, value, placeholder)));
+        }
+
         function addArrayItem(containerId, className) {
             const container = document.getElementById(containerId);
-            const newItem = document.createElement('div');
-            newItem.className = 'array-item';
-            newItem.innerHTML = `
-                <input type="text" placeholder="Add new item" class="${className} form-input">
-                <button type="button" class="btn-danger" onclick="removeArrayItem(this)">Remove</button>
-            `;
-            container.appendChild(newItem);
+            container.appendChild(createArrayItem(className));
         }
 
         function removeArrayItem(button) {
@@ -1347,7 +615,7 @@
         // Form submission
         document.getElementById('jobForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            
+
             const formData = new FormData(e.target);
             const requirements = Array.from(document.querySelectorAll('.requirement')).map(input => input.value).filter(Boolean);
             const skills = Array.from(document.querySelectorAll('.skill')).map(input => input.value).filter(Boolean);
@@ -1389,10 +657,10 @@
                     // Create new job
                     await createJob(jobData);
                 }
-                
+
                 closeModal();
                 loadJobs();
-                
+
             } catch (error) {
                 console.error('Error saving job:', error);
                 alert('Failed to save job. Please try again.');
@@ -1421,7 +689,7 @@
                 method: 'POST',
                 headers: getSanityHeaders(),
                 body: JSON.stringify({
-                    mutations: [{ 
+                    mutations: [{
                         patch: {
                             id: jobId,
                             set: jobData
@@ -1438,7 +706,7 @@
         }
 
         async function deleteJob(jobId) {
-            if (!confirm('Are you sure you want to delete this job?')) {
+            if (!(await confirmDestructive('Are you sure you want to delete this job?', 'Delete job'))) {
                 return;
             }
 
@@ -1471,7 +739,7 @@
         // Load jobs from Sanity with fallback
         async function loadJobs() {
             showLoading(true);
-            
+
             try {
                 // Check if Sanity is configured
                 if (SANITY_CONFIG.token === 'YOUR_SANITY_TOKEN_HERE' || !SANITY_CONFIG.token) {
@@ -1496,7 +764,7 @@
                     featured,
                     publishedAt
                 }`);
-                
+
                 if (!response.ok) {
                     const errorText = await response.text();
                     console.error('Sanity API Error:', errorText);
@@ -1504,13 +772,13 @@
                     loadDemoJobs();
                     return;
                 }
-                
+
                 const data = await response.json();
                 jobs = data.result || [];
-                
+
                 updateStats();
                 renderJobsTable();
-                
+
             } catch (error) {
                 console.error('Error loading jobs:', error);
                 console.warn('Falling back to demo data');
@@ -1575,7 +843,7 @@
 
             updateStats();
             renderJobsTable();
-            
+
             // Show notification about demo mode
             showNotification('Demo mode: Using sample data. Configure Sanity API token to manage real jobs.', 'info');
         }
@@ -1600,7 +868,7 @@
         // Render jobs table
         function renderJobsTable() {
             const filterStatus = document.getElementById('filterStatus').value;
-            
+
             let filteredJobs = jobs;
             if (filterStatus === 'active') {
                 filteredJobs = jobs.filter(job => job.isActive);
@@ -1618,85 +886,84 @@
                 return;
             }
 
-            const tableHtml = `
-                <div style="overflow-x: auto;">
-                    <table style="width: 100%; border-collapse: collapse;">
-                        <thead>
-                            <tr style="background: #f8fafc; border-bottom: 2px solid #e2e8f0;">
-                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: #374151;">Job Title</th>
-                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: #374151;">Location</th>
-                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: #374151;">Type</th>
-                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: #374151;">Status</th>
-                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: #374151;">Published</th>
-                                <th style="padding: 1rem; text-align: left; font-weight: 600; color: #374151;">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${filteredJobs.map(job => `
-                                <tr style="border-bottom: 1px solid #e2e8f0;">
-                                    <td style="padding: 1rem;">
-                                        <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                            <strong style="color: #1e293b;">${job.title}</strong>
-                                            ${job.featured ? '<i class="fas fa-star" style="color: #f59e0b;" title="Featured"></i>' : ''}
-                                        </div>
-                                    </td>
-                                    <td style="padding: 1rem; color: #64748b;">${job.location}</td>
-                                    <td style="padding: 1rem; color: #64748b;">${job.jobType}</td>
-                                    <td style="padding: 1rem;">
-                                        <span class="btn btn-sm" style="background: ${job.isActive ? '#10b981' : '#6b7280'}; color: white; font-size: 0.75rem; padding: 0.25rem 0.75rem;">
-                                            ${job.isActive ? 'Active' : 'Inactive'}
-                                        </span>
-                                        ${job.featured ? '<span class="btn btn-sm" style="background: #f59e0b; color: white; font-size: 0.75rem; padding: 0.25rem 0.75rem; margin-left: 0.5rem;">Featured</span>' : ''}
-                                    </td>
-                                    <td style="padding: 1rem; color: #64748b;">${new Date(job.publishedAt).toLocaleDateString()}</td>
-                                    <td style="padding: 1rem;">
-                                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                                            <a href="/job/${job.slug?.current || job.slug}" class="btn btn-sm" style="background: #3b82f6; color: white; text-decoration: none;" target="_blank">
-                                                <i class="fas fa-external-link-alt"></i>
-                                            </a>
-                                            <button class="btn btn-sm btn-secondary" onclick="openModal('${job._id}')" title="Edit">
-                                                <i class="fas fa-edit"></i>
-                                            </button>
-                                            <button class="btn btn-sm btn-warning" onclick="toggleJobStatus('${job._id}')" title="${job.isActive ? 'Deactivate' : 'Activate'}">
-                                                <i class="fas ${job.isActive ? 'fa-eye-slash' : 'fa-eye'}"></i>
-                                            </button>
-                                            <button class="btn btn-sm btn-danger" onclick="deleteJob('${job._id}')" title="Delete">
-                                                <i class="fas fa-trash"></i>
-                                            </button>
-                                        </div>
-                                    </td>
-                                </tr>
-                            `).join('')}
-                        </tbody>
-                    </table>
-                </div>
-            `;
+            const scroller = el('div', 'table-scroll');
+            const table = el('table', 'data-table');
+            const thead = el('thead');
+            const headRow = el('tr');
+            ['Job Title', 'Location', 'Type', 'Status', 'Published', 'Actions'].forEach(label => {
+                const th = el('th', null, label);
+                th.scope = 'col';
+                headRow.appendChild(th);
+            });
+            thead.appendChild(headRow);
 
-            jobsContent.innerHTML = tableHtml;
+            const tbody = el('tbody');
+            filteredJobs.forEach(job => tbody.appendChild(buildJobRow(job)));
+
+            table.append(thead, tbody);
+            scroller.appendChild(table);
+            jobsContent.replaceChildren(scroller);
+        }
+
+        function buildJobRow(job) {
+            const row = el('tr');
+
+            const titleCell = el('td');
+            titleCell.appendChild(el('span', 'cell-title', job.title));
+
+            const statusCell = el('td');
+            const pills = el('div', 'pills');
+            pills.appendChild(statusPill(job.isActive, job.isActive ? 'Active' : 'Inactive'));
+            if (job.featured) pills.appendChild(el('span', 'pill', 'Featured'));
+            statusCell.appendChild(pills);
+
+            const dateCell = el('td', 'num', new Date(job.publishedAt).toLocaleDateString());
+
+            const actionsCell = el('td');
+            const actions = el('div', 'row-actions');
+            const view = el('a', 'btn btn-soft btn-xs', 'View');
+            view.href = '/job/' + encodeURIComponent(String(job.slug?.current || job.slug || ''));
+            view.target = '_blank';
+            view.rel = 'noopener';
+            view.setAttribute('aria-label', `View ${job.title || 'job'} (opens in a new tab)`);
+            actions.append(
+                view,
+                actionButton('Edit', () => openModal(job._id), 'Edit'),
+                actionButton(job.isActive ? 'Deactivate' : 'Activate', () => toggleJobStatus(job._id), job.isActive ? 'Deactivate' : 'Activate'),
+                actionButton('Delete', () => deleteJob(job._id), 'Delete')
+            );
+            actionsCell.appendChild(actions);
+
+            row.append(
+                titleCell,
+                el('td', 'cell-muted', job.location),
+                el('td', 'cell-muted', job.jobType),
+                statusCell,
+                dateCell,
+                actionsCell
+            );
+            return row;
         }
 
         // Utility functions
         function showLoading(show) {
-            document.getElementById('loading').style.display = show ? 'block' : 'none';
+            const loading = document.getElementById('loading');
+            if (loading) loading.style.display = show ? 'block' : 'none';
             if (show) {
                 document.getElementById('jobsTable').style.display = 'none';
-                document.getElementById('emptyState').style.display = 'none';
+                const emptyState = document.getElementById('emptyState');
+                if (emptyState) emptyState.style.display = 'none';
             }
         }
 
         function showEmptyState(message, subtitle = 'Get started by adding your first job posting.') {
-            const emptyStateHtml = `
-                <div class="empty-state">
-                    <i class="fas fa-briefcase"></i>
-                    <h3>${message}</h3>
-                    <p>${subtitle}</p>
-                    <button onclick="openModal()" class="btn btn-primary">
-                        <i class="fas fa-plus"></i> Add First Job
-                    </button>
-                </div>
-            `;
-            
-            document.querySelector('.section-content').innerHTML = emptyStateHtml;
+            const empty = el('div', 'empty');
+            const button = el('button', 'btn btn-soft btn-sm', 'Add first job');
+            button.type = 'button';
+            button.addEventListener('click', () => openModal());
+            empty.append(el('h3', null, message), el('p', null, subtitle), button);
+
+            document.querySelector('.section-content').replaceChildren(empty);
         }
 
         function refreshJobs() {
@@ -1715,21 +982,24 @@
 
         // Change password functions
         function changePassword() {
-            document.getElementById('passwordModal').style.display = 'flex';
+            openDialog(document.getElementById('passwordModal'));
             document.getElementById('passwordForm').reset();
             hidePasswordAlert();
         }
 
         function closePasswordModal() {
-            document.getElementById('passwordModal').style.display = 'none';
+            closeDialog(document.getElementById('passwordModal'));
             document.getElementById('passwordForm').reset();
             hidePasswordAlert();
         }
 
+        // Alert type -> Cumulus status style
+        const STATUS_CLASS = { error: 'err', success: 'ok', info: 'info' };
+
         function showPasswordAlert(message, type) {
             const alert = document.getElementById('passwordAlert');
             alert.textContent = message;
-            alert.className = `alert alert-${type}`;
+            alert.className = `form-status ${STATUS_CLASS[type] || 'info'}`;
             alert.style.display = 'block';
         }
 
@@ -1740,7 +1010,7 @@
         // Password change form submission
         document.getElementById('passwordForm').addEventListener('submit', async function(e) {
             e.preventDefault();
-            
+
             const currentPassword = document.getElementById('currentPassword').value;
             const newPassword = document.getElementById('newPassword').value;
             const confirmNewPassword = document.getElementById('confirmNewPassword').value;
@@ -1767,21 +1037,32 @@
             try {
                 // Simulate API call
                 await new Promise(resolve => setTimeout(resolve, 1000));
-                
+
                 // Update the password in the login page (in production, this would be server-side)
                 localStorage.setItem('adminNewPassword', newPassword);
-                
+
                 showPasswordAlert('Password changed successfully! You will need to login again.', 'success');
-                
+
                 // Close modal and redirect to login after a delay
                 setTimeout(() => {
                     closePasswordModal();
                     logout();
                 }, 2000);
-                
+
             } catch (error) {
                 showPasswordAlert('Failed to change password. Please try again.', 'error');
             }
+        });
+
+        // Esc / close button on a dialog runs the same reset as the Cancel buttons
+        document.getElementById('modal').addEventListener('close', () => { editingJobId = null; });
+        document.getElementById('passwordModal').addEventListener('close', () => {
+            document.getElementById('passwordForm').reset();
+            hidePasswordAlert();
+        });
+        document.getElementById('teamModal').addEventListener('close', () => {
+            document.getElementById('teamForm').reset();
+            editingTeamId = null;
         });
 
         // Add initial array items
@@ -1799,29 +1080,29 @@
             loadTeamMembers();
         });
 
-                       // Load team members
-               async function loadTeamMembers() {
-                   showTeamLoading(true);
-                   try {
-                       // Use Sanity API to load team members
-                       const response = await fetch('/api/team/members');
-                       if (!response.ok) {
-                           throw new Error('Failed to fetch team members');
-                       }
-                       teamMembers = await response.json();
-                       renderTeamGrid();
-                   } catch (error) {
-                       console.error('Error loading team members:', error);
-                       showTeamEmptyState('Failed to load team members');
-                   } finally {
-                       showTeamLoading(false);
-                   }
-               }
+        // Load team members
+        async function loadTeamMembers() {
+            showTeamLoading(true);
+            try {
+                // Use Sanity API to load team members
+                const response = await fetch('/api/team/members');
+                if (!response.ok) {
+                    throw new Error('Failed to fetch team members');
+                }
+                teamMembers = await response.json();
+                renderTeamGrid();
+            } catch (error) {
+                console.error('Error loading team members:', error);
+                showTeamEmptyState('Failed to load team members');
+            } finally {
+                showTeamLoading(false);
+            }
+        }
 
         // Render team grid
         function renderTeamGrid() {
             const gridContent = document.getElementById('teamGridContent');
-            
+
             if (teamMembers.length === 0) {
                 showTeamEmptyState('No team members found');
                 return;
@@ -1830,35 +1111,46 @@
             // Sort by display order
             const sortedMembers = [...teamMembers].sort((a, b) => a.order - b.order);
 
-            gridContent.innerHTML = sortedMembers.map(member => `
-                <div class="team-card">
-                    <div class="team-status-badge ${member.active ? 'active' : 'inactive'} ${member.featured ? 'featured' : ''}">
-                        ${member.active ? 'Active' : 'Inactive'}${member.featured ? ' • Featured' : ''}
-                    </div>
-                    <div class="team-card-header">
-                        <div class="team-member-image">
-                            ${member.image ? `<img src="${member.image}" alt="${member.name}" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">` : member.name.charAt(0).toUpperCase()}
-                        </div>
-                        <div class="team-member-info">
-                            <h3>${member.name}</h3>
-                            <p>${member.position}</p>
-                        </div>
-                    </div>
-                    <div class="team-member-bio">
-                        ${member.bio}
-                    </div>
-                    <div class="team-card-actions">
-                        <button class="btn-edit btn-small" onclick="openTeamModal('${member._id}')">Edit</button>
-                        <button class="btn-toggle btn-small" onclick="toggleTeamStatus('${member._id}')">
-                            ${member.active ? 'Deactivate' : 'Activate'}
-                        </button>
-                        <button class="btn-delete btn-small" onclick="deleteTeamMember('${member._id}')">Delete</button>
-                    </div>
-                </div>
-            `).join('');
+            gridContent.replaceChildren(...sortedMembers.map(buildTeamCard));
 
             document.getElementById('teamGrid').style.display = 'block';
             document.getElementById('teamEmptyState').style.display = 'none';
+        }
+
+        function buildTeamCard(member) {
+            const card = el('article', 'card team-card');
+
+            const header = el('div', 'team-card-header');
+            const avatar = el('div', 'avatar');
+            if (member.image) {
+                const img = el('img');
+                img.src = member.image;
+                img.alt = member.name || '';
+                img.loading = 'lazy';
+                img.width = 56;
+                img.height = 56;
+                avatar.appendChild(img);
+            } else {
+                avatar.textContent = String(member.name || '?').charAt(0).toUpperCase();
+                avatar.setAttribute('aria-hidden', 'true');
+            }
+            const info = el('div', 'team-member-info');
+            info.append(el('h3', null, member.name), el('p', null, member.position));
+            header.append(avatar, info);
+
+            const pills = el('div', 'pills');
+            pills.appendChild(statusPill(member.active, member.active ? 'Active' : 'Inactive'));
+            if (member.featured) pills.appendChild(el('span', 'pill', 'Featured'));
+
+            const actions = el('div', 'row-actions');
+            actions.append(
+                actionButton('Edit', () => openTeamModal(member._id)),
+                actionButton(member.active ? 'Deactivate' : 'Activate', () => toggleTeamStatus(member._id)),
+                actionButton('Delete', () => deleteTeamMember(member._id))
+            );
+
+            card.append(header, pills, el('p', 'team-member-bio', member.bio), actions);
+            return card;
         }
 
         // Team modal functions
@@ -1866,7 +1158,7 @@
             editingTeamId = memberId;
             const modal = document.getElementById('teamModal');
             const modalTitle = document.getElementById('teamModalTitle');
-            
+
             if (memberId) {
                 modalTitle.textContent = 'Edit Team Member';
                 const member = teamMembers.find(m => m._id === memberId);
@@ -1877,12 +1169,12 @@
                 modalTitle.textContent = 'Add Team Member';
                 document.getElementById('teamForm').reset();
             }
-            
-            modal.style.display = 'flex';
+
+            openDialog(modal);
         }
 
         function closeTeamModal() {
-            document.getElementById('teamModal').style.display = 'none';
+            closeDialog(document.getElementById('teamModal'));
             document.getElementById('teamForm').reset();
             editingTeamId = null;
         }
@@ -1899,50 +1191,50 @@
             document.getElementById('memberFeatured').checked = member.featured;
         }
 
-                       // Team form submission
-               document.getElementById('teamForm').addEventListener('submit', async function(e) {
-                   e.preventDefault();
-                   
-                   const formData = new FormData(e.target);
-                   const memberData = {
-                       name: formData.get('memberName'),
-                       position: formData.get('memberPosition'),
-                       bio: formData.get('memberBio'),
-                       image: formData.get('memberImage'),
-                       email: formData.get('memberEmail'),
-                       linkedin: formData.get('memberLinkedIn'),
-                       order: parseInt(formData.get('memberOrder')) || 1,
-                       active: formData.get('memberActive') === 'on',
-                       featured: formData.get('memberFeatured') === 'on'
-                   };
-       
-                   try {
-                       const url = editingTeamId ? `/api/team/members/${editingTeamId}` : '/api/team/members';
-                       const method = editingTeamId ? 'PUT' : 'POST';
-                       
-                       const response = await fetch(url, {
-                           method: method,
-                           headers: {
-                               'Content-Type': 'application/json'
-                           },
-                           body: JSON.stringify(memberData)
-                       });
-       
-                       if (!response.ok) {
-                           throw new Error('Failed to save team member');
-                       }
-                       
-                       closeTeamModal();
-                       loadTeamMembers();
-                       
-                       // Show success message
-                       alert(editingTeamId ? 'Team member updated successfully!' : 'Team member added successfully!');
-                       
-                   } catch (error) {
-                       console.error('Error saving team member:', error);
-                       alert('Failed to save team member. Please try again.');
-                   }
-               });
+        // Team form submission
+        document.getElementById('teamForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(e.target);
+            const memberData = {
+                name: formData.get('memberName'),
+                position: formData.get('memberPosition'),
+                bio: formData.get('memberBio'),
+                image: formData.get('memberImage'),
+                email: formData.get('memberEmail'),
+                linkedin: formData.get('memberLinkedIn'),
+                order: parseInt(formData.get('memberOrder')) || 1,
+                active: formData.get('memberActive') === 'on',
+                featured: formData.get('memberFeatured') === 'on'
+            };
+
+            try {
+                const url = editingTeamId ? `/api/team/members/${editingTeamId}` : '/api/team/members';
+                const method = editingTeamId ? 'PUT' : 'POST';
+
+                const response = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(memberData)
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to save team member');
+                }
+
+                closeTeamModal();
+                loadTeamMembers();
+
+                // Show success message
+                alert(editingTeamId ? 'Team member updated successfully!' : 'Team member added successfully!');
+
+            } catch (error) {
+                console.error('Error saving team member:', error);
+                alert('Failed to save team member. Please try again.');
+            }
+        });
 
         // Team utility functions
         function showTeamLoading(show) {
@@ -1960,50 +1252,50 @@
             document.querySelector('#teamEmptyState h3').textContent = message;
         }
 
-                       async function toggleTeamStatus(memberId) {
-                   try {
-                       const member = teamMembers.find(m => m._id === memberId);
-                       if (member) {
-                           const newStatus = !member.active;
-                           
-                           const response = await fetch(`/api/team/members/${memberId}/toggle`, {
-                               method: 'POST',
-                               headers: {
-                                   'Content-Type': 'application/json'
-                               },
-                               body: JSON.stringify({ active: newStatus })
-                           });
-                           
-                           if (response.ok) {
-                               member.active = newStatus;
-                               renderTeamGrid();
-                           }
-                       }
-                   } catch (error) {
-                       console.error('Error toggling team member status:', error);
-                       alert('Failed to update team member status');
-                   }
-               }
+        async function toggleTeamStatus(memberId) {
+            try {
+                const member = teamMembers.find(m => m._id === memberId);
+                if (member) {
+                    const newStatus = !member.active;
 
-                       async function deleteTeamMember(memberId) {
-                   if (confirm('Are you sure you want to delete this team member?')) {
-                       try {
-                           const response = await fetch(`/api/team/members/${memberId}`, {
-                               method: 'DELETE'
-                           });
-                           
-                           if (response.ok) {
-                               teamMembers = teamMembers.filter(m => m._id !== memberId);
-                               renderTeamGrid();
-                           } else {
-                               alert('Failed to delete team member');
-                           }
-                       } catch (error) {
-                           console.error('Error deleting team member:', error);
-                           alert('Failed to delete team member');
-                       }
-                   }
-               }
-    </script>
+                    const response = await fetch(`/api/team/members/${memberId}/toggle`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ active: newStatus })
+                    });
+
+                    if (response.ok) {
+                        member.active = newStatus;
+                        renderTeamGrid();
+                    }
+                }
+            } catch (error) {
+                console.error('Error toggling team member status:', error);
+                alert('Failed to update team member status');
+            }
+        }
+
+        async function deleteTeamMember(memberId) {
+            if (await confirmDestructive('Are you sure you want to delete this team member?', 'Delete member')) {
+                try {
+                    const response = await fetch(`/api/team/members/${memberId}`, {
+                        method: 'DELETE'
+                    });
+
+                    if (response.ok) {
+                        teamMembers = teamMembers.filter(m => m._id !== memberId);
+                        renderTeamGrid();
+                    } else {
+                        alert('Failed to delete team member');
+                    }
+                } catch (error) {
+                    console.error('Error deleting team member:', error);
+                    alert('Failed to delete team member');
+                }
+            }
+        }
+</script>
 </body>
-</html> 
+</html>

@@ -1,17 +1,112 @@
-<!-- BSH Technologies - Analytics & Tracking Setup -->
-<!-- Add this code to the <head> section of ALL pages -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ECECEA">
+<title>Analytics Setup · BSH Technologies Admin</title>
+<meta name="description" content="Internal reference: analytics and tracking snippets for BSH Technologies pages.">
+<link rel="icon" href="/images/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/css/cumulus.css">
+<script src="/js/cumulus.js" defer></script>
+<style>
+  /* page-local: snippet reference */
+  .admin{max-width:960px;padding-top:12px;padding-bottom:64px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border-radius:22px;box-shadow:var(--sh-card);padding:10px 10px 10px 18px}
+  .topbar img{height:30px;width:auto}
+  .btn-xs{height:36px;padding:0 14px;font-size:13.5px}
+  .intro{padding:clamp(32px,4vw,48px) 0 clamp(20px,2.5vw,28px)}
+  .intro .h2{margin:8px 0 10px}
+  .setup{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--gap);margin-bottom:var(--gap)}
+  .setup ol{margin:12px 0 0;padding-left:1.3em;display:grid;gap:6px;color:var(--ink-2);font-size:15px}
+  .setup code,.snippet .body code{font-family:var(--font-mono);font-size:12.5px;color:var(--ink)}
+  .setup .kv .v{white-space:nowrap}
+  @media(max-width:860px){.setup{grid-template-columns:1fr}}
+  .snippets{display:grid;gap:var(--gap);counter-reset:snip}
+  .snippet{counter-increment:snip;min-width:0}
+  .snippet .num::before{content:counter(snip,decimal-leading-zero) " · ";font-family:var(--font-mono);letter-spacing:0}
+  .snippet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}
+  .snippet-head .h4{margin-top:4px}
+  .snippet-head .body{margin-top:4px;font-size:14.5px}
+  .code{margin:0;max-height:420px;overflow:auto;padding:16px 18px;border-radius:var(--r-tile);background:var(--card-2);box-shadow:var(--sh-well);
+    font-family:var(--font-mono);font-size:12.5px;line-height:1.6;color:var(--ink);white-space:pre;tab-size:2}
+  .copied{font-size:13px;color:var(--ink-2)}
+</style>
+</head>
+<body>
+<div class="wrap admin">
+  <header class="topbar">
+    <a href="/" aria-label="BSH Technologies website"><img src="/images/bsh-technologies.png" alt="BSH Technologies" width="120" height="30"></a>
+    <button type="button" class="btn btn-soft btn-xs" data-copy="all">Copy all head snippets</button>
+  </header>
 
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  <main id="main">
+    <section class="intro" aria-labelledby="page-heading">
+      <p class="label">Internal reference</p>
+      <h1 class="h2" id="page-heading">Analytics &amp; tracking setup</h1>
+      <p class="lede">Copy-ready snippets for the <code class="mono">&lt;head&gt;</code> of every page. This page only displays the code; nothing below runs here.</p>
+    </section>
+
+    <section class="setup" aria-label="Setup instructions">
+      <div class="card">
+        <h2 class="h4">Setup instructions</h2>
+        <ol>
+          <li>Replace <code>GTM-XXXXXX</code> with your Google Tag Manager container ID.</li>
+          <li>Replace <code>G-XXXXXXXXXX</code> with your Google Analytics 4 measurement ID.</li>
+          <li>Replace <code>XXXXXXXXX</code> with your Microsoft Clarity project ID.</li>
+          <li>Replace the Facebook Pixel ID if using Facebook ads.</li>
+          <li>Replace the LinkedIn Insight Tag ID if using LinkedIn ads.</li>
+          <li>Add the head snippets to the <code>&lt;head&gt;</code> section of all pages.</li>
+          <li>Add the Google Tag Manager noscript code to the <code>&lt;body&gt;</code> section.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h2 class="h4">Currently live</h2>
+        <p class="body" style="margin:8px 0 10px">IDs already loaded site-wide from <code>partials/head.html</code>:</p>
+        <div class="kv"><span class="k">Tag Manager</span><span class="v">GTM-MRX395N</span></div>
+        <div class="kv"><span class="k">GA4</span><span class="v">G-3JRYFK6W1K</span></div>
+        <div class="kv"><span class="k">Consent</span><span class="v">Cookiebot</span></div>
+      </div>
+    </section>
+
+    <p class="copied" id="copyStatus" role="status" aria-live="polite"></p>
+
+    <div class="snippets">
+    <article class="card snippet" aria-labelledby="h-gtm">
+      <div class="snippet-head">
+        <div>
+          <p class="label"><span class="num"></span>head</p>
+          <h2 class="h4" id="h-gtm">Google Tag Manager</h2>
+          <p class="body">Replace <code>GTM-XXXXXX</code> with the container ID.</p>
+        </div>
+        <button type="button" class="btn btn-soft btn-xs" data-copy="snippet-gtm">Copy</button>
+      </div>
+      <pre class="code"><code id="snippet-gtm">&lt;!-- Google Tag Manager --&gt;
+&lt;script&gt;(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+j=d.createElement(s),dl=l!='dataLayer'?'&amp;l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-XXXXXX');</script>
-<!-- End Google Tag Manager -->
+})(window,document,'script','dataLayer','GTM-XXXXXX');&lt;/script&gt;
+&lt;!-- End Google Tag Manager --&gt;</code></pre>
+    </article>
 
-<!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-<script>
+    <article class="card snippet" aria-labelledby="h-ga4">
+      <div class="snippet-head">
+        <div>
+          <p class="label"><span class="num"></span>head</p>
+          <h2 class="h4" id="h-ga4">Google Analytics 4 + SEO helpers</h2>
+          <p class="body">Replace both <code>G-XXXXXXXXXX</code> values with the GA4 measurement ID. Defines <code>trackSEOEvent()</code> and <code>trackKeywordRanking()</code>.</p>
+        </div>
+        <button type="button" class="btn btn-soft btn-xs" data-copy="snippet-ga4">Copy</button>
+      </div>
+      <pre class="code"><code id="snippet-ga4">&lt;!-- Google Analytics 4 --&gt;
+&lt;script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"&gt;&lt;/script&gt;
+&lt;script&gt;
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
@@ -51,19 +146,39 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       'custom_parameter_2': page
     });
   }
-</script>
+&lt;/script&gt;</code></pre>
+    </article>
 
-<!-- Microsoft Clarity (User behavior tracking) -->
-<script type="text/javascript">
+    <article class="card snippet" aria-labelledby="h-clarity">
+      <div class="snippet-head">
+        <div>
+          <p class="label"><span class="num"></span>head</p>
+          <h2 class="h4" id="h-clarity">Microsoft Clarity</h2>
+          <p class="body">Replace <code>XXXXXXXXX</code> with the Clarity project ID.</p>
+        </div>
+        <button type="button" class="btn btn-soft btn-xs" data-copy="snippet-clarity">Copy</button>
+      </div>
+      <pre class="code"><code id="snippet-clarity">&lt;!-- Microsoft Clarity (User behavior tracking) --&gt;
+&lt;script type="text/javascript"&gt;
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "XXXXXXXXX");
-</script>
+&lt;/script&gt;</code></pre>
+    </article>
 
-<!-- Facebook Pixel (Optional - for remarketing) -->
-<script>
+    <article class="card snippet" aria-labelledby="h-fbpixel">
+      <div class="snippet-head">
+        <div>
+          <p class="label"><span class="num"></span>head · optional</p>
+          <h2 class="h4" id="h-fbpixel">Facebook Pixel</h2>
+          <p class="body">Only if running Facebook ads. Replace the pixel ID.</p>
+        </div>
+        <button type="button" class="btn btn-soft btn-xs" data-copy="snippet-fbpixel">Copy</button>
+      </div>
+      <pre class="code"><code id="snippet-fbpixel">&lt;!-- Facebook Pixel (Optional - for remarketing) --&gt;
+&lt;script&gt;
   !function(f,b,e,v,n,t,s)
   {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
   n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -74,14 +189,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', 'XXXXXXXXXXXXXXXXX');
   fbq('track', 'PageView');
-</script>
+&lt;/script&gt;</code></pre>
+    </article>
 
-<!-- LinkedIn Insight Tag -->
-<script type="text/javascript">
+    <article class="card snippet" aria-labelledby="h-linkedin">
+      <div class="snippet-head">
+        <div>
+          <p class="label"><span class="num"></span>head · optional</p>
+          <h2 class="h4" id="h-linkedin">LinkedIn Insight Tag</h2>
+          <p class="body">Only if running LinkedIn ads. Replace the partner ID.</p>
+        </div>
+        <button type="button" class="btn btn-soft btn-xs" data-copy="snippet-linkedin">Copy</button>
+      </div>
+      <pre class="code"><code id="snippet-linkedin">&lt;!-- LinkedIn Insight Tag --&gt;
+&lt;script type="text/javascript"&gt;
 _linkedin_partner_id = "XXXXXXX";
 window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
 window._linkedin_data_partner_ids.push(_linkedin_partner_id);
-</script><script type="text/javascript">
+&lt;/script&gt;&lt;script type="text/javascript"&gt;
 (function(l) {
 if (!l){window.lintrk = function(a,b){window.lintrk.q.push([a,b])};
 window.lintrk.q=[]}
@@ -90,17 +215,27 @@ var b = document.createElement("script");
 b.type = "text/javascript";b.async = true;
 b.src = "https://snap.licdn.com/li.lms-analytics/insight.js";
 s.parentNode.insertBefore(b, s);})(window.lintrk);
-</script>
+&lt;/script&gt;</code></pre>
+    </article>
 
-<!-- SEO-specific event tracking -->
-<script>
+    <article class="card snippet" aria-labelledby="h-seo">
+      <div class="snippet-head">
+        <div>
+          <p class="label"><span class="num"></span>head</p>
+          <h2 class="h4" id="h-seo">SEO event tracking</h2>
+          <p class="body">Requires the GA4 block above (uses <code>trackSEOEvent()</code>).</p>
+        </div>
+        <button type="button" class="btn btn-soft btn-xs" data-copy="snippet-seo">Copy</button>
+      </div>
+      <pre class="code"><code id="snippet-seo">&lt;!-- SEO-specific event tracking --&gt;
+&lt;script&gt;
 document.addEventListener('DOMContentLoaded', function() {
   // Track page load for SEO
   trackSEOEvent('page_load', document.title, window.location.pathname);
   
   // Track contact form submissions
   const contactForms = document.querySelectorAll('form');
-  contactForms.forEach(form => {
+  contactForms.forEach(form =&gt; {
     form.addEventListener('submit', function() {
       trackSEOEvent('contact_form_submit', 'BSH Technologies Contact', window.location.pathname);
     });
@@ -117,10 +252,20 @@ document.addEventListener('DOMContentLoaded', function() {
     trackSEOEvent('pricing_page_visit', 'BSH Technologies Pricing', window.location.pathname);
   }
 });
-</script>
+&lt;/script&gt;</code></pre>
+    </article>
 
-<!-- Schema.org structured data for analytics -->
-<script type="application/ld+json">
+    <article class="card snippet" aria-labelledby="h-schema">
+      <div class="snippet-head">
+        <div>
+          <p class="label"><span class="num"></span>head</p>
+          <h2 class="h4" id="h-schema">Schema.org structured data</h2>
+          <p class="body">WebPage structured data for the analytics setup.</p>
+        </div>
+        <button type="button" class="btn btn-soft btn-xs" data-copy="snippet-schema">Copy</button>
+      </div>
+      <pre class="code"><code id="snippet-schema">&lt;!-- Schema.org structured data for analytics --&gt;
+&lt;script type="application/ld+json"&gt;
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
@@ -129,22 +274,76 @@ document.addEventListener('DOMContentLoaded', function() {
   "isPartOf": {
     "@type": "WebSite",
     "name": "BSH Technologies",
-    "url": "https://bshmsp-lovat.vercel.app"
+    "url": "https://bshtechnologies.in"
   }
-}
+}</code></pre>
+    </article>
+
+    <article class="card snippet" aria-labelledby="h-noscript">
+      <div class="snippet-head">
+        <div>
+          <p class="label"><span class="num"></span>body</p>
+          <h2 class="h4" id="h-noscript">Google Tag Manager noscript</h2>
+          <p class="body">Place immediately after the opening <code>&lt;body&gt;</code> tag.</p>
+        </div>
+        <button type="button" class="btn btn-soft btn-xs" data-copy="snippet-noscript">Copy</button>
+      </div>
+      <pre class="code"><code id="snippet-noscript">&lt;noscript&gt;&lt;iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXX"
+height="0" width="0" style="display:none;visibility:hidden"&gt;&lt;/iframe&gt;&lt;/noscript&gt;</code></pre>
+    </article>
+    </div>
+  </main>
+</div>
+
+<script>
+  (function () {
+    'use strict';
+    var status = document.getElementById('copyStatus');
+    var HEAD_IDS = ['gtm', 'ga4', 'clarity', 'fbpixel', 'linkedin', 'seo', 'schema'];
+
+    function snippetText(id) {
+      var node = document.getElementById('snippet-' + id);
+      return node ? node.textContent : '';
+    }
+
+    function fallbackCopy(text) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      area.remove();
+      return ok ? Promise.resolve() : Promise.reject(new Error('Copy not supported'));
+    }
+
+    function copy(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).catch(function () { return fallbackCopy(text); });
+      }
+      return fallbackCopy(text);
+    }
+
+    document.querySelectorAll('[data-copy]').forEach(function (button) {
+      var label = button.textContent;
+      button.addEventListener('click', function () {
+        var key = button.getAttribute('data-copy');
+        var text = key === 'all'
+          ? HEAD_IDS.map(snippetText).join('\n\n')
+          : snippetText(key.replace(/^snippet-/, ''));
+        copy(text).then(function () {
+          button.textContent = 'Copied';
+          status.textContent = 'Copied to clipboard.';
+          setTimeout(function () { button.textContent = label; }, 1600);
+        }, function () {
+          status.textContent = 'Copy failed. Select the code and copy it manually.';
+        });
+      });
+    });
+  })();
 </script>
-
-<!-- 
-SETUP INSTRUCTIONS:
-1. Replace 'GTM-XXXXXX' with your Google Tag Manager container ID
-2. Replace 'G-XXXXXXXXXX' with your Google Analytics 4 measurement ID  
-3. Replace 'XXXXXXXXX' with your Microsoft Clarity project ID
-4. Replace Facebook Pixel ID if using Facebook ads
-5. Replace LinkedIn Insight Tag ID if using LinkedIn ads
-6. Add this code to the <head> section of all pages
-7. Add Google Tag Manager noscript code to <body> section
-
-GOOGLE TAG MANAGER NOSCRIPT (Add to <body>):
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXX"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
---> 
+</body>
+</html>
