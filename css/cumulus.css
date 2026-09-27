@@ -452,3 +452,67 @@ select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xml
   .roll .ch{transform:none!important}
   .sheen::before{display:none}
 }
+
+/* ==========================================================
+   Text motion (MagicUI ports admitted under Cumulus law)
+   ========================================================== */
+
+/* ---- Text Animate: hero headings rise word by word (blur ramp) ---- */
+.js main>:first-child .rise.words{opacity:1;transform:none;filter:none;animation:none}
+.js .words .w{display:inline-block;opacity:0;transform:translateY(.32em);filter:blur(6px)}
+.run .words .w,.words.run .w{animation:blurRise 560ms var(--ease-out) forwards;animation-delay:calc(var(--wi,0) * 60ms)}
+/* the marker sweeps only after its own word has landed (header-led choreography) */
+.run .words .hl::before,.words.run .hl::before,.run .words .hl,.words.run .hl{animation-delay:calc(var(--wi,0) * 60ms + 480ms)}
+.run .words .hl.w,.words.run .hl.w{animation:blurRise 560ms var(--ease-out) forwards,hlInk 520ms var(--ease-marker) forwards;
+  animation-delay:calc(var(--wi,0) * 60ms),calc(var(--wi,0) * 60ms + 480ms)}
+
+/* ---- Text Highlighter variants: alternate so no single move becomes wallpaper ---- */
+/* A · box: a rectangle is drawn around the word while a pointer travels corner to corner */
+.run .words .hl.box.w,.words.run .hl.box.w{animation:blurRise 560ms var(--ease-out) forwards;animation-delay:calc(var(--wi,0) * 60ms)}
+.hl.box{color:var(--ink);padding:.02em .14em}
+.hl.box::before{display:none}
+.hl.box .rect{position:absolute;left:0;top:0;width:0;height:0;border:2px solid var(--brand);border-radius:6px;opacity:0;pointer-events:none}
+.hl.box .ptr{position:absolute;left:0;top:0;width:.24em;height:.24em;min-width:12px;min-height:12px;color:var(--brand);opacity:0;pointer-events:none;transform:rotate(-90deg)}
+.run .hl.box,.hl.box.run{animation:none}
+.run .hl.box .rect{animation:hlRect 900ms var(--ease-io) calc(var(--wi,0) * 60ms + 480ms) forwards}
+.run .hl.box .ptr{animation:hlPtr 900ms var(--ease-io) calc(var(--wi,0) * 60ms + 480ms) forwards}
+@keyframes hlRect{0%{opacity:1;width:0;height:0}100%{opacity:1;width:100%;height:100%}}
+@keyframes hlPtr{0%{opacity:0;left:0;top:0}12%{opacity:1}100%{opacity:1;left:calc(100% + 3px);top:calc(100% + 3px)}}
+/* B · fill: solid fill springs in from the left; ink flips once the fill passes under */
+.hl.fill::before{-webkit-mask-image:none;mask-image:none;clip-path:none;inset:.04em -.06em;top:.04em;bottom:.02em;border-radius:6px;transform:scaleX(0);transform-origin:left center}
+.run .hl.fill::before{animation:hlmFill 650ms var(--ease-out) calc(var(--wi,0) * 60ms + 480ms) forwards}
+@keyframes hlmFill{0%{transform:scaleX(0)}62%{transform:scaleX(1.035)}82%{transform:scaleX(.99)}100%{transform:scaleX(1)}}
+
+/* ---- Word Rotate: cycling states on a display heading (pattern 07) ---- */
+.rotate{display:inline-grid;justify-items:start;vertical-align:bottom;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.rotate>span{grid-area:1/1;color:var(--brand);transition:transform 420ms var(--ease-io),opacity 420ms var(--ease-io)}
+.rotate>span:not(.on){opacity:0;transform:translateY(100%)}
+.rotate>span.out{opacity:0;transform:translateY(-100%)}
+
+/* ---- Typing Animation: agent reply types after a short "typing" beat ---- */
+.dots{display:inline-flex;gap:5px;padding:4px 0}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--ink-2);opacity:.35;animation:dot 900ms var(--ease-io) infinite}
+.dots i:nth-child(2){animation-delay:150ms}.dots i:nth-child(3){animation-delay:300ms}
+@keyframes dot{0%,100%{opacity:.35;transform:none}40%{opacity:.9;transform:translateY(-3px)}}
+.typed-caret::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-.12em;background:currentColor;opacity:.6}
+
+/* ---- Hyper Text: characters decode into place (data readouts only) ---- */
+.scramble{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+/* ---- Sparkle burst: one-shot punctuation on success, never beside a marker ---- */
+.form-status{position:relative}
+.burst{position:absolute;left:18px;top:50%;width:0;height:0;pointer-events:none}
+.burst i{position:absolute;left:-1px;top:-14px;width:2px;height:9px;border-radius:2px;background:var(--orange);
+  transform-origin:1px 14px;opacity:0;animation:burst 700ms var(--ease-out) forwards}
+@keyframes burst{0%{opacity:0;transform:rotate(var(--r)) translateY(0) scaleY(.5)}
+  30%{opacity:1}100%{opacity:0;transform:rotate(var(--r)) translateY(-10px) scaleY(1)}}
+.form-status.ok.has-burst{padding-left:44px}
+
+@media (prefers-reduced-motion:reduce){
+  .js .words .w{opacity:1;transform:none;filter:none}
+  .hl.box .rect{opacity:1;width:100%;height:100%}
+  .hl.box .ptr,.burst,.dots{display:none}
+  .hl.fill::before{transform:none}
+  .hl.box{color:var(--ink)}
+  .rotate>span:not(.on){display:none}
+}

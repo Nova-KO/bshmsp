@@ -127,18 +127,214 @@
     });
   }
 
-  /* ---- staged children: delay derived from position, never hardcoded ---- */
-  var STAGE_STEP_MS = 520;
+  /* ============================================================
+     Text motion (MagicUI ports admitted under Cumulus rules).
+     Every effect finishes instantly under reduced motion or in a
+     hidden tab, so nothing is ever stranded half-drawn.
+     ============================================================ */
+  var instant = function () { return calm || document.hidden; };
+
+  /* ---- Text Animate: split hero headings into words ---- */
+  var WORD_STAGGER_CAP = 10;
+  document.querySelectorAll('main > :first-child h1').forEach(function (h) {
+    var i = 0;
+    [].slice.call(h.childNodes).forEach(function (n) {
+      if (n.nodeType === 1) {                       /* e.g. the .hl marker: one unit */
+        n.classList.add('w');
+        n.style.setProperty('--wi', Math.min(i++, WORD_STAGGER_CAP));
+        return;
+      }
+      if (n.nodeType !== 3 || !n.textContent.trim()) return;
+      var frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        var w = document.createElement('span');
+        w.className = 'w';
+        w.textContent = part;
+        w.style.setProperty('--wi', Math.min(i++, WORD_STAGGER_CAP));
+        frag.appendChild(w);
+      });
+      h.replaceChild(frag, n);
+    });
+    h.classList.add('words');
+    if (!h.closest('[data-once]') && !h.hasAttribute('data-once')) h.setAttribute('data-once', '');
+  });
+
+  /* ---- Highlighter variant A: inject rectangle + pointer once ---- */
+  document.querySelectorAll('.hl.box').forEach(function (h) {
+    var r = document.createElement('i');
+    r.className = 'rect';
+    h.appendChild(r);
+    h.insertAdjacentHTML('beforeend', '<svg class="ptr" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M14.082 2.182a.5.5 0 0 1 .103.557L8.528 15.467a.5.5 0 0 1-.917-.007L5.57 10.694.803 8.652a.5.5 0 0 1-.006-.916l12.728-5.657a.5.5 0 0 1 .556.103z"/></svg>');
+  });
+
+  /* ---- Typing Animation: prepare typed bubbles (dots first, text later) ---- */
+  var TYPE_DOTS_MS = 650, TYPE_MS_PER_CHAR = 12, TYPE_MAX_MS = 900;
+  function typeDuration(len) { return Math.min(TYPE_MAX_MS, len * TYPE_MS_PER_CHAR); }
+  document.querySelectorAll('[data-typed]').forEach(function (b) {
+    var full = b.textContent.trim();
+    b._full = full;
+    b.textContent = '';
+    var sr = document.createElement('span');
+    sr.className = 'sr-only';
+    sr.textContent = full;
+    var shown = document.createElement('span');
+    shown.setAttribute('aria-hidden', 'true');
+    shown.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
+    b.appendChild(sr);
+    b.appendChild(shown);
+    b._shown = shown;
+  });
+  function runTyping(b, wait) {
+    if (b._done) return;
+    b._done = true;
+    var out = b._shown, full = b._full;
+    var finish = function () { out.textContent = full; out.classList.remove('typed-caret'); };
+    if (instant()) { finish(); return; }
+    setTimeout(function () {
+      if (instant()) { finish(); return; }
+      out.textContent = '';
+      out.classList.add('typed-caret');
+      var dur = typeDuration(full.length), t0 = null;
+      requestAnimationFrame(function step(now) {
+        if (t0 === null) t0 = now;
+        var p = Math.min(1, (now - t0) / dur);
+        out.textContent = full.slice(0, Math.round(full.length * p));
+        if (p < 1 && !document.hidden) requestAnimationFrame(step); else finish();
+      });
+    }, wait + TYPE_DOTS_MS);
+  }
+
+  /* ---- staged children: delay derived from position; a typed bubble
+         pushes everything after it back by its dots + typing time ---- */
+  var STAGE_STEP_MS = 520, STAGE_BASE_MS = 900, BUBBLE_IN_MS = 380;
   document.querySelectorAll('.stage').forEach(function (s) {
+    var extra = 0;
     [].forEach.call(s.children, function (c, i) {
-      c.style.setProperty('--s', Math.floor(i / 2) * STAGE_STEP_MS + (i % 2) * 60);
+      var at = Math.floor(i / 2) * STAGE_STEP_MS + (i % 2) * 60 + extra;
+      c.style.setProperty('--s', at);
+      if (c._full) {
+        c._typeAt = at + STAGE_BASE_MS + BUBBLE_IN_MS;
+        extra += TYPE_DOTS_MS + typeDuration(c._full.length);
+      }
     });
   });
+
+  /* ---- Number Ticker (motion pattern 04): cubic ease-out, tab-safe ---- */
+  var COUNT_MS = 900, COUNT_DELAY_MS = 500, inflight = [];
+  function countUp(el) {
+    var target = parseFloat(el.dataset.count);
+    if (isNaN(target)) return;
+    var pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+    var finish = function () { el.textContent = pre + target + suf; el._counting = false; };
+    el._fin = finish;
+    if (instant()) { finish(); return; }
+    el._counting = true;
+    inflight.push(el);
+    el.textContent = pre + '0' + suf;
+    setTimeout(function () {
+      var t0 = null;
+      requestAnimationFrame(function step(now) {
+        if (!el._counting) return;
+        if (t0 === null) t0 = now;
+        var p = Math.min(1, (now - t0) / COUNT_MS);
+        el.textContent = pre + Math.round(target * (1 - Math.pow(1 - p, 3))) + suf;
+        if (p < 1) requestAnimationFrame(step); else finish();
+      });
+    }, COUNT_DELAY_MS);
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) return;
+    inflight.forEach(function (el) { if (el._counting) el._fin(); });
+  });
+
+  /* ---- Hyper Text: decode characters left to right ---- */
+  var SCRAMBLE_MS = 700, GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789/-_';
+  function scramble(el) {
+    var full = el.textContent;
+    el.setAttribute('aria-label', full);
+    if (instant()) return;
+    var t0 = null;
+    requestAnimationFrame(function step(now) {
+      if (t0 === null) t0 = now;
+      var p = Math.min(1, (now - t0) / SCRAMBLE_MS), fixed = Math.floor(full.length * p);
+      el.textContent = full.slice(0, fixed) + full.slice(fixed).replace(/[^\s]/g, function () {
+        return GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+      });
+      if (p < 1) requestAnimationFrame(step); else el.textContent = full;
+    });
+  }
+
+  /* ---- Word Rotate (pattern 07): cycles only while on screen ---- */
+  var ROTATE_MS = 3200;
+  document.querySelectorAll('.rotate[data-words]').forEach(function (r) {
+    var words = r.dataset.words.split('|');
+    r.textContent = '';
+    r.setAttribute('aria-hidden', 'true');
+    var sr = document.createElement('span');
+    sr.className = 'sr-only';
+    sr.textContent = words.join(', ');
+    r.parentNode.insertBefore(sr, r);
+    var spans = words.map(function (w, i) {
+      var s = document.createElement('span');
+      s.textContent = w;
+      if (i === 0) s.className = 'on';
+      r.appendChild(s);
+      return s;
+    });
+    if (calm || !('IntersectionObserver' in window)) return;
+    var idx = 0, timer = null;
+    function tick() {
+      if (document.hidden) return;
+      var cur = spans[idx];
+      idx = (idx + 1) % spans.length;
+      cur.className = 'out';
+      spans[idx].className = 'on';
+      setTimeout(function () { if (cur.className === 'out') cur.className = ''; }, 440);
+    }
+    new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        if (e.isIntersecting && !timer) timer = setInterval(tick, ROTATE_MS);
+        if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
+      });
+    }).observe(r);
+  });
+
+  /* ---- Sparkle burst: once, when a form reports success ---- */
+  var BURST_RAYS = 8, BURST_STAGGER_MS = 40, BURST_LIFE_MS = 1200;
+  document.querySelectorAll('.form-status').forEach(function (st) {
+    new MutationObserver(function () {
+      if (!st.classList.contains('ok') || calm || st.querySelector('.burst')) return;
+      var b = document.createElement('span');
+      b.className = 'burst';
+      b.setAttribute('aria-hidden', 'true');
+      for (var k = 0; k < BURST_RAYS; k++) {
+        var ray = document.createElement('i');
+        ray.style.setProperty('--r', (k * 360 / BURST_RAYS) + 'deg');
+        ray.style.animationDelay = (k * BURST_STAGGER_MS) + 'ms';
+        b.appendChild(ray);
+      }
+      st.classList.add('has-burst');
+      st.appendChild(b);
+      setTimeout(function () { b.remove(); }, BURST_LIFE_MS);
+    }).observe(st, { attributes: true, attributeFilter: ['class'] });
+  });
+
+  /* ---- when a block enters: start the text motion inside it ---- */
+  function onRun(el) {
+    var scope = [el].concat([].slice.call(el.querySelectorAll('*')));
+    scope.forEach(function (n) {
+      if (n._full && n._typeAt !== undefined) runTyping(n, n._typeAt);
+      if (n.dataset && n.dataset.count !== undefined) countUp(n);
+      if (n.dataset && n.dataset.scramble !== undefined) scramble(n);
+    });
+  }
 
   /* ---- one-shot entrances: fire once, then stop observing ---- */
   var els = document.querySelectorAll('[data-once]');
   if (!('IntersectionObserver' in window)) {
-    els.forEach(function (e) { e.classList.add('run'); });
+    els.forEach(function (e) { e.classList.add('run'); onRun(e); });
     return;
   }
   /* threshold 0 + bottom inset: a ratio threshold never fires on elements
@@ -147,6 +343,7 @@
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
       e.target.classList.add('run');
+      onRun(e.target);
       obs.unobserve(e.target);
     });
   }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
