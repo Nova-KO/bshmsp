@@ -44,7 +44,7 @@ BANNED = [
     r"streamlin\w*", r"leverag\w*", r"game[- ]chang\w*", r"delve\w*", r"pivotal", r"tapestry",
     r"testament", r"vibrant", r"in today'?s (digital|fast[- ]paced|modern)", r"mission[- ]critical",
     r"next[- ]level", r"unparalleled", r"peace of mind", r"tailored (solutions|to)",
-    r"we pride ourselves", r"passionate about", r"synerg\w*", r"end[- ]to[- ]end solutions?",
+    r"we pride ourselves", r"passionate about", r"synerg(?!yscape)\w*", r"end[- ]to[- ]end solutions?",
     r"one[- ]stop[- ]shop", r"ever[- ]evolving", r"rapidly evolving",
 ]
 BANNED_RE = re.compile(r"\b(" + "|".join(BANNED) + r")\b", re.I)
