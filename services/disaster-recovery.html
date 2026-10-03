@@ -32,8 +32,8 @@ d.setAttribute('data-audience',a);})();
 <!-- cumulus.js sets no cookies; exempt it from Cookiebot auto-blocking so the page never waits on consent -->
 <script src="/js/cumulus.js" defer data-cookieconsent="ignore"></script>
 <!-- /@head -->
-<title>Disaster Recovery &amp; Business Continuity - BSH Technologies</title>
-<meta name="description" content="Comprehensive disaster recovery and business continuity solutions for nonprofits. Data backup, recovery planning, and emergency response services.">
+<title>Disaster Recovery and Backup in India | BSH Technologies</title>
+<meta name="description" content="Backups with restore tests for non-profit records and company data in India: 3-2-1 copies, the Google Workspace gap and NAS ransomware. See how we test.">
 <meta name="author" content="BSH Technologies">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="geo.region" content="IN">
@@ -43,15 +43,15 @@ d.setAttribute('data-audience',a);})();
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_IN">
 <meta property="og:site_name" content="BSH Technologies">
-<meta property="og:title" content="Disaster Recovery &amp; Business Continuity - BSH Technologies">
-<meta property="og:description" content="Comprehensive disaster recovery and business continuity solutions for nonprofits. Data backup, recovery planning, and emergency response services.">
+<meta property="og:title" content="Disaster Recovery and Backup in India | BSH Technologies">
+<meta property="og:description" content="Backups with restore tests for non-profit records and company data in India: 3-2-1 copies, the Google Workspace gap and NAS ransomware. See how we test.">
 <meta property="og:url" content="https://bshtechnologies.in/services/disaster-recovery">
-<meta property="og:image" content="https://bshtechnologies.in/images/frame-201000003775.avif">
+<meta property="og:image" content="https://bshtechnologies.in/images/og/services-disaster-recovery.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@BSHTechnologies">
-<meta name="twitter:title" content="Disaster Recovery &amp; Business Continuity - BSH Technologies">
-<meta name="twitter:description" content="Comprehensive disaster recovery and business continuity solutions for nonprofits. Data backup, recovery planning, and emergency response services.">
-<meta name="twitter:image" content="https://bshtechnologies.in/images/frame-201000003775.avif">
+<meta name="twitter:title" content="Disaster Recovery and Backup in India | BSH Technologies">
+<meta name="twitter:description" content="Backups with restore tests for non-profit records and company data in India: 3-2-1 copies, the Google Workspace gap and NAS ransomware. See how we test.">
+<meta name="twitter:image" content="https://bshtechnologies.in/images/og/services-disaster-recovery.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -59,22 +59,28 @@ d.setAttribute('data-audience',a);})();
     {
       "@type": "Service",
       "@id": "https://bshtechnologies.in/services/disaster-recovery#service",
-      "name": "Disaster recovery & business continuity",
-      "serviceType": "Disaster Recovery",
-      "description": "Comprehensive disaster recovery and business continuity solutions for nonprofits. Data backup, recovery planning, and emergency response services.",
+      "name": "Backup and disaster recovery",
+      "serviceType": "Disaster recovery",
+      "description": "Backups with restore tests for non-profit records and company data in India: 3-2-1 copies, the Google Workspace gap and NAS ransomware. See how we test.",
       "url": "https://bshtechnologies.in/services/disaster-recovery",
       "areaServed": {
         "@type": "Country",
         "name": "India"
       },
-      "audience": {
-        "@type": "Audience",
-        "audienceType": "Nonprofits"
-      },
+      "audience": [
+        {
+          "@type": "Audience",
+          "audienceType": "Non-profit organisations"
+        },
+        {
+          "@type": "Audience",
+          "audienceType": "Small and mid-size businesses"
+        }
+      ],
       "provider": {
         "@type": "Organization",
         "name": "BSH Technologies",
-        "url": "https://bshtechnologies.in",
+        "url": "https://bshtechnologies.in/",
         "email": "info@bshtechnologies.in",
         "telephone": "+91-7356992173"
       }
@@ -91,37 +97,8 @@ d.setAttribute('data-audience',a);})();
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Disaster Recovery",
+          "name": "Disaster recovery",
           "item": "https://bshtechnologies.in/services/disaster-recovery"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How often do you test backups?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "We schedule regular restore tests to validate data integrity and recovery times, with reports shared to stakeholders."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you support 3-2-1 backups?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Multiple copies across different media and one offsite or immutable store to protect against ransomware."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you create runbooks and incident plans?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "We build practical, step-by-step runbooks and escalation paths for disaster events to speed up recovery."
-          }
         }
       ]
     }
@@ -176,6 +153,32 @@ d.setAttribute('data-audience',a);})();
   .faq-wrap .h2{margin-top:10px}
   .faq-wrap .lede{margin-top:16px}
   @media(max-width:900px){.faq-wrap{grid-template-columns:1fr}}
+  .tbl{width:100%;min-width:560px;border-collapse:collapse;font-size:15px}
+  .tbl th,.tbl td{text-align:left;vertical-align:top;padding:14px 16px;border-top:1px solid var(--line)}
+  .tbl thead th{border-top:0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+  .tbl td{color:var(--ink-2)}
+  .tbl td:first-child{color:var(--ink);font-weight:600;width:26%}
+  .tbl-card{padding:clamp(10px,1.6vw,20px)}
+  .tbl-head{padding:clamp(12px,1.6vw,22px) clamp(12px,1.6vw,22px) 4px}
+  .tbl-head .h3{margin-bottom:8px}
+  .src{font-size:13.5px;color:var(--ink-2);margin-top:14px;max-width:70ch}
+  .src a,.body a,.lede a{color:var(--brand);font-weight:600;text-underline-offset:3px}
+  .src a:hover,.body a:hover,.lede a:hover{text-decoration:underline}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+  @media(max-width:860px){.cols{grid-template-columns:1fr}}
+  .note{padding:clamp(22px,2.6vw,36px)}
+  .note .h3{margin-bottom:10px}
+  .note p+p{margin-top:12px}
+  .prose-lite{display:grid;gap:12px;max-width:62ch;color:var(--ink-2);font-size:16px}
+  .prose-lite a{color:var(--brand);font-weight:600;text-underline-offset:3px}
+  .prose-lite a:hover{text-decoration:underline}
+  .prose-lite b{color:var(--ink)}
+  .ol-plain{margin:0;padding-left:1.2em;display:grid;gap:8px;color:var(--ink-2);font-size:15px}
+  .ol-plain b{color:var(--ink)}
+  .timeline .when{font-family:var(--font-mono);font-size:13.5px;color:var(--ink-2);padding-top:var(--pad)}
+  @media(max-width:760px){.timeline .when{padding-top:0}}
+  .timeline .card p{color:var(--ink-2);font-size:15px;max-width:62ch}
+  .fig .task.sub{padding-top:12px}
 </style>
 </head>
 <body>
@@ -260,191 +263,255 @@ d.setAttribute('data-audience',a);})();
 <!-- /@header -->
 
 <main id="main">
-  <section class="wrap hero" aria-labelledby="hero-h">
+  <section class="wrap hero">
     <div class="rise" data-once>
       <nav aria-label="Breadcrumb">
         <ol class="crumbs">
           <li><a href="/">Home</a></li>
           <li>Services</li>
-          <li aria-current="page">Disaster Recovery</li>
+          <li aria-current="page">Disaster recovery</li>
         </ol>
       </nav>
-      <h1 class="display" id="hero-h">Disaster recovery &amp; business continuity.</h1>
-      <p class="lede">Protect your organization's critical data and operations with comprehensive disaster recovery and business continuity planning.</p>
-      <div class="cta-row">
-        <a class="btn btn-brand" href="/contact">Recovery assessment
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-soft" href="/pricing">View pricing</a>
-      </div>
-      <div class="meta-row">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Automated backups</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>Rapid recovery</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>24/7 response</span>
-      </div>
+      <div data-aud-slot></div>
+      <h1 class="display" data-aud="np">Backup and <span class="hl fill">disaster recovery</span> for non-profit donor and finance records.</h1>
+      <h1 class="display" data-aud="co"><span class="hl fill">Disaster recovery</span> for teams whose work lives in Google Workspace, Microsoft 365 and a NAS.</h1>
+      <p class="lede" data-aud="np">BSH Technologies sets up backups for the records a non-profit cannot rebuild: donor lists, Tally or Zoho Books data, shared drives and mailboxes. We keep a copy away from the office network and restore a sample on a schedule, so you know the backup works before you need it.</p>
+      <p class="lede" data-aud="co">BSH Technologies sets up backups you control for Google Workspace or Microsoft 365, laptops and any office NAS, then restores a sample on a schedule. Google's admin restore window for permanently deleted Drive files is 25 days, so a separate backup covers what happens after that.</p>
+      <div class="cta-row" data-aud="np"><a class="btn btn-brand" href="/contact">Tell us where your data lives <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-soft" href="/pricing">See pricing</a></div>
+      <div class="cta-row" data-aud="co"><a class="btn btn-brand" href="/contact">Talk to us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-soft" href="/industries/professional-services">IT for professional services</a></div>
+      <div class="meta-row" data-aud="np"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>Restore tests on a schedule</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Donor and finance records</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/></svg>Last updated <time datetime="2026-10-03">3 October 2026</time></span></div>
+      <div class="meta-row" data-aud="co"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>Restore tests on a schedule</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>SaaS, laptops and NAS</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/></svg>Last updated <time datetime="2026-10-03">3 October 2026</time></span></div>
     </div>
-
-    <figure class="card fig rise" style="--d:2" data-once aria-label="Example 3-2-1 backup plan with a passed restore test">
+    <figure class="card fig rise" style="--d:2" data-once data-aud="np" aria-label="Example 3-2-1 backup plan with a passed restore test">
       <div class="fig-head">
         <span class="label">Backup plan · 3-2-1</span>
-        <span class="fig-tag">Example</span>
+        <span class="fig-tag">Example plan</span>
       </div>
       <div class="fig-body">
-      <ol class="copies">
-        <li><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><b>Copy 1</b><span>Live data</span></li>
-        <li><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span><b>Copy 2</b><span>Different media</span></li>
-        <li><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.5A3.8 3.8 0 0 1 17.5 18z"/></svg></span><b>Copy 3</b><span>Offsite · immutable</span></li>
-      </ol>
-      <div class="task primary"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Scheduled restore test passed</div>
-      <div class="task sub"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Data integrity validated</div>
-      <div class="task sub"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Recovery time measured</div>
-      <div class="task sub"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Report shared with stakeholders</div>
+        <ol class="copies">
+          <li><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><b>Copy 1</b><span>Live data</span></li>
+          <li><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span><b>Copy 2</b><span>Different media</span></li>
+          <li><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.5A3.8 3.8 0 0 1 17.5 18z"/></svg></span><b>Copy 3</b><span>Offsite, kept separate</span></li>
+        </ol>
+        <div class="task primary"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Restore test passed: finance data<time>Example</time></div>
+        <div class="task sub"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Opened and checked by the finance officer</div>
+        <div class="task sub"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Date and result written down</div>
       </div>
+    </figure>
+    <figure class="wash fig rise" style="--d:2" data-once data-aud="co" aria-label="Example restore test log">
+      <div class="fig-head">
+        <span class="label">Restore test log</span>
+        <span class="fig-tag">Example log</span>
+      </div>
+      <div class="fig-body">
+        <div class="task primary"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Restore test: shared drive, client projects<time>Passed</time></div>
+        <div class="task sub"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Sample folder restored to a test location</div>
+        <div class="task sub"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Files opened and checked</div>
+        <div class="task sub"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Time to restore noted</div>
+        <div class="task sub"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Result filed for the next audit</div>
+      </div>
+      <div class="fig-foot" aria-hidden="true"><span>Example log. Real results are shared with you each time.</span></div>
     </figure>
   </section>
 
-  <section class="wrap sec" aria-labelledby="feat-h">
-    <div class="sec-head rise" data-once>
-      <div>
-        <h2 class="h2" id="feat-h">Complete recovery &amp; continuity solutions.</h2>
-      </div>
-      <p class="lede">Ensure your organization's resilience against any disruption, with backups you can trust and a plan everyone can follow.</p>
+  <section class="wrap sec" data-aud="np">
+    <div class="sec-head">
+      <div><h2 class="h2">What does a good backup for a non-profit look like?</h2></div>
+      <p class="lede">Three copies, one of them away from the office, and proof that you can open them. More in our <a class="link" href="/blog/data-backup-strategies-nonprofits">backup strategies for non-profits</a>.</p>
     </div>
     <div class="grid-2">
-      <article class="card lockup rise" data-once>
+      <article class="card lockup">
         <div class="demo">
-          <div class="dev">
-            <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span>
-            <span><span class="nm">File server</span><span class="st">Automated backup · verified</span></span>
-            <span class="dot" role="img" aria-label="Online"><i class="rg"></i></span>
-          </div>
-          <div class="dev">
-            <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
-            <span><span class="nm">Email &amp; documents</span><span class="st">Backed up</span></span>
-            <span class="dot" role="img" aria-label="Online"></span>
-          </div>
-          <div class="dev">
-            <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.5A3.8 3.8 0 0 1 17.5 18z"/></svg></span>
-            <span><span class="nm">Offsite copy</span><span class="st">Immutable · ransomware-safe</span></span>
-            <span class="dot" role="img" aria-label="Online"></span>
-          </div>
+          <div class="dev"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span><span><span class="nm">Tally or Zoho Books data</span><span class="st">Backed up on a schedule, away from the PC</span></span><span class="dot" role="img" aria-label="Example status: fine"><i class="rg"></i></span></div>
+          <div class="dev"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span><span class="nm">Shared drive and mailboxes</span><span class="st">Backed up separately from the vendor</span></span><span class="dot" role="img" aria-label="Example status: fine"></span></div>
+          <div class="dev"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.5A3.8 3.8 0 0 1 17.5 18z"/></svg></span><span><span class="nm">Offsite copy</span><span class="st">Kept apart from the office network</span></span><span class="dot" role="img" aria-label="Example status: fine"></span></div>
         </div>
-        <p class="cap">Automated backups · Rapid recovery</p>
-        <h3 class="h3">Data backup &amp; recovery</h3>
-        <p class="body lk-body">Automated, secure data backup solutions with rapid recovery capabilities. Your critical information is protected with multiple redundancies and tested regularly for reliability.</p>
+        <p class="cap">What is backed up</p>
+        <h3 class="h3">The records you cannot rebuild</h3>
+        <p class="body lk-body">Before the donation statements are due, your accountant needs donor data in one clean place. A backup that only lives on the accountant's desktop is not a backup. We set up copies that do not share a failure with the original.</p>
       </article>
-      <article class="card lockup rise" style="--d:1" data-once>
+      <article class="card lockup">
         <div class="demo">
           <div class="well runbook">
-          <span class="label">Runbook · office outage</span>
-          <ol class="checks">
-            <li>Confirm the impact and alert the escalation contact</li>
-            <li>Move staff to backup systems</li>
-            <li>Restore from the last verified backup</li>
-            <li>Test, then hand operations back</li>
-          </ol>
+            <span class="label">Runbook · office PC failure</span>
+            <ol class="checks">
+              <li>Tell the named contact</li>
+              <li>Move the person to a spare PC or a cloud account</li>
+              <li>Restore the last verified copy</li>
+              <li>Check the data with its owner, then close the ticket</li>
+            </ol>
           </div>
         </div>
-        <p class="cap">Emergency planning · 24/7 response</p>
-        <h3 class="h3">Business continuity planning</h3>
-        <p class="body lk-body">Comprehensive planning and preparation for any emergency scenario. We help you develop strategies to maintain operations during disruptions and ensure quick restoration.</p>
+        <p class="cap">Example runbook</p>
+        <h3 class="h3">A plan everyone can follow</h3>
+        <p class="body lk-body">One page in plain words, with names and phone numbers. We keep it with the backup records and update it when people change.</p>
       </article>
     </div>
   </section>
 
-  <section class="wrap sec" aria-labelledby="caps-h">
-    <div class="card split rise" data-once>
-      <div>
-        <h2 class="h2" id="caps-h">Reliable <span class="hl fill">recovery</span> when every minute counts.</h2>
-        <p class="lede">When disaster strikes, every minute counts. Our proven disaster recovery solutions ensure your organization can quickly restore operations and continue serving your community.</p>
+  <section class="wrap sec" data-aud="np">
+    <div class="cols">
+      <div class="card note">
+        <h2 class="h3">What we back up</h2>
+        <ul class="checks">
+          <li>Tally data files and Zoho Books exports</li>
+          <li>Donor lists and exports from your payment gateway</li>
+          <li>Shared drives and mailboxes in Microsoft 365 or Google Workspace</li>
+          <li>Laptops used for field work, where the files live on the laptop</li>
+        </ul>
       </div>
-      <ul class="caps" aria-label="Capabilities">
-          <li><a href="/services/cybersecurity"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg></span>Data protection<svg class="go-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><span><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>Secure recovery</span></li>
-          <li><span><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>Quick restoration</span></li>
-          <li><span><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/></svg></span>Compliance ready</span></li>
-          <li><span><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/></svg></span>Emergency support</span></li>
-          <li><span><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h10M7 9h10M7 5c5 0 7 2 7 4s-2 4-7 4l7 6"/></svg></span>Cost effective</span></li>
-      </ul>
+      <div class="card note">
+        <h2 class="h3">What we do not do</h2>
+        <div class="prose-lite">
+          <p>We do not file returns or keep your accounts. Your CA does that, and we make sure the data they depend on is safe.</p>
+          <p>We do not promise a recovery time before a restore test, because the time depends on how much data there is. We do not keep the only copy on a device we own without telling you where it is.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="wrap sec" aria-labelledby="how-h">
-    <div class="sec-head rise" data-once>
-      <div>
-        <h2 class="h2" id="how-h">3 steps to complete protection.</h2>
-      </div>
-      <p class="lede">Start with a free assessment. There's no obligation, and you'll get a plain-language plan either way.</p>
+  <section class="wrap sec" data-aud="np">
+    <div class="sec-head">
+      <div><h2 class="h2">How do we set it up?</h2></div>
+      <p class="lede">Backup sits next to <a class="link" href="/services/cybersecurity">cybersecurity</a>, because ransomware goes after backups first.</p>
     </div>
-    <ol class="steps rise" data-once>
-      <li class="card step"><span class="step-n" aria-hidden="true"></span><p>We find the data and systems you can't afford to lose, and how exposed they are today.</p><h3 class="h3">Risk assessment</h3></li>
-      <li class="card step"><span class="step-n" aria-hidden="true"></span><p>Automated 3-2-1 backups with an offsite or immutable copy, plus runbooks and escalation paths.</p><h3 class="h3">Backup implementation</h3></li>
-      <li class="card step"><span class="step-n" aria-hidden="true"></span><p>Regular restore tests validate your data and recovery times, with reports shared to stakeholders.</p><h3 class="h3">Ongoing protection</h3></li>
-    </ol>
+    <ol class="steps"><li class="card step"><span class="step-n" aria-hidden="true"></span><p>You tell us which records you could not rebuild. We find where each one lives today.</p><h3 class="h3">Find what matters</h3></li><li class="card step"><span class="step-n" aria-hidden="true"></span><p>Three copies, on two kinds of storage, one away from the office, with access limited to a few named people.</p><h3 class="h3">Set up the copies</h3></li><li class="card step"><span class="step-n" aria-hidden="true"></span><p>We restore a sample, check it opens and write down the result. Then we repeat the test on a schedule.</p><h3 class="h3">Test and repeat</h3></li></ol>
   </section>
 
-  <section class="wrap sec" aria-labelledby="faq-h">
+  <section class="wrap sec" data-aud="np" aria-label="Frequently asked questions">
     <div class="faq-wrap">
-      <div class="rise" data-once>
-        <h2 class="h2" id="faq-h">Disaster Recovery FAQs for Nonprofits in India</h2>
-        <p class="lede">Can't find your answer? <a class="link" href="/contact">Ask us directly</a> or email <a class="link" href="mailto:info@bshtechnologies.in">info@bshtechnologies.in</a>.</p>
+      <div>
+        <h2 class="h2">Backup questions from non-profits in India</h2>
+        <p class="lede">Something else? <a class="link" href="/contact">Ask us directly</a> or email <a class="link" href="mailto:info@bshtechnologies.in">info@bshtechnologies.in</a>.</p>
       </div>
-      <div class="faq rise" style="--d:1" data-once>
-        <div class="faq-item">
-          <h3><button class="faq-q" aria-expanded="false" aria-controls="faq-1" id="faq-q1">How often do you test backups?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
-          <div class="faq-a" id="faq-1" role="region" aria-labelledby="faq-q1"><div><p>We schedule regular restore tests to validate data integrity and recovery times, with reports shared to stakeholders.</p></div></div>
-        </div>
-        <div class="faq-item">
-          <h3><button class="faq-q" aria-expanded="false" aria-controls="faq-2" id="faq-q2">Do you support 3-2-1 backups?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
-          <div class="faq-a" id="faq-2" role="region" aria-labelledby="faq-q2"><div><p>Yes. Multiple copies across different media and one offsite or immutable store to protect against ransomware.</p></div></div>
-        </div>
-        <div class="faq-item">
-          <h3><button class="faq-q" aria-expanded="false" aria-controls="faq-3" id="faq-q3">Do you create runbooks and incident plans?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
-          <div class="faq-a" id="faq-3" role="region" aria-labelledby="faq-q3"><div><p>We build practical, step-by-step runbooks and escalation paths for disaster events to speed up recovery.</p></div></div>
-        </div>
+      <div class="faq">
+<div class="faq-item"><h3><button class="faq-q" aria-expanded="false" aria-controls="faq-n1" id="faq-n1-q">How often do you test restores?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3><div class="faq-a" id="faq-n1" role="region" aria-labelledby="faq-n1-q"><div><p>On a schedule we agree with you, and after any change to the backup. We pick a sample, restore it to a test location, check that it opens, and write down the date and result.</p></div></div></div>
+<div class="faq-item"><h3><button class="faq-q" aria-expanded="false" aria-controls="faq-n2" id="faq-n2-q">Is cloud sync the same as a backup?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3><div class="faq-a" id="faq-n2" role="region" aria-labelledby="faq-n2-q"><div><p>No. Sync copies mistakes and deletions to every device. A backup keeps earlier versions in a place a normal login cannot change.</p></div></div></div>
+<div class="faq-item"><h3><button class="faq-q" aria-expanded="false" aria-controls="faq-n3" id="faq-n3-q">Can you back up Tally and Zoho Books?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3><div class="faq-a" id="faq-n3" role="region" aria-labelledby="faq-n3-q"><div><p>Yes, Tally data files and Zoho Books exports can be included. We confirm the method after seeing how your accountant works, and we do not touch the filings.</p></div></div></div>
+<div class="faq-item"><h3><button class="faq-q" aria-expanded="false" aria-controls="faq-n4" id="faq-n4-q">Where are the copies kept?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3><div class="faq-a" id="faq-n4" role="region" aria-labelledby="faq-n4-q"><div><p>One copy stays on site or in your cloud suite, one on different media, and one offsite in a service we name to you in writing. Donor data is personal data, so we also tell you in which country it is stored.</p></div></div></div>
+<div class="faq-item"><h3><button class="faq-q" aria-expanded="false" aria-controls="faq-n5" id="faq-n5-q">How long will recovery take after a disaster?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3><div class="faq-a" id="faq-n5" role="region" aria-labelledby="faq-n5-q"><div><p>We do not promise a recovery time until we have run a restore test, because it depends on how much data there is and where it sits. The test gives you a measured figure.</p></div></div></div>
+<div class="faq-item"><h3><button class="faq-q" aria-expanded="false" aria-controls="faq-n6" id="faq-n6-q">What does it cost?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3><div class="faq-a" id="faq-n6" role="region" aria-labelledby="faq-n6-q"><div><p>Plans are month-to-month with no setup fees, and non-profits get non-profit rates. See the <a class="link" href="/pricing">pricing page</a> or <a class="link" href="/contact">ask us for a quote</a>.</p></div></div></div>
       </div>
     </div>
   </section>
 
-  <section class="wrap sec" aria-labelledby="rel-h">
-    <div class="sec-head rise" data-once>
-      <div>
-        <h2 class="h2" id="rel-h">Works best alongside.</h2>
-      </div>
-      <p class="lede">Explore related services, or read practical guides on our <a class="link" href="/blog">blog</a>.</p>
+  <section class="wrap sec" data-aud="np">
+    <div class="sec-head">
+      <div><h2 class="h2">Works best alongside.</h2></div>
+      <p class="lede">Backups work best when accounts and devices are in order too.</p>
     </div>
     <div class="grid-3">
-      <a class="card post rise" data-once href="/services/cybersecurity">
-        <span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg></span>
-        <p>MFA, endpoint protection and phishing defence for sensitive donor data.</p>
-        <h3 class="h4">Cybersecurity</h3>
-        <span class="go">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </a>
-      <a class="card post rise" style="--d:1" data-once href="/services/cloud-services">
-        <span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.5A3.8 3.8 0 0 1 17.5 18z"/></svg></span>
-        <p>Cloud management, storage and migrations planned around your budget.</p>
-        <h3 class="h4">Cloud Services</h3>
-        <span class="go">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </a>
-      <a class="card post rise" style="--d:2" data-once href="/services/network-management">
-        <span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8" fill="currentColor"/></svg></span>
-        <p>Wi-Fi, routers and firewalls configured, monitored and kept fast.</p>
-        <h3 class="h4">Network Management</h3>
-        <span class="go">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </a>
+      <a class="card post" href="/services/it-support"><span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span><p>A help desk, accounts and leaver removal.</p><h3 class="h4">IT support</h3><span class="go">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="card post" href="/services/cybersecurity"><span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg></span><p>MFA, phishing defence and encrypted laptops.</p><h3 class="h4">Cybersecurity</h3><span class="go">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="card post" href="/services/cloud-services"><span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.5A3.8 3.8 0 0 1 17.5 18z"/></svg></span><p>Microsoft 365 and Google Workspace set up properly.</p><h3 class="h4">Cloud services</h3><span class="go">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </div>
   </section>
 
-  <section class="wrap" aria-labelledby="cta-h">
+  <section class="wrap" data-aud="np">
     <div class="card final rise" data-once>
-      <h2 class="h2" id="cta-h">Ready to protect your organization?</h2>
-      <p class="lede">Get a comprehensive disaster recovery assessment, before you need it.</p>
+      <h2 class="h2">Find out whether your backup restores.</h2>
+      <p class="lede">Tell us where your donor and finance data lives. We reply within 24 hours.</p>
       <div class="cta-row">
-        <a class="btn btn-brand" href="/contact">Free recovery assessment
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-soft" href="/pricing">View pricing</a>
+        <a class="btn btn-brand" href="/contact">Contact us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-soft" href="/pricing">See pricing</a>
       </div>
     </div>
   </section>
+
+
+  <section class="wrap sec" data-aud="co">
+    <div class="sec-head">
+      <div><h2 class="h2">What does Google keep, and what does a backup add?</h2></div>
+      <p class="lede">Cloud suites keep your files available. They are not built to be your only backup.</p>
+    </div>
+    <div class="grid-2">
+      <article class="card lockup">
+        <div class="demo">
+          <div class="well">
+            <div class="kv"><span class="k">Permanently deleted Drive files</span><span class="v">admin can restore for 25 days</span></div>
+            <div class="kv"><span class="k">Deleted user account</span><span class="v">recoverable for 20 days</span></div>
+            <div class="kv"><span class="k">After the window</span><span class="v">purged by Google</span></div>
+            <div class="kv"><span class="k">A backup you control</span><span class="v">keeps versions beyond it</span></div>
+          </div>
+        </div>
+        <p class="cap">Google Workspace</p>
+        <h3 class="h3">The 25-day window</h3>
+        <p class="body lk-body">Google's help page gives admins 25 days to restore a user's permanently deleted Drive files, and 20 days for a deleted user (<a href="https://knowledge.workspace.google.com/admin/drive/recover-deleted-files-and-folders-for-drive-users" rel="noopener">Google Workspace Admin Help, read 3 October 2026</a>). A project deleted in January and missed until March is gone. A backup in a separate account covers the gap.</p>
+      </article>
+      <article class="card lockup">
+        <div class="demo">
+          <div class="task primary"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>NAS locked down<time>Reported advisory</time></div>
+          <div class="task sub"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Management page not reachable from the internet</div>
+          <div class="task sub"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Firmware current, MFA on admin accounts</div>
+          <div class="task sub"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>FTP, Telnet and SMBv1 turned off</div>
+          <div class="task sub"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Backups on a separate target, offline or immutable</div>
+        </div>
+        <p class="cap">Office NAS</p>
+        <h3 class="h3">Ransomware and the office NAS</h3>
+        <p class="body lk-body">In March 2026 the Indian Cyber Crime Coordination Centre (I4C) reportedly issued an advisory, circulated by ICAI, about ransomware groups targeting QNAP and Synology NAS devices at CA and consulting firms (<a href="https://taxguru.in/corporate-law/advisory-ransomware-groups-targeting-nas-devices-ca-consulting-firms.html" rel="noopener">TaxGuru, 16 March 2026</a>; <a href="https://studycafe.in/icais-advisory-on-rising-ransomware-incidents-targeting-ca-firms-through-nas-devices-413251.html" rel="noopener">StudyCafe, 14 March 2026</a>). We could not retrieve the original. The measures it lists suit any office NAS.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec" data-aud="co">
+    <div class="card tbl-card">
+      <div class="tbl-head">
+        <h2 class="h3">What do we back up, and how do we test it?</h2>
+        <p class="body">Every row has a restore test, because a backup nobody has opened is a guess.</p>
+      </div>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">What</th><th scope="col">How it is backed up</th><th scope="col">Restore test</th></tr></thead><tbody><tr><td>Google Workspace or Microsoft 365</td><td>Mail, calendar and drives backed up in a separate account, with versions kept</td><td>Restore a shared drive folder and one mailbox to a test location</td></tr><tr><td>Laptops</td><td>Key folders, or the full disk, depending on the role</td><td>Restore a file and open it</td></tr><tr><td>NAS and file servers</td><td>Encrypted copy to a separate target, offline or immutable</td><td>Restore a folder and compare it with the original</td></tr><tr><td>SaaS apps with business data</td><td>Export or API backup where the vendor allows it</td><td>Open the export and check a sample record</td></tr></tbody></table></div>
+      <p class="src">CERT-In's baseline for small businesses asks for encrypted copies in separate network sites, combining offsite and offline, with periodic restore tests (<a href="https://www.cert-in.org.in/PDF/Elemental_Cyber_Defense_Controls_for_MSME.pdf" rel="noopener">CERT-In, 1 September 2025</a>). Running a CA or law practice? See <a href="/industries/professional-services">IT for professional services</a>.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec" data-aud="co">
+    <div class="sec-head">
+      <div><h2 class="h2">How do we set up recovery?</h2></div>
+      <p class="lede">We start from what you could not afford to lose, and work backwards.</p>
+    </div>
+    <ol class="steps"><li class="card step"><span class="step-n" aria-hidden="true"></span><p>We list the data and systems the business cannot run without, and note where each one lives.</p><h3 class="h3">List what matters</h3></li><li class="card step"><span class="step-n" aria-hidden="true"></span><p>Separate accounts and targets, encryption, and access limited to named admins.</p><h3 class="h3">Back up and encrypt</h3></li><li class="card step"><span class="step-n" aria-hidden="true"></span><p>We restore samples on a schedule and send you the result, so you have a record for customers and auditors.</p><h3 class="h3">Test and report</h3></li></ol>
+  </section>
+
+  <section class="wrap sec" data-aud="co" aria-label="Frequently asked questions">
+    <div class="faq-wrap">
+      <div>
+        <h2 class="h2">Disaster recovery questions from companies in India</h2>
+        <p class="lede">Something else? <a class="link" href="/contact">Ask us directly</a> or email <a class="link" href="mailto:info@bshtechnologies.in">info@bshtechnologies.in</a>.</p>
+      </div>
+      <div class="faq">
+<div class="faq-item"><h3><button class="faq-q" aria-expanded="false" aria-controls="faq-c1" id="faq-c1-q">Is Google Workspace or Microsoft 365 already a backup?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3><div class="faq-a" id="faq-c1" role="region" aria-labelledby="faq-c1-q"><div><p>Not on its own. They keep data available and offer limited recovery windows, such as Google's 25 days for permanently deleted Drive files. A separate backup keeps versions you control, in an account that a mistake or an attacker cannot reach.</p></div></div></div>
+<div class="faq-item"><h3><button class="faq-q" aria-expanded="false" aria-controls="faq-c2" id="faq-c2-q">What is the 3-2-1 rule?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3><div class="faq-a" id="faq-c2" role="region" aria-labelledby="faq-c2-q"><div><p>Three copies of the data, on two kinds of storage, with one copy offsite. We add two more: at least one copy that a normal login cannot change, and a restore test.</p></div></div></div>
+<div class="faq-item"><h3><button class="faq-q" aria-expanded="false" aria-controls="faq-c3" id="faq-c3-q">Will you restore files when we ask?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3><div class="faq-a" id="faq-c3" role="region" aria-labelledby="faq-c3-q"><div><p>Yes. Tell us what to restore and from when. If there is any doubt about the version, we restore to a test location first.</p></div></div></div>
+<div class="faq-item"><h3><button class="faq-q" aria-expanded="false" aria-controls="faq-c4" id="faq-c4-q">What did the I4C advisory on NAS ransomware say?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3><div class="faq-a" id="faq-c4" role="region" aria-labelledby="faq-c4-q"><div><p>It was reported in March 2026 that I4C warned about ransomware groups targeting NAS devices at CA and consulting firms through exposed interfaces, weak passwords and missing MFA. It reportedly recommended restricted access, patching, MFA, offline or immutable backups and monthly restore tests. We read it through <a class="link" href="https://taxguru.in/corporate-law/advisory-ransomware-groups-targeting-nas-devices-ca-consulting-firms.html" rel="noopener">TaxGuru</a> and <a class="link" href="https://studycafe.in/icais-advisory-on-rising-ransomware-incidents-targeting-ca-firms-through-nas-devices-413251.html" rel="noopener">StudyCafe</a>, not the original.</p></div></div></div>
+<div class="faq-item"><h3><button class="faq-q" aria-expanded="false" aria-controls="faq-c5" id="faq-c5-q">How does this relate to CERT-In and DPDP?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3><div class="faq-a" id="faq-c5" role="region" aria-labelledby="faq-c5-q"><div><p>CERT-In's small-business baseline asks for encrypted offsite and offline copies and restore tests. The DPDP Rules ask for security safeguards from about May 2027 (<a class="link" href="https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf" rel="noopener">PIB, 17 November 2025</a>); check the current date. A tested backup is evidence for both. It does not make you compliant.</p></div></div></div>
+<div class="faq-item"><h3><button class="faq-q" aria-expanded="false" aria-controls="faq-c6" id="faq-c6-q">What does it cost?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3><div class="faq-a" id="faq-c6" role="region" aria-labelledby="faq-c6-q"><div><p>Plans are month-to-month with no setup fees. The price depends on how much data you hold and where it sits. See the <a class="link" href="/pricing">pricing page</a> or <a class="link" href="/contact">contact us for a quote</a>.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" data-aud="co">
+    <div class="sec-head">
+      <div><h2 class="h2">Works best alongside.</h2></div>
+      <p class="lede">Where the backed-up data lives, and who works with it.</p>
+    </div>
+    <div class="grid-3">
+      <a class="card post" href="/industries/professional-services"><span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/></svg></span><p>CA, law and consulting firms: NAS, filing season and client files.</p><h3 class="h4">Professional services</h3><span class="go">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="card post" href="/services/cloud-services"><span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.5A3.8 3.8 0 0 1 17.5 18z"/></svg></span><p>Google Workspace and Microsoft 365, administered and tidied.</p><h3 class="h4">Cloud services</h3><span class="go">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="card post" href="/services/cybersecurity"><span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg></span><p>Endpoint protection, phishing defence and an incident plan.</p><h3 class="h4">Cybersecurity</h3><span class="go">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </section>
+
+  <section class="wrap" data-aud="co">
+    <div class="card final rise" data-once>
+      <h2 class="h2">Tell us what you would hate to lose.</h2>
+      <p class="lede">A list of where the data lives is enough to start. We reply within 24 hours.</p>
+      <div class="cta-row">
+        <a class="btn btn-brand" href="/contact">Talk to us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-soft" href="/pricing">See pricing</a>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <!-- @footer -->
