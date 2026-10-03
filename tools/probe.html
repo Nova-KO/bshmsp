@@ -1,0 +1,46 @@
+<!doctype html>
+<meta charset="utf-8"><title>probe</title>
+<!-- Dev harness, not a site page. Loads ?url= in an iframe of ?w= x ?h= and writes layout
+     metrics into the output element. Use tools/probe.sh; do not link or deploy this file. -->
+<meta name="robots" content="noindex">
+<style>body{margin:0;background:#888;font:12px monospace}iframe{display:block;border:0;background:#fff;margin:0 auto}pre{margin:0;padding:6px;color:#fff;white-space:pre-wrap}</style>
+<iframe id="f"></iframe>
+<pre id="out">loading</pre>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var w = +q.get('w') || 375, h = +q.get('h') || 900, aud = q.get('for') || '';
+  var u = q.get('url') || '/';
+  u += (u.indexOf('?') < 0 ? '?' : '&') + (aud ? 'for=' + aud : '_=1');
+  var f = document.getElementById('f');
+  f.width = w; f.height = h; f.src = u;
+  function measure() {
+    try {
+      var d = f.contentDocument, de = d.documentElement, win = f.contentWindow;
+      var wide = [].slice.call(d.querySelectorAll('body *')).filter(function (e) {
+        var r = e.getBoundingClientRect();
+        if (!(r.width > 0 && r.right > w + 1 && getComputedStyle(e).position !== 'fixed' && e.offsetParent !== null)) return false;
+        for (var p = e.parentElement; p && p !== d.body; p = p.parentElement) {   /* inside a scroller is fine */
+          var ox = getComputedStyle(p).overflowX;
+          if (ox === 'auto' || ox === 'scroll' || ox === 'hidden') return false;
+        }
+        return true;
+      }).slice(0, 6).map(function (e) { return e.tagName.toLowerCase() + '.' + (e.className || '').toString().split(' ')[0] + ' right=' + Math.round(e.getBoundingClientRect().right); });
+      var h1 = [].slice.call(d.querySelectorAll('h1')).filter(function (e) { return e.offsetParent !== null; });
+      var small = [].slice.call(d.querySelectorAll('a,button,[role=tab]')).filter(function (e) {
+        var r = e.getBoundingClientRect(); return e.offsetParent !== null && r.width > 0 && r.height > 0 && r.height < 24;
+      }).length;
+      out.textContent = JSON.stringify({
+        url: u, viewport: w, scrollWidth: de.scrollWidth, overflowX: de.scrollWidth > w,
+        audience: de.getAttribute('data-audience'), visibleH1: h1.length,
+        h1: h1.map(function (e) { return e.textContent.trim().slice(0, 90); }),
+        wideElements: wide, tinyTargets: small, title: d.title,
+        errors: (win.__errs || [])
+      });
+    } catch (e) { out.textContent = JSON.stringify({ error: String(e) }); }
+    f.style.height = Math.min(de0(), 6000) + 'px';
+  }
+  function de0() { try { return f.contentDocument.documentElement.scrollHeight; } catch (e) { return h; } }
+  f.addEventListener('load', function () { setTimeout(measure, 2500); });
+})();
+</script>

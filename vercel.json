@@ -13,6 +13,16 @@
       ],
       "destination": "https://bshtechnologies.in/$1",
       "permanent": true
+    },
+    {
+      "source": "/use-cases/founders",
+      "destination": "/industries/startups-and-smes",
+      "permanent": true
+    },
+    {
+      "source": "/blog/nonprofit-technology-trends-2025",
+      "destination": "/blog/why-nonprofits-need-professional-it-support",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -31,10 +41,6 @@
     {
       "source": "/use-cases/management",
       "destination": "/use-cases/management.html"
-    },
-    {
-      "source": "/use-cases/founders",
-      "destination": "/use-cases/founders.html"
     },
     {
       "source": "/use-cases/sales",
@@ -74,6 +80,15 @@
           "value": "camera=(), microphone=(), geolocation=()"
         }
       ]
+    },
+    {
+      "source": "/(tools|partials)/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
-} 
+}

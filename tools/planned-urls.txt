@@ -1,0 +1,15 @@
+# Pages that are being built. Links to these are warnings, not errors, until the file exists.
+# Delete a line (or the whole file) once the page is live.
+/business
+/industries/software-companies
+/industries/digital-marketing-agencies
+/industries/startups-and-smes
+/industries/professional-services
+/services/devops-and-cloud-engineering
+/services/compliance-readiness
+/services/identity-and-device-management
+/blog/soc-2-readiness-for-small-software-companies-india
+/blog/dpdp-act-checklist-for-small-businesses
+/blog/it-setup-for-digital-marketing-agencies
+/blog/managed-it-vs-amc-india
+/blog/employee-onboarding-offboarding-it-checklist
