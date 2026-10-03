@@ -32,8 +32,8 @@ d.setAttribute('data-audience',a);})();
 <!-- cumulus.js sets no cookies; exempt it from Cookiebot auto-blocking so the page never waits on consent -->
 <script src="/js/cumulus.js" defer data-cookieconsent="ignore"></script>
 <!-- /@head -->
-<title>About BSH Technologies - Empowering Communities Through Technology</title>
-<meta name="description" content="Learn about BSH Technologies' mission to empower nonprofits and communities through innovative technology solutions, founded in 2020 by passionate engineers dedicated to making technology accessible for all.">
+<title>About Us: Managed IT Provider in India | BSH Technologies</title>
+<meta name="description" content="BSH Technologies started in 2020 at IES College of Engineering. Meet the two founders and see how a remote-first team came to run IT for NGOs and firms.">
 <meta name="author" content="BSH Technologies">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <link rel="canonical" href="https://bshtechnologies.in/about">
@@ -42,43 +42,52 @@ d.setAttribute('data-audience',a);})();
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_IN">
 <meta property="og:site_name" content="BSH Technologies">
-<meta property="og:title" content="About BSH Technologies - Empowering Communities Through Technology">
-<meta property="og:description" content="Learn about BSH Technologies' mission to empower nonprofits and communities through innovative technology solutions, founded in 2020 by passionate engineers dedicated to making technology accessible for all.">
+<meta property="og:title" content="About Us: Managed IT Provider in India | BSH Technologies">
+<meta property="og:description" content="BSH Technologies started in 2020 at IES College of Engineering. Meet the two founders and see how a remote-first team came to run IT for NGOs and firms.">
 <meta property="og:url" content="https://bshtechnologies.in/about">
-<meta property="og:image" content="https://bshtechnologies.in/images/frame-201000003775.avif">
+<meta property="og:image" content="https://bshtechnologies.in/images/og/about.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@BSHTechnologies">
-<meta name="twitter:title" content="About BSH Technologies">
-<meta name="twitter:description" content="Learn about BSH Technologies' mission to empower nonprofits and communities through innovative technology solutions, founded in 2020 by passionate engineers dedicated to making technology accessible for all.">
-<meta name="twitter:image" content="https://bshtechnologies.in/images/frame-201000003775.avif">
+<meta name="twitter:title" content="About Us: Managed IT Provider in India | BSH Technologies">
+<meta name="twitter:description" content="BSH Technologies started in 2020 at IES College of Engineering. Meet the two founders and see how a remote-first team came to run IT for NGOs and firms.">
+<meta name="twitter:image" content="https://bshtechnologies.in/images/og/about.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "AboutPage",
-  "name": "About BSH Technologies",
-  "url": "https://bshtechnologies.in/about",
-  "about": {
-    "@type": "Organization",
-    "name": "BSH Technologies",
-    "url": "https://bshtechnologies.in",
-    "foundingDate": "2020",
-    "email": "info@bshtechnologies.in",
-    "founder": [
-      {"@type": "Person", "name": "Nafih Najeeb", "jobTitle": "Founder & Tech Lead"},
-      {"@type": "Person", "name": "Anjali Jayadevan", "jobTitle": "Co-Founder & Leader"}
-    ]
-  },
-  "breadcrumb": {
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bshtechnologies.in/"},
-      {"@type": "ListItem", "position": 2, "name": "About", "item": "https://bshtechnologies.in/about"}
-    ]
-  }
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "name": "About BSH Technologies",
+      "url": "https://bshtechnologies.in/about",
+      "description": "BSH Technologies started in 2020 at IES College of Engineering and runs managed IT for non-profits, software companies, agencies and growing teams in India.",
+      "about": {"@id": "https://bshtechnologies.in/#organization"}
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://bshtechnologies.in/#organization",
+      "name": "BSH Technologies",
+      "url": "https://bshtechnologies.in/",
+      "logo": "https://bshtechnologies.in/images/bsh-logo.png",
+      "foundingDate": "2020",
+      "email": "info@bshtechnologies.in",
+      "telephone": "+91-7356992173",
+      "founder": [
+        {"@type": "Person", "name": "Nafih Najeeb", "jobTitle": "Founder & Tech Lead"},
+        {"@type": "Person", "name": "Anjali Jayadevan", "jobTitle": "Co-Founder & Leader"}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bshtechnologies.in/"},
+        {"@type": "ListItem", "position": 2, "name": "About", "item": "https://bshtechnologies.in/about"}
+      ]
+    }
+  ]
 }
 </script>
 <style>
-  /* page-local: alternating story rows, roadmap, team cards */
+  /* page-local: story rows, roadmap, team cards, work list */
   .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);align-items:center}
   .split .h2{margin:10px 0 18px}
   .split .body+.body{margin-top:14px}
@@ -96,6 +105,11 @@ d.setAttribute('data-audience',a);})();
     font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--ink-2)}
   .member .h3{margin-top:auto;padding-top:40px}
   .member .cap{margin:6px 0 0}
+  .page-hero .lede+.lede{margin-top:-12px}
+  .page-hero .display{max-width:20ch}
+  .now-links .kv a{font-weight:600;color:var(--brand)}
+  .now-links .kv a:hover{text-decoration:underline}
+  .now-links .kv .v{max-width:30ch}
 </style>
 </head>
 <body>
@@ -185,8 +199,11 @@ d.setAttribute('data-audience',a);})();
       <li><a href="/">Home</a></li>
       <li aria-current="page">About</li>
     </ol>
-    <h1 class="display" id="hero-h">Meet BSH Technologies</h1>
-    <p class="lede">Empowering communities through technology. Founded in 2020 by engineers who believe good IT should be within reach of every organisation, not only the ones with big budgets.</p>
+    <div data-aud-slot></div>
+    <h1 class="display" id="hero-h">A small, remote-first IT team in India.</h1>
+    <p class="lede">BSH Technologies is a managed IT provider based in India. Nafih Najeeb and Anjali Jayadevan started it in 2020 at IES College of Engineering. We work remotely across the country, with people in Kerala and Karnataka.</p>
+    <p class="lede" data-aud="np">Our first clients were non-profits, and they are still our default. We keep their email, laptops, phones and backups running so staff can get on with the work.</p>
+    <p class="lede" data-aud="co">We now also run IT, DevOps and security for software companies, digital agencies, startups and professional-services firms, with the same plain scope we offer non-profits.</p>
     <div class="cta-row">
       <a class="btn btn-brand" href="#team-h">Meet the team
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
@@ -198,8 +215,8 @@ d.setAttribute('data-audience',a);})();
     <div class="split">
       <div class="rise" data-once>
         <h2 class="h2" id="story-h">How BSH Technologies started</h2>
-        <p class="body">BSH Technologies was founded in 2020 as an initiative by engineers passionate about empowering individuals through technology. Our journey began at IES College of Engineering, where we sought to bridge the gap between academic learning and real-world tech solutions.</p>
-        <p class="body">Our vision was to create a platform that raises people into tech, fosters innovation, and supports underserved communities with accessible digital tools and mentorship. Since then, we've completed 5+ successful projects and built a powerful network for collaborative growth.</p>
+        <p class="body">BSH Technologies began in 2020 at IES College of Engineering. The idea was to close the gap between what engineers learn in class and the technology real organisations need.</p>
+        <p class="body">We wanted to help more people get into tech and to give communities that rarely get good digital tools some of ours, along with mentorship. Since then we have completed 5+ projects and built a network of people we work with.</p>
       </div>
       <div class="facts">
         <article class="card stat rise" style="--d:1" data-once>
@@ -210,9 +227,45 @@ d.setAttribute('data-audience',a);})();
         <article class="card stat rise" style="--d:2" data-once>
           <span class="chip-sq ink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
           <b data-count="5" data-suffix="+">5+</b>
-          <span>Successful projects completed</span>
+          <span>Projects completed</span>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="now-h">
+    <div class="split">
+      <div class="rise" data-once>
+        <h2 class="h2" id="now-h">Who we work with now</h2>
+        <div data-aud="np">
+          <p class="body">We work with registered non-profits: trusts, societies and Section 8 companies, mostly small teams with a head office and field staff and no IT person of their own.</p>
+          <p class="body">In practice that means getting staff off personal email onto accounts the organisation owns, checking which free or discounted Microsoft and Google licences apply, locking and backing up the phones and laptops that hold donor and beneficiary data, and being the number to call. <a class="link" href="/services/it-support">See what IT support covers</a>.</p>
+        </div>
+        <div data-aud="co">
+          <p class="body">We work with software companies, digital marketing agencies, startups and SMEs, and professional-services firms such as CA, law and consulting practices. Most have no IT department, and the work lands on a founder or a senior engineer.</p>
+          <p class="body">We take over the repeat jobs: laptops, logins, onboarding and offboarding, backups and cloud permissions, plus the evidence customers ask for. We run your internal IT. We do not build your product. <a class="link" href="/business">Read the business overview</a>.</p>
+        </div>
+      </div>
+      <article class="card lockup rise" style="--d:1" data-once>
+        <div class="demo now-links">
+          <div class="well" data-aud="np">
+            <div class="kv"><span class="k">Email and files</span><span class="v">Microsoft 365 or Google Workspace</span></div>
+            <div class="kv"><span class="k">Devices</span><span class="v">laptops and field phones</span></div>
+            <div class="kv"><span class="k">Data</span><span class="v">donor and beneficiary records</span></div>
+            <div class="kv"><span class="k">Cover</span><span class="v">8x5 or 24/7, by plan</span></div>
+          </div>
+          <div class="well" data-aud="co">
+            <div class="kv"><a href="/industries/software-companies">Software companies</a><span class="v">devices, SSO, cloud access</span></div>
+            <div class="kv"><a href="/industries/digital-marketing-agencies">Digital marketing agencies</a><span class="v">ad accounts, freelancers, Macs</span></div>
+            <div class="kv"><a href="/industries/startups-and-smes">Startups and SMEs</a><span class="v">an IT department, without the hire</span></div>
+            <div class="kv"><a href="/industries/professional-services">Professional services</a><span class="v">backups, file servers, client data</span></div>
+          </div>
+        </div>
+        <p class="cap" data-aud="np">Non-profit work</p>
+        <p class="cap" data-aud="co">Business work</p>
+        <h3 class="h3" data-aud="np">Where the day goes</h3>
+        <h3 class="h3" data-aud="co">Pick the page closest to your team</h3>
+      </article>
     </div>
   </section>
 
@@ -221,19 +274,19 @@ d.setAttribute('data-audience',a);})();
       <article class="wash lockup flip rise" data-once aria-label="Our principles">
         <div class="demo">
           <div class="well">
-            <div class="kv"><span class="k">Who it's for</span><span class="v">everyone</span></div>
-            <div class="kv"><span class="k">Budget needed</span><span class="v">any</span></div>
-            <div class="kv"><span class="k">We hold to</span><span class="v">quality · innovation · reliability</span></div>
-            <div class="kv"><span class="k">Focus</span><span class="v">non-profits</span></div>
+            <div class="kv"><span class="k">Started</span><span class="v">2020 · IES College of Engineering</span></div>
+            <div class="kv"><span class="k">Works</span><span class="v">remote-first, across India</span></div>
+            <div class="kv"><span class="k">First clients</span><span class="v">non-profits</span></div>
+            <div class="kv"><span class="k">Now also</span><span class="v">software companies, agencies, SMEs</span></div>
           </div>
         </div>
-        <p class="cap">What we believe in</p>
-        <h3 class="h3">Technology should empower everyone</h3>
+        <p class="cap">What we believe</p>
+        <h3 class="h3">Good IT should not depend on the size of your budget</h3>
       </article>
       <div class="rise" style="--d:1" data-once>
-        <h2 class="h2" id="believe-h">What we believe in</h2>
-        <p class="body">At BSH Technologies, we share one common belief: technology should empower everyone, regardless of their background or resources.</p>
-        <p class="body">Inspired by this belief, we are working hard on creating accessible solutions that stand out through quality, innovation, and reliability. All to advance our mission of empowering individuals and organizations, especially nonprofits, to achieve their full potential through technology.</p>
+        <h2 class="h2" id="believe-h">What we believe</h2>
+        <p class="body">Technology should be within reach of every organisation, whatever its budget. That belief started with non-profits.</p>
+        <p class="body">It still shapes how we work with everyone else: we say what a plan includes and what it does not, we set things up in accounts you own, and we write down what we did. <a class="link" href="/pricing">See how our plans are scoped</a>.</p>
       </div>
     </div>
   </section>
@@ -242,19 +295,19 @@ d.setAttribute('data-audience',a);})();
     <div class="split">
       <div class="rise" data-once>
         <h2 class="h2" id="ahead-h">Our way ahead</h2>
-        <p class="body">Supporting nonprofits with IT solutions is just the beginning, not the destination.</p>
-        <p class="body">We are expanding our service portfolio and deepening our impact on communities and educational institutions. Our long-term vision is to become a leading force in tech-driven social change, helping more organizations maximize their impact through innovative digital solutions.</p>
-        <p class="body">From this foundation, we are continuing to grow our network of partners and collaborators, all rooted in our commitment to inclusive technology access.</p>
+        <p class="body">IT support for non-profits was the start, and it stays our default. Companies came next, and we added services for them: <a class="link" href="/services/identity-and-device-management">identity and device management</a>, <a class="link" href="/services/compliance-readiness">compliance readiness</a> and <a class="link" href="/services/devops-and-cloud-engineering">DevOps and cloud engineering</a>.</p>
+        <p class="body">From here we want to widen the service list, work more with communities and educational institutions, and keep growing our network of partners and collaborators.</p>
       </div>
       <article class="card lockup rise" style="--d:1" data-once>
         <div class="demo">
           <div class="task primary"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>IT support for non-profits<time>Today</time></div>
-          <div class="task sub next"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/></svg></span>A wider service portfolio</div>
-          <div class="task sub next"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/></svg></span>Deeper impact in communities and education</div>
+          <div class="task primary"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Managed IT for companies<time>Today</time></div>
+          <div class="task sub next"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/></svg></span>A wider service list</div>
+          <div class="task sub next"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/></svg></span>More work with communities and education</div>
           <div class="task sub next"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/></svg></span>A growing network of partners</div>
         </div>
         <p class="cap">The beginning, not the destination</p>
-        <h3 class="h3">Tech-driven social change</h3>
+        <h3 class="h3">Where we are heading</h3>
       </article>
     </div>
   </section>
@@ -264,7 +317,7 @@ d.setAttribute('data-audience',a);})();
       <div>
         <h2 class="h2" id="team-h">Meet our <span class="hl box">team</span></h2>
       </div>
-      <p class="lede">The engineers who started BSH Technologies and still lead it today.</p>
+      <p class="lede">The two people who started BSH Technologies and still lead it today.</p>
     </div>
     <ul class="grid-2 team" role="list">
       <li class="card member rise" data-once>
@@ -282,8 +335,10 @@ d.setAttribute('data-audience',a);})();
 
   <section class="wrap" aria-labelledby="cta-h">
     <div class="card final rise" data-once>
-      <h2 class="h2" id="cta-h">Tell us what’s slowing your team down.</h2>
-      <p class="lede">We’ll reply within a day with a plan and a quote. No jargon, no obligation.</p>
+      <h2 class="h2" id="cta-h" data-aud="np">Tell us what your team is putting up with.</h2>
+      <h2 class="h2" id="cta-h-co" data-aud="co">Send us the questionnaire you could not answer.</h2>
+      <p class="lede" data-aud="np">Send a short message. We reply within 24 hours with a plan and a quote.</p>
+      <p class="lede" data-aud="co">We reply within 24 hours. Bring the security form, the offboarding list you wish you had, or a list of what you are tired of fixing.</p>
       <div class="cta-row">
         <a class="btn btn-brand" href="/pricing">Get quote
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>

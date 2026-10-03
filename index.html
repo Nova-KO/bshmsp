@@ -32,9 +32,8 @@ d.setAttribute('data-audience',a);})();
 <!-- cumulus.js sets no cookies; exempt it from Cookiebot auto-blocking so the page never waits on consent -->
 <script src="/js/cumulus.js" defer data-cookieconsent="ignore"></script>
 <!-- /@head -->
-<title>Affordable MSP Services in India for Nonprofits | BSH Technologies</title>
-<meta name="description" content="Affordable MSP services in India for nonprofits. Managed IT support, cybersecurity, cloud and network management tailored for NGOs and social impact.">
-<meta name="keywords" content="BSH Technologies, affordable MSP India, managed service provider India, IT support India, cybersecurity services India, cloud services India, network management India, nonprofit IT support, startup IT solutions, SME technology services, 24/7 IT support, professional MSP India, reliable IT partner India">
+<title>Managed IT in India for NGOs and Teams | BSH Technologies</title>
+<meta name="description" content="We run day-to-day IT for non-profits, software companies, agencies and growing teams: accounts, laptops, backups and security. See what we take over.">
 <meta name="author" content="BSH Technologies">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="geo.region" content="IN">
@@ -44,38 +43,55 @@ d.setAttribute('data-audience',a);})();
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_IN">
 <meta property="og:site_name" content="BSH Technologies">
-<meta property="og:title" content="BSH Technologies: Affordable MSP in India for Nonprofits">
-<meta property="og:description" content="Managed IT support, cybersecurity, cloud and network management for nonprofits, startups and SMEs. 24/7 support at non-profit rates.">
+<meta property="og:title" content="Managed IT in India for NGOs and Teams | BSH Technologies">
+<meta property="og:description" content="We run day-to-day IT for non-profits, software companies, agencies and growing teams: accounts, laptops, backups and security. See what we take over.">
 <meta property="og:url" content="https://bshtechnologies.in/">
-<meta property="og:image" content="https://bshtechnologies.in/images/frame-201000003775.avif">
+<meta property="og:image" content="https://bshtechnologies.in/images/og/home.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@BSHTechnologies">
+<meta name="twitter:title" content="Managed IT in India for NGOs and Teams | BSH Technologies">
+<meta name="twitter:description" content="We run day-to-day IT for non-profits, software companies, agencies and growing teams: accounts, laptops, backups and security. See what we take over.">
+<meta name="twitter:image" content="https://bshtechnologies.in/images/og/home.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "BSH Technologies",
-  "alternateName": "BSH Technologies MSP",
-  "url": "https://bshtechnologies.in",
-  "logo": "https://bshtechnologies.in/images/bsh-technologies.png",
-  "description": "Affordable Managed Service Provider in India offering IT support, cybersecurity, cloud and network services for nonprofits.",
-  "foundingDate": "2020",
-  "email": "info@bshtechnologies.in",
-  "address": {"@type": "PostalAddress", "addressCountry": "IN"},
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "telephone": "+91-7356992173",
-    "email": "info@bshtechnologies.in",
-    "contactType": "customer service",
-    "availableLanguage": ["English", "Hindi"]
-  },
-  "sameAs": ["https://linkedin.com/company/bsh-technologies", "https://bshtech.net"],
-  "areaServed": "India",
-  "serviceType": ["Managed IT Services", "IT Support", "Cybersecurity Services", "Cloud Services", "Network Management", "Disaster Recovery"]
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://bshtechnologies.in/#organization",
+      "name": "BSH Technologies",
+      "alternateName": "BSH Technologies MSP",
+      "url": "https://bshtechnologies.in/",
+      "logo": "https://bshtechnologies.in/images/bsh-logo.png",
+      "description": "Managed IT, security and cloud support for non-profits, software companies, digital agencies and growing teams across India.",
+      "foundingDate": "2020",
+      "email": "info@bshtechnologies.in",
+      "telephone": "+91-7356992173",
+      "address": {"@type": "PostalAddress", "addressCountry": "IN"},
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+91-7356992173",
+        "email": "info@bshtechnologies.in",
+        "contactType": "customer service",
+        "availableLanguage": ["English", "Hindi"]
+      },
+      "sameAs": ["https://linkedin.com/company/bsh-technologies", "https://bshtech.net"],
+      "areaServed": {"@type": "Country", "name": "India"},
+      "knowsAbout": ["Managed IT services", "IT support", "Cybersecurity", "Cloud services", "Network management", "Disaster recovery", "Identity and device management", "DevOps and cloud engineering", "Compliance readiness"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://bshtechnologies.in/#website",
+      "name": "BSH Technologies",
+      "url": "https://bshtechnologies.in/",
+      "inLanguage": "en-IN",
+      "publisher": {"@id": "https://bshtechnologies.in/#organization"}
+    }
+  ]
 }
 </script>
 <style>
-  /* page-local: hero ticket + service cells */
+  /* page-local: hero ticket, status strip, paired sections, comparison table */
   .ticket{display:flex;flex-direction:column;gap:14px}
   .ticket-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .ticket-id{font-family:var(--font-mono);font-size:12px;white-space:nowrap;color:var(--ink-2);background:rgba(255,255,255,.7);padding:5px 10px;border-radius:var(--r-pill);box-shadow:var(--sh-chip)}
@@ -91,7 +107,7 @@ d.setAttribute('data-audience',a);})();
   .run .uptime i{animation:barUp 820ms var(--ease-io) forwards;animation-delay:calc(var(--i) * 18ms + .3s)}
   @keyframes barUp{to{transform:scaleY(1)}}
   @media (prefers-reduced-motion:reduce){.uptime i{transform:none}}
-  .uptime-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2);margin-top:8px}
+  .uptime-meta{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--ink-2);margin-top:8px}
   .panel{margin-top:22px}
   .arc{position:relative;height:168px}
   .arc::before,.arc::after{content:"";position:absolute;left:50%;top:100%;border-radius:50%;border:1px solid rgba(20,20,20,.05);transform:translate(-50%,-50%)}
@@ -108,9 +124,26 @@ d.setAttribute('data-audience',a);})();
   .hero-split .lede{margin-bottom:32px}
   .hero-split .meta-row{margin-top:32px}
   @media(max-width:960px){.hero-split{grid-template-columns:1fr}}
-  .np{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(28px,4vw,56px)}
-  .np .h2{margin:10px 0 16px}.np .lede{margin-bottom:28px}
-  @media(max-width:860px){.np{grid-template-columns:1fr}}
+  .pair{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(28px,4vw,56px)}
+  .pair .h2{margin:10px 0 16px}.pair .lede{margin-bottom:24px}
+  .pair .lede+.lede{margin-top:-8px}
+  .pair .cta-row{margin-top:8px}
+  @media(max-width:860px){.pair{grid-template-columns:1fr}}
+  .pair .well{padding:8px 22px}
+  .pair .kv .v{max-width:24ch}
+  .src{margin-top:14px;font-size:13.5px;color:var(--ink-2);max-width:56ch}
+  .src .link{font-weight:600}
+  .limits{display:grid;gap:12px;margin-top:20px}
+  .limits p{color:var(--ink-2);font-size:15px;max-width:60ch}
+  .cmp{padding:clamp(20px,2.4vw,36px)}
+  .cmp .table-scroll{position:relative}
+  .cmp table{width:100%;min-width:780px;border-collapse:collapse;font-size:14.5px}
+  .cmp th,.cmp td{padding:14px 12px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+  .cmp thead th{border-top:0;font-size:13.5px;font-weight:700;vertical-align:bottom}
+  .cmp tbody th{font-weight:600;color:var(--ink);width:19%}
+  .cmp td{color:var(--ink-2)}
+  .cmp .us{background:var(--card-2);color:var(--ink)}
+  .cmp-note{margin-top:18px;color:var(--ink-2);font-size:15px;max-width:70ch}
 </style>
 </head>
 <body>
@@ -196,49 +229,72 @@ d.setAttribute('data-audience',a);})();
 
 <main id="main">
   <section class="wrap hero-wide" aria-labelledby="hero-h">
-    <h1 class="display rise" data-once id="hero-h">Empowering <span class="hl fill">communities</span> through technology.</h1>
+    <div data-aud-slot></div>
+    <h1 class="display rise" data-once data-aud="np" id="hero-h">Managed IT for non-profits, so your team can get on with the <span class="hl fill">work</span>.</h1>
+    <h1 class="display rise" data-once data-aud="co">Managed IT, DevOps and security for <span class="hl fill">growing teams</span> in India.</h1>
     <div class="hero-split">
       <div class="rise" style="--d:1" data-once>
-      <p class="lede">Professional IT services for non-profits. Affordable technology solutions, 24/7 remote support, cybersecurity and cloud, so your team can stay focused on the mission.</p>
-      <div class="cta-row">
-        <a class="btn btn-brand" href="/contact">Get started
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-soft" href="/pricing">Get a quote</a>
-      </div>
-      <div class="meta-row">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>24/7 support</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg>Secure solutions</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg>Non-profit rates</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Since 2020</span>
-      </div>
+        <p class="lede" data-aud="np">BSH Technologies is a managed IT provider for non-profits in India. We set up and look after your email, laptops, phones, backups and security, support your staff remotely, and tell you plainly what to fix first. Registered non-profits get non-profit rates.</p>
+        <p class="lede" data-aud="co">BSH Technologies runs managed IT, DevOps and security for software companies, digital agencies, startups and professional-services firms in India. We do the hands-on work: laptops, logins, onboarding and offboarding, backups, cloud permissions and the evidence for customer security questionnaires. We run your internal IT. We do not build your product.</p>
+        <div class="cta-row">
+          <a class="btn btn-brand" href="/contact">Get started
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-soft" data-aud="np" href="/pricing">Get a quote</a>
+          <a class="btn btn-soft" data-aud="co" href="/pricing">How pricing works</a>
+        </div>
+        <div class="meta-row">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>24/7 remote support on Professional plans and up</span>
+          <span data-aud="np"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg>Non-profit rates</span>
+          <span data-aud="co"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg>Month-to-month, no setup fees</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Since 2020</span>
+        </div>
       </div>
 
-    <figure class="wash ticket rise" style="--d:2" data-once aria-label="Example support conversation">
-      <div class="ticket-head">
-        <span class="label">Support desk</span>
-        <span class="ticket-id">Example ticket · resolved</span>
-      </div>
-      <div class="thread stage">
-        <span class="who r">Programme office</span>
-        <p class="bub user">Our Wi-Fi keeps dropping every afternoon during volunteer training. Can someone look?</p>
-        <span class="who">BSH support</span>
-        <p class="bub agent" data-typed>Found it: one access point was overloaded. We rebalanced the channels remotely and will watch it for 24 hours. No visit needed.</p>
-        <p class="bub user">Training ran without a single drop today. Thank you!</p>
-      </div>
-      <div class="ticket-foot" aria-hidden="true">
-        <span>Reply to BSH support…</span>
-        <span class="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </div>
-    </figure>
+      <figure class="wash ticket rise" style="--d:2" data-once data-aud="np" aria-label="Example support conversation">
+        <div class="ticket-head">
+          <span class="label">Support desk</span>
+          <span class="ticket-id">Example ticket · resolved</span>
+        </div>
+        <div class="thread stage">
+          <span class="who r">Programme coordinator</span>
+          <p class="bub user">A field worker lost her phone on the way back from a village visit. The beneficiary registration app is on it.</p>
+          <span class="who">BSH support</span>
+          <p class="bub agent" data-typed>We locked the phone from the admin console and started a remote wipe. The registrations are stored on the server, so nothing is lost. A replacement phone gets the app and a screen lock today.</p>
+          <p class="bub user">Thank you. Can you check the other field phones have a screen lock too?</p>
+        </div>
+        <div class="ticket-foot" aria-hidden="true">
+          <span>Reply to BSH support…</span>
+          <span class="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </figure>
+
+      <figure class="wash ticket rise" style="--d:2" data-once data-aud="co" aria-label="Example support conversation">
+        <div class="ticket-head">
+          <span class="label">Support desk</span>
+          <span class="ticket-id">Example ticket · resolved</span>
+        </div>
+        <div class="thread stage">
+          <span class="who r">Engineering manager</span>
+          <p class="bub user">A developer's last day is today. Can you close their access?</p>
+          <span class="who">BSH support</span>
+          <p class="bub agent" data-typed>Done. Google account suspended, sessions signed out, GitHub and AWS access removed, Drive files moved to you, and the laptop locked until it is returned. The checklist is on the ticket.</p>
+          <p class="bub user">Thanks. Please send me the same checklist for the next leaver.</p>
+        </div>
+        <div class="ticket-foot" aria-hidden="true">
+          <span>Reply to BSH support…</span>
+          <span class="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </figure>
     </div>
   </section>
 
-  <section class="wrap sec" aria-labelledby="svc-h">
+  <!-- ================= non-profit view ================= -->
+  <section class="wrap sec" data-aud="np" aria-labelledby="svc-h">
     <div class="sec-head rise" data-once>
       <div>
-        <h2 class="h2" id="svc-h">One team for your <span class="rotate" data-words="Microsoft 365.|Macs.|cloud.|network.">Microsoft 365.</span></h2>
+        <h2 class="h2" id="svc-h">One team for your <span class="rotate" data-words="Microsoft 365.|Google Workspace.|field phones.|network.">Microsoft 365.</span></h2>
       </div>
-      <p class="lede">Technical assistance, network management and cybersecurity that keep the systems your team relies on running smoothly. Need large-scale deployments? See our <a class="link" href="https://bshtech.net/enterprise">enterprise portfolio</a>.</p>
+      <p class="lede">Accounts, devices, backups and security, looked after by one small team that knows your setup. We start with a plain list of what needs attention first.</p>
     </div>
 
     <div class="bento">
@@ -246,83 +302,83 @@ d.setAttribute('data-audience',a);})();
         <div class="demo">
           <div class="dev">
             <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
-            <span><span class="nm">Front desk PC</span><span class="st">Patched · healthy</span></span>
+            <span><span class="nm">Programme office laptops</span><span class="st">Patched · encrypted</span></span>
             <span class="dot" role="img" aria-label="Online"><i class="rg"></i></span>
           </div>
           <div class="dev">
             <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8" fill="currentColor"/></svg></span>
-            <span><span class="nm">Office Wi-Fi</span><span class="st">Channels rebalanced</span></span>
+            <span><span class="nm">Office Wi-Fi</span><span class="st">Guest network separate</span></span>
             <span class="dot" role="img" aria-label="Online"></span>
           </div>
           <div class="dev">
             <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span>
-            <span><span class="nm">File server</span><span class="st">Nightly backup verified</span></span>
+            <span><span class="nm">Accounts data</span><span class="st">Backup restored in a test</span></span>
             <span class="dot" role="img" aria-label="Online"></span>
           </div>
           <div class="dev">
             <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
-            <span><span class="nm">Field team phones</span><span class="st">Managed · encrypted</span></span>
+            <span><span class="nm">Field team phones</span><span class="st">Screen lock enforced</span></span>
             <span class="dot" role="img" aria-label="Online"></span>
           </div>
           <div class="uptime" aria-hidden="true" data-uptime="30" data-low="11"></div>
-          <div class="uptime-meta" aria-hidden="true"><span>30 days ago</span><span>Today</span></div>
+          <div class="uptime-meta" aria-hidden="true"><span>Example: 30 days of checks</span><span>Today</span></div>
         </div>
-        <p class="cap">Proactive monitoring</p>
-        <h3 class="h3">We spot problems before your team does</h3>
+        <p class="cap">Example status view</p>
+        <h3 class="h3">Backups, patches and phone settings, checked on a schedule</h3>
       </article>
 
       <article class="card span-wide sheen" data-once>
         <div class="demo">
           <div class="tiers" role="tablist" aria-label="Platforms we support">
             <button class="tier" role="tab" id="t-m365" aria-selected="true" aria-controls="p-m365">Microsoft 365</button>
-            <button class="tier" role="tab" id="t-mac" aria-selected="false" aria-controls="p-mac" tabindex="-1">macOS</button>
-            <button class="tier" role="tab" id="t-cloud" aria-selected="false" aria-controls="p-cloud" tabindex="-1">Cloud</button>
+            <button class="tier" role="tab" id="t-gws" aria-selected="false" aria-controls="p-gws" tabindex="-1">Google Workspace</button>
+            <button class="tier" role="tab" id="t-phone" aria-selected="false" aria-controls="p-phone" tabindex="-1">Field phones</button>
             <button class="tier" role="tab" id="t-net" aria-selected="false" aria-controls="p-net" tabindex="-1">Network</button>
           </div>
           <div class="panel" role="tabpanel" id="p-m365" aria-labelledby="t-m365">
-            <div class="kv"><span class="k">Mailboxes &amp; Teams</span><span class="v">set up · migrated</span></div>
-            <div class="kv"><span class="k">Licences</span><span class="v">right-sized</span></div>
-            <div class="kv"><span class="k">SharePoint &amp; OneDrive</span><span class="v">permissions reviewed</span></div>
-            <div class="kv"><span class="k">Sign-in security</span><span class="v">MFA enforced</span></div>
+            <div class="kv"><span class="k">Licences</span><span class="v">grant or discount, checked</span></div>
+            <div class="kv"><span class="k">Mailboxes and Teams</span><span class="v">set up on your domain</span></div>
+            <div class="kv"><span class="k">SharePoint and OneDrive</span><span class="v">permissions reviewed</span></div>
+            <div class="kv"><span class="k">Sign-in security</span><span class="v">MFA for everyone</span></div>
           </div>
-          <div class="panel" role="tabpanel" id="p-mac" aria-labelledby="t-mac" hidden>
-            <div class="kv"><span class="k">Setup for new staff</span><span class="v">ready on day one</span></div>
-            <div class="kv"><span class="k">macOS updates</span><span class="v">scheduled · tested</span></div>
-            <div class="kv"><span class="k">Disk encryption</span><span class="v">FileVault on</span></div>
-            <div class="kv"><span class="k">Troubleshooting</span><span class="v">remote</span></div>
+          <div class="panel" role="tabpanel" id="p-gws" aria-labelledby="t-gws" hidden>
+            <div class="kv"><span class="k">Eligibility</span><span class="v">checked against current terms</span></div>
+            <div class="kv"><span class="k">Accounts</span><span class="v">on your own domain</span></div>
+            <div class="kv"><span class="k">Shared drives</span><span class="v">FCRA and other funds split</span></div>
+            <div class="kv"><span class="k">Email delivery</span><span class="v">SPF, DKIM, DMARC set</span></div>
           </div>
-          <div class="panel" role="tabpanel" id="p-cloud" aria-labelledby="t-cloud" hidden>
-            <div class="kv"><span class="k">Cloud management</span><span class="v">accounts · storage</span></div>
-            <div class="kv"><span class="k">Backups</span><span class="v">automated · verified</span></div>
-            <div class="kv"><span class="k">Access control</span><span class="v">least privilege</span></div>
-            <div class="kv"><span class="k">Moving to the cloud</span><span class="v">planned · migrated</span></div>
+          <div class="panel" role="tabpanel" id="p-phone" aria-labelledby="t-phone" hidden>
+            <div class="kv"><span class="k">Screen lock</span><span class="v">enforced</span></div>
+            <div class="kv"><span class="k">Encryption</span><span class="v">on</span></div>
+            <div class="kv"><span class="k">Lost phone</span><span class="v">locked or wiped remotely</span></div>
+            <div class="kv"><span class="k">Data-collection apps</span><span class="v">installed and controlled</span></div>
           </div>
           <div class="panel" role="tabpanel" id="p-net" aria-labelledby="t-net" hidden>
-            <div class="kv"><span class="k">Wi-Fi &amp; routers</span><span class="v">configured · tuned</span></div>
+            <div class="kv"><span class="k">Wi-Fi and routers</span><span class="v">configured · tuned</span></div>
             <div class="kv"><span class="k">Firewall</span><span class="v">managed</span></div>
             <div class="kv"><span class="k">Outage alerts</span><span class="v">monitored</span></div>
-            <div class="kv"><span class="k">Multi-site links</span><span class="v">VPN</span></div>
+            <div class="kv"><span class="k">Remote offices</span><span class="v">linked by VPN</span></div>
           </div>
         </div>
-        <p class="cap">Microsoft 365, macOS, cloud &amp; network</p>
-        <h3 class="h3">Everything your office runs on, supported</h3>
+        <p class="cap">Microsoft 365, Google Workspace, phones and network</p>
+        <h3 class="h3">Email, files, phones and Wi-Fi, set up and kept tidy</h3>
       </article>
 
       <article class="card stat sheen" data-once>
         <span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span>
         <b>24/7</b>
-        <span>Remote support, every day of the year</span>
+        <span>Remote support on Professional plans and up. Essential is 8x5.</span>
       </article>
 
       <article class="card sheen" data-once>
         <div class="demo">
-          <div class="task primary"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Phishing email blocked<time>09:42</time></div>
+          <div class="task primary"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Leaver's access removed the same day</div>
           <div class="task sub"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>MFA on for every account</div>
-          <div class="task sub"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Laptops encrypted</div>
+          <div class="task sub"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Laptops and phones encrypted</div>
           <div class="task sub"><span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Donor data backed up</div>
         </div>
-        <p class="cap">Cybersecurity, handled</p>
-        <h3 class="h3">Protect donor and beneficiary data</h3>
+        <p class="cap">Example checklist</p>
+        <h3 class="h3">Donor and beneficiary data stay behind a login</h3>
       </article>
 
       <article class="card sheen" data-once>
@@ -335,90 +391,291 @@ d.setAttribute('data-audience',a);})();
             <span class="ch ch-e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg></span>
           </div>
         </div>
-        <p class="cap">Expert help, fast response</p>
-        <h3 class="h3">Remote support, wherever your team works</h3>
+        <p class="cap">Support channels</p>
+        <h3 class="h3">Remote help by phone, email or screen-share, wherever your team works</h3>
       </article>
     </div>
   </section>
 
-  <section class="wrap sec" aria-labelledby="inst-h">
+  <section class="wrap sec" data-aud="np" aria-labelledby="lic-h">
+    <div class="card pair rise" data-once>
+      <div>
+        <h2 class="h2" id="lic-h">Free licences are real, but narrower than most guides say.</h2>
+        <p class="lede">Before you pay for Microsoft 365 or Google Workspace, we check which grant or discount your organisation qualifies for. The rules changed in 2025, and India has its own conditions for Google.</p>
+        <p class="lede">Moving to the free Business Basic plan drops device management and Defender for Business, so we plan that before your renewal date, not after. No FCRA registration? You can still move staff off personal Gmail onto paid accounts on your own domain.</p>
+        <div class="cta-row">
+          <a class="btn btn-soft" href="/services/cloud-services">See cloud services</a>
+        </div>
+      </div>
+      <div>
+        <div class="well" aria-label="Licence rules for Indian non-profits">
+          <div class="kv"><span class="k">Microsoft 365 Business Basic</span><span class="v">free for eligible non-profits, up to 300 users</span></div>
+          <div class="kv"><span class="k">Business Premium and E1 grants</span><span class="v">retired from 1 July 2025, at each renewal</span></div>
+          <div class="kv"><span class="k">Other Microsoft 365 plans</span><span class="v">discounted, up to about 75%</span></div>
+          <div class="kv"><span class="k">Google Workspace for Nonprofits, India</span><span class="v">needs FCRA registration and Goodstack validation</span></div>
+          <div class="kv"><span class="k">Who decides eligibility</span><span class="v">Microsoft and Google, not us</span></div>
+        </div>
+        <p class="src">Check current terms before you apply: <a class="link" href="https://learn.microsoft.com/en-us/industry/nonprofit/microsoft-for-nonprofits/registration-validation" rel="noopener">Microsoft for Nonprofits registration and validation</a> (Microsoft Learn, updated 26 December 2025) and <a class="link" href="https://support.google.com/nonprofits/answer/3215869?hl=en&amp;co=GENIE.CountryCode%3DIN" rel="noopener">Google for Nonprofits eligibility for India</a> (checked 3 October 2026).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" data-aud="np" aria-labelledby="rec-h">
+    <div class="card pair rise" data-once>
+      <div>
+        <h2 class="h2" id="rec-h">Your accountant files. We keep the records behind the filing.</h2>
+        <p class="lede">We do not file donor statements, FCRA returns or CSR registrations, and we are not your CA. We make sure the data your accountant depends on is complete, access-controlled and recoverable.</p>
+        <p class="src">The Digital Personal Data Protection Act has no exemption for charities. Most duties under the 2025 Rules start around 13 May 2027 (check the current date; <a class="link" href="https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf" rel="noopener">PIB summary of the Rules, 17 November 2025</a>). We do the IT groundwork alongside your legal adviser.</p>
+      </div>
+      <ul class="checks" aria-label="What we set up">
+        <li>Donor exports from your payment gateway and bank go into one folder with named access.</li>
+        <li>FCRA and domestic project documents sit in separate shared drives.</li>
+        <li>Tally or Zoho Books data is backed up, and we test the restore.</li>
+        <li>A lost field phone can be locked and wiped before beneficiary data leaks.</li>
+        <li>When someone leaves, we help recover admin access to the domain, payment gateway and social pages tied to their personal email.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap sec" data-aud="np" aria-labelledby="inst-h">
     <div class="sec-head">
       <div>
-        <h2 class="h2" id="inst-h">Instant support when you need it most.</h2>
+        <h2 class="h2" id="inst-h">What we look after.</h2>
       </div>
-      <p class="lede">Remote assistance, troubleshooting and proactive monitoring. Explore our <a class="link" href="https://bshtech.net/services">global services</a> for enterprise solutions.</p>
+      <p class="lede">Five services, one team. Each page says what is covered and where the limits are.</p>
     </div>
     <ol class="index">
       <li><a class="sheen" href="/services/it-support">
-        <span class="name"><span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span>IT Support</span>
-        <p>Help desk, Microsoft 365 and macOS support for every member of staff.</p>
+        <span class="name"><span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span>IT support</span>
+        <p>A help desk for staff and volunteers, with Microsoft 365, Google Workspace and macOS support.</p>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a></li>
       <li><a class="sheen" href="/services/cybersecurity">
         <span class="name"><span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg></span>Cybersecurity</span>
-        <p>MFA, endpoint protection and phishing defence for sensitive donor data.</p>
+        <p>MFA, device encryption and phishing protection for the donor and beneficiary data you hold.</p>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a></li>
       <li><a class="sheen" href="/services/cloud-services">
-        <span class="name"><span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.5A3.8 3.8 0 0 1 17.5 18z"/></svg></span>Cloud Services</span>
-        <p>Cloud management, storage and migrations planned around your budget.</p>
+        <span class="name"><span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.5A3.8 3.8 0 0 1 17.5 18z"/></svg></span>Cloud services</span>
+        <p>Microsoft 365 and Google Workspace on your own domain, plus a check of the licences you qualify for.</p>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a></li>
       <li><a class="sheen" href="/services/network-management">
-        <span class="name"><span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8" fill="currentColor"/></svg></span>Network Management</span>
-        <p>Wi-Fi, routers and firewalls configured, monitored and kept fast.</p>
+        <span class="name"><span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8" fill="currentColor"/></svg></span>Network management</span>
+        <p>Wi-Fi, routers and firewalls set up, monitored and documented, including remote offices.</p>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a></li>
       <li><a class="sheen" href="/services/disaster-recovery">
-        <span class="name"><span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></span>Disaster Recovery</span>
-        <p>Automated backups and a tested plan to get you running after the worst day.</p>
+        <span class="name"><span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></span>Disaster recovery</span>
+        <p>Backups of files, mailboxes and accounting data, and a restore test so you know they work.</p>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a></li>
     </ol>
   </section>
 
-  <section class="wrap sec" aria-labelledby="how-h">
+  <section class="wrap sec" data-aud="np" aria-labelledby="how-h">
     <div class="sec-head rise" data-once>
       <div>
-        <h2 class="h2" id="how-h">From first call to fully looked after.</h2>
+        <h2 class="h2" id="how-h">How we start.</h2>
       </div>
-      <p class="lede">A short onboarding, then we stay in the background, watching and fixing, until you need us.</p>
+      <p class="lede">A short onboarding, then we work in the background until someone needs us.</p>
     </div>
     <ol class="steps rise" data-once>
-      <li class="card step"><span class="step-n" aria-hidden="true"></span><p>We review your devices, accounts, network and backups, and tell you plainly what needs attention first.</p><h3 class="h3">Audit what you have</h3></li>
-      <li class="card step"><span class="step-n" aria-hidden="true"></span><p>We fix the urgent gaps, switch on MFA and backups, and bring every device under management.</p><h3 class="h3">Secure and onboard</h3></li>
-      <li class="card step"><span class="step-n" aria-hidden="true"></span><p>Proactive monitoring and 24/7 remote support. Your staff message us, and we handle the rest.</p><h3 class="h3">Monitor and support</h3></li>
+      <li class="card step"><span class="step-n" aria-hidden="true"></span><p>We list your devices, accounts, network and backups, and tell you plainly what needs attention first.</p><h3 class="h3">Look at what you have</h3></li>
+      <li class="card step"><span class="step-n" aria-hidden="true"></span><p>We turn on MFA and backups, bring devices under management, and move shared logins onto named accounts.</p><h3 class="h3">Fix the urgent gaps</h3></li>
+      <li class="card step"><span class="step-n" aria-hidden="true"></span><p>Your staff message us when something breaks. We check backups, patches and phones on a schedule.</p><h3 class="h3">Support and check</h3></li>
     </ol>
   </section>
 
-  <section class="wrap sec" aria-labelledby="np-h">
-    <div class="card np rise" data-once>
+  <section class="wrap sec" data-aud="np" aria-labelledby="rates-h">
+    <div class="card pair rise" data-once>
       <div>
-        <h2 class="h2" id="np-h">Making tech accessible to all.</h2>
-        <p class="lede">We started BSH Technologies to make good IT affordable for the organisations doing the most good. Registered non-profits get dedicated rates, so more of your budget goes to the mission.</p>
+        <h2 class="h2" id="rates-h">Non-profit rates for registered non-profits.</h2>
+        <p class="lede">Public charitable trusts, registered societies and Section 8 companies get non-profit rates. Tell us your registration type and team size, and we quote from there. See <a class="link" href="/pricing">how the plans work</a>, or read <a class="link" href="/about">who we are</a>.</p>
         <div class="cta-row">
           <a class="btn btn-brand" href="/pricing">Get a quote</a>
           <a class="btn btn-soft" href="/about">About us</a>
         </div>
       </div>
-      <div class="well" aria-label="What's included">
-        <div class="kv"><span class="k">Support hours</span><span class="v">24/7 remote</span></div>
-        <div class="kv"><span class="k">Platforms</span><span class="v">M365 · macOS · cloud</span></div>
-        <div class="kv"><span class="k">Security</span><span class="v">included</span></div>
-        <div class="kv"><span class="k">Monitoring</span><span class="v">proactive</span></div>
-        <div class="kv"><span class="k">Pricing</span><span class="v">non-profit rates</span></div>
+      <div class="well" aria-label="What is included">
+        <div class="kv"><span class="k">Support hours</span><span class="v">8x5 or 24/7, by plan</span></div>
+        <div class="kv"><span class="k">Platforms</span><span class="v">Microsoft 365 · Google Workspace · Windows · macOS · Android</span></div>
+        <div class="kv"><span class="k">Security</span><span class="v">MFA · encryption · backups</span></div>
+        <div class="kv"><span class="k">Terms</span><span class="v">month-to-month · no setup fees</span></div>
+        <div class="kv"><span class="k">Pricing</span><span class="v">non-profit rates, quoted per organisation</span></div>
       </div>
     </div>
   </section>
 
+  <!-- ================= business view ================= -->
+  <section class="wrap sec" data-aud="co" aria-labelledby="co-svc-h">
+    <div class="sec-head rise" data-once>
+      <div>
+        <h2 class="h2" id="co-svc-h">What we take over.</h2>
+      </div>
+      <p class="lede">Eight services, one team. Everything is set up in accounts you own, and we write down what we do so you can take it in-house later.</p>
+    </div>
+    <ol class="index">
+      <li><a class="sheen" href="/services/identity-and-device-management">
+        <span class="name"><span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span>Identity and device management</span>
+        <p>SSO and MFA, laptop enrolment, onboarding and offboarding, and one honest list of every SaaS licence.</p>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a></li>
+      <li><a class="sheen" href="/services/compliance-readiness">
+        <span class="name"><span class="chip-sq orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 7-7M5 4h9l5 5v11H5z"/></svg></span>Compliance readiness</span>
+        <p>The technical controls and evidence behind SOC 2, ISO 27001, CERT-In and DPDP. Your auditor and your lawyer still do their own part.</p>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a></li>
+      <li><a class="sheen" href="/services/devops-and-cloud-engineering">
+        <span class="name"><span class="chip-sq mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span>DevOps and cloud engineering</span>
+        <p>CI/CD, infrastructure as code, cloud permissions and the monthly bill, for teams who would rather ship product.</p>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a></li>
+      <li><a class="sheen" href="/services/it-support">
+        <span class="name"><span class="chip-sq ink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span>IT support</span>
+        <p>A help desk for every device and account, remote first, so your engineers stop being the IT department.</p>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a></li>
+      <li><a class="sheen" href="/services/cybersecurity">
+        <span class="name"><span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg></span>Cybersecurity</span>
+        <p>Endpoint protection, email security and phishing awareness for the accounts attackers go after first.</p>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a></li>
+      <li><a class="sheen" href="/services/cloud-services">
+        <span class="name"><span class="chip-sq orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.5A3.8 3.8 0 0 1 17.5 18z"/></svg></span>Cloud services</span>
+        <p>Google Workspace and Microsoft 365 administration, storage and migrations.</p>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a></li>
+      <li><a class="sheen" href="/services/network-management">
+        <span class="name"><span class="chip-sq mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8" fill="currentColor"/></svg></span>Network management</span>
+        <p>Office Wi-Fi, firewalls and monitoring, with a guest network that is not your staff network.</p>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a></li>
+      <li><a class="sheen" href="/services/disaster-recovery">
+        <span class="name"><span class="chip-sq ink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></span>Disaster recovery</span>
+        <p>Backups for Workspace, Microsoft 365 and production data, with a written restore test.</p>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a></li>
+    </ol>
+  </section>
+
+  <section class="wrap sec" data-aud="co" aria-labelledby="hands-h">
+    <div class="card pair rise" data-once>
+      <div>
+        <h2 class="h2" id="hands-h">The hands-on work that compliance tools and auditors do not do.</h2>
+        <p class="lede">A compliance platform shows which checks fail. An auditor tests the controls. Somebody still has to enrol the laptops, switch on SSO and close the old accounts. That part is ours.</p>
+        <div class="limits">
+          <p>We are not an auditor. SOC 2 reports and ISO 27001 certificates come from an independent auditor or certification body.</p>
+          <p>We do not give legal advice. We put the technical controls in place and document them for your lawyer.</p>
+          <p>We do not build your product. We run your internal IT, devices, cloud accounts and delivery pipelines.</p>
+        </div>
+      </div>
+      <div>
+        <div class="well" aria-label="What the dashboard flags and what we do">
+          <div class="kv"><span class="k">Laptops not enrolled</span><span class="v">enrol, encrypt, set a screen lock</span></div>
+          <div class="kv"><span class="k">Former employee still active</span><span class="v">suspend, revoke tokens, move files</span></div>
+          <div class="kv"><span class="k">MFA not enforced</span><span class="v">enforce it, document exceptions</span></div>
+          <div class="kv"><span class="k">Logs kept for 30 days</span><span class="v">raise retention, store in India</span></div>
+          <div class="kv"><span class="k">Backup never restored</span><span class="v">run a restore, write down the result</span></div>
+          <div class="kv"><span class="k">Cloud admin on every account</span><span class="v">least privilege, root locked</span></div>
+        </div>
+        <p class="src">CERT-In's <a class="link" href="https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf" rel="noopener">directions of 28 April 2022</a> ask body corporates to report listed incidents within 6 hours and keep ICT logs for a rolling 180 days within India. The main DPDP duties start around 13 May 2027 (check the current date; <a class="link" href="https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf" rel="noopener">PIB, 17 November 2025</a>). Ask your lawyer how both apply to you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" data-aud="co" aria-labelledby="cmp-h">
+    <div class="sec-head rise" data-once>
+      <div>
+        <h2 class="h2" id="cmp-h">How this compares with the other ways teams cover IT.</h2>
+      </div>
+      <p class="lede">Four common setups, compared on what each one does. Most teams end up using two of them.</p>
+    </div>
+    <div class="card cmp rise" data-once>
+      <div class="table-scroll" role="region" aria-labelledby="cmp-h" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">What it covers</span></th>
+              <th scope="col">Hardware AMC contract</th>
+              <th scope="col">Compliance software</th>
+              <th scope="col">Hiring in-house</th>
+              <th scope="col" class="us">BSH managed IT</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Repairs a broken laptop or printer</th><td>Yes, this is its job</td><td>No</td><td>Yes, if the hire can</td><td class="us">Remote first. On-site visits can be arranged in major cities when needed</td></tr>
+            <tr><th scope="row">Manages logins, SSO and MFA</th><td>Usually not</td><td>Reports which accounts lack MFA</td><td>Yes, once someone owns it</td><td class="us">Yes</td></tr>
+            <tr><th scope="row">Onboards and offboards people</th><td>Rarely</td><td>Tracks the tasks, people still do them</td><td>Yes, if the steps are written down</td><td class="us">Yes, from a checklist you can read</td></tr>
+            <tr><th scope="row">Backups with a restore test</th><td>Hardware backup at most</td><td>Checks that a backup exists</td><td>Depends on the person</td><td class="us">Yes, and we write down the result</td></tr>
+            <tr><th scope="row">Collects technical evidence for an audit</th><td>No</td><td>Yes, this is its job</td><td>If someone has the time</td><td class="us">Yes, inside the tool you already use</td></tr>
+            <tr><th scope="row">Issues a SOC 2 report or ISO certificate</th><td>No</td><td>No</td><td>No</td><td class="us">No. Only an independent auditor can</td></tr>
+            <tr><th scope="row">Covers you when one person is away</th><td>Within contract hours</td><td>Not applicable</td><td>No, unless it is documented</td><td class="us">Yes, runbooks are shared with you</td></tr>
+            <tr><th scope="row">How it is charged</th><td>Per device, per year</td><td>Subscription</td><td>Salary plus tools</td><td class="us">Quoted monthly from your people and devices</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cmp-note">Many companies keep the hardware AMC and add managed IT for accounts, devices and backups. Compare what is in scope, not only the price. We wrote up <a class="link" href="/blog/managed-it-vs-amc-india">managed IT versus an AMC in India</a>, and <a class="link" href="/pricing">how our quotes work</a>.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec" data-aud="co" aria-labelledby="who-h">
+    <div class="sec-head rise" data-once>
+      <div>
+        <h2 class="h2" id="who-h">Who we work with.</h2>
+      </div>
+      <p class="lede">Pick the page closest to your team. Each one covers the tools, the risks and the customer questions that kind of team runs into. Not sure? <a class="link" href="/business">Start with the business overview</a>.</p>
+    </div>
+    <ol class="index">
+      <li><a class="sheen" href="/industries/software-companies">
+        <span class="name"><span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M10 9l-2 2 2 2M14 9l2 2-2 2"/></svg></span>Software companies</span>
+        <p>Mac and Windows fleets, GitHub and cloud access, SOC 2 and ISO 27001 groundwork, and questionnaires from enterprise buyers.</p>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a></li>
+      <li><a class="sheen" href="/industries/digital-marketing-agencies">
+        <span class="name"><span class="chip-sq orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-4l11-5v14zM15 9a3.5 3.5 0 0 1 0 6M7 15l1 5h3l-1-4.5"/></svg></span>Digital marketing agencies</span>
+        <p>Who owns the ad accounts, freelancer access, MacBook management, and the data clauses clients now add to contracts.</p>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a></li>
+      <li><a class="sheen" href="/industries/startups-and-smes">
+        <span class="name"><span class="chip-sq mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 2 5 5 5 9l-2 3H9l-2-3c0-4 2-7 5-9zM9 15l-2 4 3-1M15 15l2 4-3-1"/><circle cx="12" cy="10" r="1.5"/></svg></span>Startups and SMEs</span>
+        <p>An IT department without the hire: accounts, devices, backups and a written security baseline.</p>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a></li>
+      <li><a class="sheen" href="/industries/professional-services">
+        <span class="name"><span class="chip-sq ink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2M3 13h18"/></svg></span>Professional services</span>
+        <p>CA, law and consulting firms: backups that restore, locked-down file servers and careful handling of client documents.</p>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a></li>
+    </ol>
+  </section>
+
+  <section class="wrap sec" data-aud="co" aria-labelledby="co-how-h">
+    <div class="sec-head rise" data-once>
+      <div>
+        <h2 class="h2" id="co-how-h">How we start.</h2>
+      </div>
+      <p class="lede">We begin with a read-only look at what you run, then fix things in order of risk.</p>
+    </div>
+    <ol class="steps rise" data-once>
+      <li class="card step"><span class="step-n" aria-hidden="true"></span><p>We list every account, laptop, SaaS app and cloud permission, in accounts you own, without changing anything.</p><h3 class="h3">Take inventory</h3></li>
+      <li class="card step"><span class="step-n" aria-hidden="true"></span><p>Identity and devices first, then backups, logging and cloud permissions. You approve each change before we make it.</p><h3 class="h3">Fix the gaps in order</h3></li>
+      <li class="card step"><span class="step-n" aria-hidden="true"></span><p>Onboarding, offboarding, patching and support, plus a short monthly report in plain English you can forward to a customer.</p><h3 class="h3">Run it every month</h3></li>
+    </ol>
+  </section>
+
+  <!-- ================= shared closing ================= -->
   <section class="wrap" aria-labelledby="cta-h">
     <div class="card final rise" data-once>
-      <h2 class="h2" id="cta-h">Tell us what’s slowing your team down.</h2>
-      <p class="lede">We’ll reply within a day with a plan and a quote. No jargon, no obligation.</p>
+      <h2 class="h2" id="cta-h" data-aud="np">Tell us what is slowing your team down.</h2>
+      <h2 class="h2" id="cta-h-co" data-aud="co">Send us the questionnaire you could not answer.</h2>
+      <p class="lede" data-aud="np">We reply within 24 hours with a plan and a quote. There is no obligation.</p>
+      <p class="lede" data-aud="co">We reply within 24 hours. Bring the security form, the offboarding list you wish you had, or a plain list of what you are tired of fixing.</p>
       <div class="cta-row">
         <a class="btn btn-brand" href="/contact">Contact us
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-soft" href="/pricing">Get a quote</a>
+        <a class="btn btn-soft" data-aud="np" href="/pricing">Get a quote</a>
+        <a class="btn btn-soft" data-aud="co" href="/pricing">How pricing works</a>
       </div>
     </div>
   </section>

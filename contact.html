@@ -32,21 +32,26 @@ d.setAttribute('data-audience',a);})();
 <!-- cumulus.js sets no cookies; exempt it from Cookiebot auto-blocking so the page never waits on consent -->
 <script src="/js/cumulus.js" defer data-cookieconsent="ignore"></script>
 <!-- /@head -->
-<title>Contact BSH Technologies - Get Expert IT Support</title>
-<meta name="description" content="Contact BSH Technologies for professional IT support, cybersecurity, and cloud services. Get a free consultation for your non-profit or organization.">
+<title>Contact Us for IT Support in India | BSH Technologies</title>
+<meta name="description" content="Tell us what is slow, broken or missing in your IT. A real person replies within 24 hours by email or phone, then we plan what to fix first.">
+<meta name="author" content="BSH Technologies">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="geo.region" content="IN">
 <link rel="canonical" href="https://bshtechnologies.in/contact">
+<link rel="alternate" hreflang="x-default" href="https://bshtechnologies.in/contact">
+<link rel="alternate" hreflang="en-in" href="https://bshtechnologies.in/contact">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_IN">
 <meta property="og:site_name" content="BSH Technologies">
-<meta property="og:title" content="Contact BSH Technologies - Get Expert IT Support">
-<meta property="og:description" content="Contact BSH Technologies for professional IT support, cybersecurity, and cloud services. Get a free consultation for your non-profit or organization.">
+<meta property="og:title" content="Contact Us for IT Support in India | BSH Technologies">
+<meta property="og:description" content="Tell us what is slow, broken or missing in your IT. A real person replies within 24 hours by email or phone, then we plan what to fix first.">
 <meta property="og:url" content="https://bshtechnologies.in/contact">
-<meta property="og:image" content="https://bshtechnologies.in/images/frame-201000003775.avif">
+<meta property="og:image" content="https://bshtechnologies.in/images/og/contact.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Contact BSH Technologies - Get Expert IT Support">
-<meta name="twitter:description" content="Contact BSH Technologies for professional IT support, cybersecurity, and cloud services. Get a free consultation for your non-profit or organization.">
-<meta name="twitter:image" content="https://bshtechnologies.in/images/frame-201000003775.avif">
+<meta name="twitter:site" content="@BSHTechnologies">
+<meta name="twitter:title" content="Contact Us for IT Support in India | BSH Technologies">
+<meta name="twitter:description" content="Tell us what is slow, broken or missing in your IT. A real person replies within 24 hours by email or phone, then we plan what to fix first.">
+<meta name="twitter:image" content="https://bshtechnologies.in/images/og/contact.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -55,12 +60,13 @@ d.setAttribute('data-audience',a);})();
       "@type": "ContactPage",
       "name": "Contact BSH Technologies",
       "url": "https://bshtechnologies.in/contact",
-      "description": "Contact BSH Technologies for professional IT support, cybersecurity, and cloud services. Get a free consultation for your non-profit or organization.",
+      "description": "Contact BSH Technologies about IT support, security and cloud services for non-profits, software companies, agencies and growing teams in India.",
       "mainEntity": {
         "@type": "Organization",
         "name": "BSH Technologies",
-        "url": "https://bshtechnologies.in",
+        "url": "https://bshtechnologies.in/",
         "email": "info@bshtechnologies.in",
+        "telephone": "+91-7356992173",
         "contactPoint": {
           "@type": "ContactPoint",
           "telephone": "+91-7356992173",
@@ -107,6 +113,8 @@ d.setAttribute('data-audience',a);})();
   .svc-links{margin-top:16px}
   .svc-links a:hover{color:var(--brand)}
   .aside-foot{margin-top:22px}
+  .page-hero .display{max-width:20ch}
+  .page-hero .lede{max-width:64ch}
 </style>
 </head>
 <body>
@@ -196,8 +204,10 @@ d.setAttribute('data-audience',a);})();
         <li><a href="/">Home</a></li>
         <li aria-current="page">Contact</li>
       </ol>
-      <h1 class="display" id="contact-h">Contact us</h1>
-      <p class="lede">Tell us what your team needs from its IT. We’ll reply within a day and set up a free consultation to plan what to fix first.</p>
+      <div data-aud-slot></div>
+      <h1 class="display" id="contact-h">Contact us about managed IT support</h1>
+      <p class="lede" data-aud="np">To contact BSH Technologies about IT support, use the form below, email <a class="link" href="mailto:info@bshtechnologies.in">info@bshtechnologies.in</a> or call <a class="link" href="tel:+917356992173">+91 73569 92173</a>. A person replies within 24 hours, usually with a few questions about your team, devices and accounts, and we set up a free consultation.</p>
+      <p class="lede" data-aud="co">To contact BSH Technologies about managed IT, use the form below, email <a class="link" href="mailto:info@bshtechnologies.in">info@bshtechnologies.in</a> or call <a class="link" href="tel:+917356992173">+91 73569 92173</a>. A person replies within 24 hours, usually with questions about your tools, devices and cloud accounts, and we book a free consultation to decide what to fix first.</p>
     </div>
   </section>
 
@@ -205,7 +215,7 @@ d.setAttribute('data-audience',a);})();
     <div class="contact-grid">
       <div class="card form-card rise" data-once>
         <h2 class="h3">Send us a message</h2>
-        <p class="body">Tell us a little about your organization and what you need. Fields marked optional can be left blank.</p>
+        <p class="body"><span data-aud="np">Tell us a little about your organisation and what you need.</span><span data-aud="co">Tell us a little about your company and what is going wrong.</span> Fields marked optional can be left blank.</p>
 
         <form class="form" id="contact-form" name="contact-form" novalidate>
           <div class="row">
@@ -218,19 +228,44 @@ d.setAttribute('data-audience',a);})();
             <div class="field">
               <label for="email">Email address</label>
               <input class="input" id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="256" required
-                     spellcheck="false" placeholder="you@organization.org" aria-describedby="email-err">
+                     spellcheck="false" placeholder="you@organisation.org" data-ph-np="you@organisation.org" data-ph-co="you@company.com" aria-describedby="email-err">
               <p class="field-err" id="email-err" hidden></p>
             </div>
           </div>
           <div class="field">
-            <label for="organization">Organization <span class="opt">(optional)</span></label>
+            <label for="organization"><span data-aud="np">Organisation</span><span data-aud="co">Company</span> <span class="opt">(optional)</span></label>
             <input class="input" id="organization" name="organization" type="text" autocomplete="organization" maxlength="256"
-                   placeholder="Enter your organization name">
+                   placeholder="Enter your organisation name" data-ph-np="Enter your organisation name" data-ph-co="Enter your company name">
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="orgtype">I'm with <span class="opt">(optional)</span></label>
+              <select class="input" id="orgtype" name="orgtype">
+                <option value="">Choose one</option>
+                <option value="Non-profit">Non-profit</option>
+                <option value="Software company">Software company</option>
+                <option value="Digital marketing agency">Digital marketing agency</option>
+                <option value="Startup or SME">Startup or SME</option>
+                <option value="Professional services firm">Professional services firm</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="teamsize">Team size <span class="opt">(optional)</span></label>
+              <select class="input" id="teamsize" name="teamsize">
+                <option value="">Choose one</option>
+                <option value="1 to 10">1 to 10</option>
+                <option value="11 to 25">11 to 25</option>
+                <option value="26 to 50">26 to 50</option>
+                <option value="51 to 100">51 to 100</option>
+                <option value="More than 100">More than 100</option>
+              </select>
+            </div>
           </div>
           <div class="field">
             <label for="message">Tell us about your IT needs</label>
-            <textarea class="input" id="message" name="message" maxlength="5000" required rows="6"
-                      placeholder="Describe your IT requirements, challenges, or questions" aria-describedby="message-err"></textarea>
+            <textarea class="input" id="message" name="message" maxlength="4900" required rows="6"
+                      placeholder="Describe what your team needs, what is slow, or what you want to ask" data-ph-np="Describe what your team needs, what is slow, or what you want to ask" data-ph-co="Which tools, devices and cloud accounts do you use, and what is the problem?" aria-describedby="message-err"></textarea>
             <p class="field-err" id="message-err" hidden></p>
           </div>
           <div class="hp" aria-hidden="true">
@@ -272,21 +307,29 @@ d.setAttribute('data-audience',a);})();
         <div class="card rise" style="--d:2" data-once>
           <span class="label">What happens next</span>
           <ol class="next-steps">
-            <li><span><b>You send a message</b>Share your IT requirements, challenges or questions.</span></li>
-            <li><span><b>We reply within 24 hours</b>A real person from our team gets back to you by email or phone.</span></li>
-            <li><span><b>Free consultation</b>We discuss your technology needs and suggest a plan that fits your budget.</span></li>
+            <li data-aud="np"><span><b>You send a message</b>Share what your team needs, what is slow, or what worries you.</span></li>
+            <li data-aud="np"><span><b>We reply within 24 hours</b>A person from our team gets back to you by email or phone.</span></li>
+            <li data-aud="np"><span><b>Free consultation</b>We talk through your setup and suggest a plan that fits your budget.</span></li>
+            <li data-aud="co"><span><b>You send a message</b>Tell us your team size, your tools, and the problem or the questionnaire.</span></li>
+            <li data-aud="co"><span><b>We reply within 24 hours</b>A person from our team replies, usually with a few questions about devices, accounts and cloud.</span></li>
+            <li data-aud="co"><span><b>Free consultation</b>We go through what you run, say what we would fix first and in what order, and send a written quote.</span></li>
           </ol>
         </div>
 
         <div class="card rise" style="--d:3" data-once>
           <span class="label">Our services</span>
           <ul class="checks svc-links">
-            <li><a href="/services/it-support">IT Support</a></li>
+            <li data-aud="co"><a href="/services/identity-and-device-management">Identity and device management</a></li>
+            <li data-aud="co"><a href="/services/compliance-readiness">Compliance readiness</a></li>
+            <li data-aud="co"><a href="/services/devops-and-cloud-engineering">DevOps and cloud engineering</a></li>
+            <li><a href="/services/it-support">IT support</a></li>
             <li><a href="/services/cybersecurity">Cybersecurity</a></li>
-            <li><a href="/services/cloud-services">Cloud Services</a></li>
-            <li><a href="/services/network-management">Network Management</a></li>
+            <li><a href="/services/cloud-services">Cloud services</a></li>
+            <li><a href="/services/network-management">Network management</a></li>
+            <li><a href="/services/disaster-recovery">Disaster recovery</a></li>
           </ul>
-          <p class="body aside-foot">Professional IT support designed for nonprofits and budget-conscious organizations. We're here to help your organization succeed with technology.</p>
+          <p class="body aside-foot" data-aud="np">IT support for registered non-profits, at non-profit rates. The pricing page shows how the plans work.</p>
+          <p class="body aside-foot" data-aud="co">Managed IT, DevOps and security for software companies, agencies and growing teams. The pricing page explains how a quote works.</p>
           <div class="cta-row aside-foot">
             <a class="btn btn-soft btn-sm" href="/pricing">See pricing
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -377,6 +420,30 @@ d.setAttribute('data-audience',a);})();
     var status = document.getElementById('contact-status');
     var btn = form.querySelector('button[type="submit"]');
     var btnHtml = btn.innerHTML;
+    var orgType = form.querySelector('#orgtype');
+    var teamSize = form.querySelector('#teamsize');
+    var orgTouched = false;
+
+    /* "I'm with" follows the audience toggle until the visitor picks their own value */
+    function audience() { return document.documentElement.getAttribute('data-audience') === 'co' ? 'co' : 'np'; }
+    function syncOrgType() {
+      if (orgTouched) return;
+      orgType.value = audience() === 'np' ? 'Non-profit' : '';
+    }
+    function syncPlaceholders() {
+      var a = audience();
+      form.querySelectorAll('[data-ph-np]').forEach(function (el) {
+        el.placeholder = el.getAttribute('data-ph-' + a) || el.placeholder;
+      });
+    }
+    orgType.addEventListener('change', function () { orgTouched = true; });
+    document.addEventListener('audiencechange', function () { syncOrgType(); syncPlaceholders(); });
+    syncOrgType();
+    syncPlaceholders();
+
+    function chosen(select) {
+      return select.value ? select.options[select.selectedIndex].text : '';
+    }
 
     function setStatus(kind, text) {
       status.className = 'form-status' + (kind ? ' ' + kind : '');
@@ -443,6 +510,7 @@ d.setAttribute('data-audience',a);})();
       /* honeypot: real people never see this field */
       if (form.elements._gotcha && form.elements._gotcha.value) {
         form.reset();
+        orgTouched = false; syncOrgType();
         setStatus('ok', MSG_OK);
         return;
       }
@@ -453,6 +521,11 @@ d.setAttribute('data-audience',a);})();
         organization: form.querySelector('#organization').value.trim() || '',
         message: form.querySelector('#message').value.trim()
       };
+      /* optional selects ride along as two plain lines at the end of the message */
+      var extra = [];
+      if (orgType.value) extra.push('Organisation type: ' + chosen(orgType));
+      if (teamSize.value) extra.push('Team size: ' + chosen(teamSize));
+      if (extra.length) formData.message += '\n\n' + extra.join('\n');
 
       setBusy(true);
       try {
@@ -467,6 +540,7 @@ d.setAttribute('data-audience',a);})();
 
         if (response.ok && result.success) {
           form.reset();
+          orgTouched = false; syncOrgType();
           setStatus('ok', result.message || MSG_OK);
         } else {
           setStatus('err', result.message || MSG_FAIL);
