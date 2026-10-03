@@ -11,7 +11,8 @@ var map={business:'co',company:'co',co:'co',nonprofit:'np','non-profit':'np',np:
 try{var m=location.search.match(/[?&]for=([a-z-]+)/i);if(m&&map[m[1].toLowerCase()]){a=map[m[1].toLowerCase()];try{localStorage.setItem('bsh_audience',a)}catch(e){}}}catch(e){}
 if(!a){try{var s=localStorage.getItem('bsh_audience');if(s==='co'||s==='np')a=s}catch(e){}}
 if(!a)a=d.getAttribute('data-page-audience')==='co'?'co':'np';
-d.setAttribute('data-audience',a);})();
+d.setAttribute('data-audience',a);
+if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]')};var cs=q('color-scheme'),tc=q('theme-color');if(cs)cs.content='dark';if(tc)tc.content='#0E0F12';}})();
 </script>
 <link rel="icon" href="/images/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/images/bsh-technologies.png">

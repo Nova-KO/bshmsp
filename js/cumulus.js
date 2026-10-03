@@ -43,6 +43,10 @@
     if (a !== 'np' && a !== 'co') return;
     var changed = a !== currentAud();
     root.setAttribute('data-audience', a);
+    /* business view is dark: keep browser chrome and form controls in step */
+    var cs = document.querySelector('meta[name="color-scheme"]'), tc = document.querySelector('meta[name="theme-color"]');
+    if (cs) cs.content = a === 'co' ? 'dark' : 'light';
+    if (tc) tc.content = a === 'co' ? '#0E0F12' : '#ECECEA';
     try { localStorage.setItem(AUD_KEY, a); } catch (e) { /* storage blocked: choice lasts this page */ }
     syncRadios();
     if (!changed || silent) return;

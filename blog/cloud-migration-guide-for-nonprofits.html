@@ -15,7 +15,8 @@ var map={business:'co',company:'co',co:'co',nonprofit:'np','non-profit':'np',np:
 try{var m=location.search.match(/[?&]for=([a-z-]+)/i);if(m&&map[m[1].toLowerCase()]){a=map[m[1].toLowerCase()];try{localStorage.setItem('bsh_audience',a)}catch(e){}}}catch(e){}
 if(!a){try{var s=localStorage.getItem('bsh_audience');if(s==='co'||s==='np')a=s}catch(e){}}
 if(!a)a=d.getAttribute('data-page-audience')==='co'?'co':'np';
-d.setAttribute('data-audience',a);})();
+d.setAttribute('data-audience',a);
+if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]')};var cs=q('color-scheme'),tc=q('theme-color');if(cs)cs.content='dark';if(tc)tc.content='#0E0F12';}})();
 </script>
 <link rel="icon" href="/images/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/images/bsh-technologies.png">
@@ -145,7 +146,7 @@ d.setAttribute('data-audience',a);})();
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap site-head">
   <nav class="nav" aria-label="Main navigation">
-    <a class="logo" href="/" aria-label="BSH Technologies home"><img src="/images/bsh-logo.png" alt="BSH Technologies" width="136" height="34"></a>
+    <a class="logo" href="/" aria-label="BSH Technologies home"><img data-aud="np" src="/images/bsh-logo.png" alt="BSH Technologies" width="136" height="34"><img data-aud="co" src="/images/bsh-logo-dark.png" alt="BSH Technologies" width="136" height="34"></a>
     <ul class="nav-links">
       <li>
         <button type="button" data-menu aria-expanded="false" aria-controls="menu-services">Services
@@ -337,7 +338,7 @@ d.setAttribute('data-audience',a);})();
 <footer class="wrap site-foot">
   <div class="card foot-card">
     <div class="foot-brand">
-      <img src="/images/bsh-logo.png" alt="BSH Technologies" width="136" height="34" loading="lazy">
+      <img data-aud="np" src="/images/bsh-logo.png" alt="BSH Technologies" width="136" height="34" loading="lazy"><img data-aud="co" src="/images/bsh-logo-dark.png" alt="BSH Technologies" width="136" height="34" loading="lazy">
       <p data-aud="np">Managed IT for non-profits across India, since 2020. We keep the computers, accounts and backups running so your team can get on with the work.</p>
       <p data-aud="co">Managed IT, DevOps and security for software companies, agencies and growing teams across India.</p>
     </div>

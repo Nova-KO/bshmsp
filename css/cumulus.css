@@ -1,7 +1,8 @@
 /* ==========================================================
    BSH Technologies · Cumulus design language
    One light source, depth encodes interactivity, one accent
-   per cell. Light only: there is intentionally no dark theme.
+   per cell. Non-profit is light; the business audience is dark
+   (html[data-audience="co"], see the end of this file).
    ========================================================== */
 
 /* ---- tokens (Cumulus v1.0, verbatim) ---- */
@@ -561,3 +562,54 @@ html[data-audience="co"] .aud-toggle [data-set-aud="co"]{color:#fff}
   html.aud-swap [data-aud]{animation:none}
 }
 @media (prefers-contrast:more){.aud-toggle{outline:1px solid rgba(20,20,20,.45)}}
+
+/* ==========================================================
+   Business audience: dark theme
+   Same Cumulus rules, inverted light source: surfaces get lighter as they
+   rise, shadows sink instead of lift, one blue accent. Tokens first, then
+   the few places that hard-code a light colour.
+   ========================================================== */
+html[data-audience="co"]{
+  color-scheme:dark;
+  --ground:#0E0F12;--card:#17181C;--card-2:#212329;
+  --ink:#F2F2F0;--ink-2:#A9ADB6;--ink-3:#6C7079;
+  --brand:#3B6CF0;--link:#8FB0FF;
+  --line:rgba(255,255,255,.09);
+  --sh-card:inset 0 1px 0 rgba(255,255,255,.05),0 14px 36px -10px rgba(0,0,0,.65);
+  --sh-raise:0 6px 14px rgba(0,0,0,.5),inset 0 1px 1px rgba(255,255,255,.09),inset 0 -2px 4px rgba(0,0,0,.35);
+  --sh-well:inset 0 2px 6px rgba(0,0,0,.55),inset 0 -1px 1px rgba(255,255,255,.05);
+  --sh-chip:0 2px 8px rgba(0,0,0,.4),inset 0 1px 1px rgba(255,255,255,.07);
+  --sh-brand:0 6px 18px -4px rgba(59,108,240,.55);
+}
+html[data-audience="co"] ::selection{background:rgba(143,176,255,.3)}
+html[data-audience="co"]{scrollbar-color:rgba(255,255,255,.24) var(--ground)}
+html[data-audience="co"] .link{color:var(--link)}
+html[data-audience="co"] .nav{background:rgba(23,24,28,.84)}
+html[data-audience="co"] .menu,html[data-audience="co"] .mobile-sheet{box-shadow:var(--sh-card),0 24px 48px -16px rgba(0,0,0,.7)}
+html[data-audience="co"] .wash{
+  background:
+    radial-gradient(80% 95% at 12% 18%, rgba(59,108,240,.30), transparent 62%),
+    radial-gradient(80% 95% at 88% 28%, rgba(143,227,222,.16), transparent 62%),
+    var(--card)}
+html[data-audience="co"] .bub.agent{background:rgba(255,255,255,.07);color:var(--ink)}
+html[data-audience="co"] .chip-sq{background:rgba(59,108,240,.18);color:var(--link)}
+html[data-audience="co"] .chip-sq.orange{background:rgba(242,96,12,.16);color:#FF9A5C}
+html[data-audience="co"] .chip-sq.mint{background:rgba(143,227,222,.14);color:var(--mint)}
+html[data-audience="co"] .form-status.ok{background:rgba(143,227,222,.14);color:#A8EDE8}
+html[data-audience="co"] .form-status.err{background:rgba(242,96,12,.16);color:#FFB88C}
+html[data-audience="co"] .prose{color:#D3D5DA}
+html[data-audience="co"] .dot{box-shadow:0 0 0 3px rgba(143,227,222,.18)}
+@media (prefers-contrast:more){
+  html[data-audience="co"]{--ink-2:#D3D5DA}
+  html[data-audience="co"] :is(.card,.index a,.faq-item,.menu,.mobile-sheet,.nav,.input,.well,.dev,.tiers,.aud-toggle){outline-color:rgba(255,255,255,.55)}
+}
+
+html[data-audience="co"] :is(.fig-tag,.ticket-id,.board-tag,.demo-tag){background:rgba(255,255,255,.08)}
+html[data-audience="co"] :is(.fig-foot,.ticket-foot,.board-foot){background:rgba(0,0,0,.28)}
+html[data-audience="co"] .demo-body .well{background:rgba(0,0,0,.28)}
+html[data-audience="co"] a.channel{background:var(--card-2)}
+html[data-audience="co"] .field-err{color:#FFB88C}
+/* brand blue is a fill in the dark theme; where it is text, use the lighter link blue (AA on card and ground) */
+html[data-audience="co"] :is(.link,.prose a,.stat b,.rotate>span,.foot-card ul a:hover,.related a:hover,.related .all-posts,
+  .prose .runlist .done .label,.prose .map thead .grp th,.hl.box .ptr,.caps a svg.go-i,.featured .go,.now-links .kv a,
+  .post .go,.svc .go,.who-list svg){color:var(--link)}
