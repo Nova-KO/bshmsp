@@ -2,6 +2,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ECECEA">
+<!-- Audience (non-profit | business). Runs before first paint so the right content
+     variant renders immediately. Order: ?for= link, saved choice, the page's own
+     audience (html[data-page-audience]), then non-profit. Preference storage only. -->
+<script data-cookieconsent="ignore">
+(function(){var d=document.documentElement,a='';
+var map={business:'co',company:'co',co:'co',nonprofit:'np','non-profit':'np',np:'np'};
+try{var m=location.search.match(/[?&]for=([a-z-]+)/i);if(m&&map[m[1].toLowerCase()]){a=map[m[1].toLowerCase()];try{localStorage.setItem('bsh_audience',a)}catch(e){}}}catch(e){}
+if(!a){try{var s=localStorage.getItem('bsh_audience');if(s==='co'||s==='np')a=s}catch(e){}}
+if(!a)a=d.getAttribute('data-page-audience')==='co'?'co':'np';
+d.setAttribute('data-audience',a);})();
+</script>
 <link rel="icon" href="/images/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/images/bsh-technologies.png">
 <link rel="manifest" href="/manifest.json">

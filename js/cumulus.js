@@ -18,6 +18,92 @@
     if (p === here) a.setAttribute('aria-current', 'page');
   });
 
+  /* ============================================================
+     Audience: non-profit (np) | business (co)
+     partials/head.html sets html[data-audience] before first paint.
+     Variants are marked data-aud="np" | "co" and shown or hidden by CSS,
+     so both stay in the HTML and nothing here rewrites content.
+     ============================================================ */
+  var AUD_KEY = 'bsh_audience', AUD_SWAP_MS = 450;
+  var AUD_NAME = { np: 'non-profits', co: 'businesses' };
+  var audLive = null, audTimer = null;
+
+  function currentAud() { return root.getAttribute('data-audience') === 'co' ? 'co' : 'np'; }
+
+  function syncRadios() {
+    var a = currentAud();
+    document.querySelectorAll('.aud-toggle [data-set-aud]').forEach(function (b) {
+      var on = b.getAttribute('data-set-aud') === a;
+      b.setAttribute('aria-checked', String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+  }
+
+  function setAudience(a, silent) {
+    if (a !== 'np' && a !== 'co') return;
+    var changed = a !== currentAud();
+    root.setAttribute('data-audience', a);
+    try { localStorage.setItem(AUD_KEY, a); } catch (e) { /* storage blocked: choice lasts this page */ }
+    syncRadios();
+    if (!changed || silent) return;
+
+    /* keep the link shareable: ?for=business for business, clean URL for non-profit */
+    try {
+      var u = new URL(location.href);
+      if (a === 'co') u.searchParams.set('for', 'business'); else u.searchParams.delete('for');
+      history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    } catch (e) { /* ignore */ }
+
+    root.classList.add('aud-swap');
+    clearTimeout(audTimer);
+    audTimer = setTimeout(function () { root.classList.remove('aud-swap'); }, AUD_SWAP_MS);
+
+    if (!audLive) {
+      audLive = document.createElement('div');
+      audLive.className = 'sr-only';
+      audLive.setAttribute('aria-live', 'polite');
+      document.body.appendChild(audLive);
+    }
+    audLive.textContent = 'Showing content for ' + AUD_NAME[a];
+
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'audience_toggle', audience: a === 'co' ? 'business' : 'nonprofit' });
+    document.dispatchEvent(new CustomEvent('audiencechange', { detail: { audience: a } }));
+  }
+  window.bshAudience = { get: currentAud, set: setAudience };
+
+  /* inline switch for pages with variants: <div data-aud-slot></div> */
+  var AUD_TOGGLE_HTML = '<div class="aud-toggle" role="radiogroup" aria-label="Show content for">' +
+    '<button type="button" role="radio" aria-checked="true" data-set-aud="np">Non-profit</button>' +
+    '<button type="button" role="radio" aria-checked="false" data-set-aud="co" tabindex="-1">Business</button>' +
+    '<span class="aud-knob" aria-hidden="true"></span></div>';
+  document.querySelectorAll('[data-aud-slot]').forEach(function (slot) {
+    slot.classList.add('aud-slot');
+    var label = slot.getAttribute('data-aud-slot') || 'Showing IT for';
+    slot.innerHTML = '<span>' + label + '</span>' + AUD_TOGGLE_HTML;
+  });
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-set-aud]');
+    if (b) setAudience(b.getAttribute('data-set-aud'));
+  });
+  document.addEventListener('keydown', function (e) {
+    var b = e.target.closest && e.target.closest('.aud-toggle [role="radio"]');
+    if (!b) return;
+    var next = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = 'co';
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = 'np';
+    else if (e.key === 'Home') next = 'np';
+    else if (e.key === 'End') next = 'co';
+    if (!next) return;
+    e.preventDefault();
+    setAudience(next);
+    var group = b.closest('.aud-toggle');
+    var target = group.querySelector('[data-set-aud="' + next + '"]');
+    if (target) target.focus();
+  });
+  syncRadios();
+
   /* ---- disclosure menus (services dropdown, mobile sheet) ---- */
   var toggles = [].slice.call(document.querySelectorAll('[data-menu]'));
   function closeAll(except) {

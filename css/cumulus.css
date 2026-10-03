@@ -133,8 +133,10 @@ svg{display:block}
 .burger{display:none;width:44px;height:44px;border-radius:50%;background:var(--card);box-shadow:var(--sh-raise);place-items:center}
 .burger svg{width:20px;height:20px}
 .mobile-sheet{display:none}
-@media(max-width:1000px){
-  .nav-links,.nav-cta .btn-soft{display:none}
+.mobile-sheet .aud-toggle{display:none}
+@media(max-width:1280px){.nav-contact{display:none}}
+@media(max-width:1120px){
+  .nav-links,.nav-cta .btn-soft,.nav-cta .aud-toggle{display:none}
   .burger{display:grid}
   .mobile-sheet{display:block;position:absolute;left:0;right:0;top:calc(100% + 10px);background:var(--card);border-radius:24px;
     box-shadow:var(--sh-card),0 24px 48px -16px rgba(28,25,23,.18);padding:10px;max-height:calc(100vh - 110px);overflow:auto;
@@ -146,12 +148,13 @@ svg{display:block}
   .mobile-sheet .label{display:block;padding:12px 14px 4px}
   .mobile-sheet .sub a{font-weight:500;color:var(--ink-2);padding-left:22px}
   .mobile-sheet .btn{display:flex;margin-top:8px;color:#fff}
+  .mobile-sheet .aud-toggle{display:grid;margin:4px 4px 8px}
 }
 @media(max-width:420px){.nav-cta .btn-brand{display:none}}
 
 /* ---- footer ---- */
 .site-foot{padding-top:var(--section);padding-bottom:40px}
-.foot-card{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px;padding:clamp(28px,4vw,48px)}
+.foot-card{display:grid;grid-template-columns:minmax(220px,1.4fr) repeat(auto-fit,minmax(150px,1fr));gap:32px;padding:clamp(28px,4vw,48px)}
 .foot-card h2{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-bottom:12px}
 .foot-card ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
 .foot-card ul a:hover{color:var(--brand)}
@@ -516,3 +519,44 @@ select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xml
   .hl.box{color:var(--ink)}
   .rotate>span:not(.on){display:none}
 }
+
+/* ==========================================================
+   Audience: non-profit (np) | business (co)
+   html[data-audience] is set before first paint (partials/head.html).
+   Mark variants with data-aud="np" or data-aud="co". No attribute = both.
+   The default (no attribute, or no JS) is non-profit.
+   ========================================================== */
+html:not([data-audience="co"]) [data-aud="co"],
+html[data-audience="co"] [data-aud="np"]{display:none!important}
+
+/* variants that just became visible rise in; nothing else moves */
+@keyframes audIn{from{opacity:0;transform:translateY(8px);filter:blur(4px)}}
+html.aud-swap [data-aud]{animation:audIn 300ms var(--ease-out) both}
+
+/* the switch: a well with a raised brand knob (Cumulus: depth encodes interactivity) */
+.aud-toggle{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:var(--r-pill);
+  background:var(--card-2);box-shadow:var(--sh-well);isolation:isolate;flex:none}
+.aud-toggle button{position:relative;z-index:1;min-height:36px;padding:0 16px;border-radius:var(--r-pill);
+  font-size:13.5px;font-weight:600;color:var(--ink-2);white-space:nowrap;text-align:center;
+  transition:color 220ms var(--ease-out),transform var(--d-press) var(--ease-out)}
+.aud-toggle button:active{transform:scale(.97)}
+.aud-toggle button:hover{color:var(--ink)}
+.aud-knob{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:var(--r-pill);
+  background:var(--brand);box-shadow:var(--sh-brand);transition:transform 380ms var(--ease-out)}
+html[data-audience="co"] .aud-knob{transform:translateX(100%)}
+/* label colour follows the html attribute so it is right on first paint, before JS syncs aria-checked */
+html:not([data-audience="co"]) .aud-toggle [data-set-aud="np"],
+html[data-audience="co"] .aud-toggle [data-set-aud="co"]{color:#fff}
+.aud-toggle.lg button{min-height:46px;padding:0 24px;font-size:15px}
+.aud-toggle.block{display:grid;width:100%}
+.aud-toggle.block button{min-height:44px}
+@media (pointer:coarse){.aud-toggle button{min-height:44px}}
+
+/* inline switch injected into [data-aud-slot] on pages that have variants */
+.aud-slot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px;color:var(--ink-2);font-size:13.5px;font-weight:500}
+
+@media (prefers-reduced-motion:reduce){
+  .aud-knob{transition:none}
+  html.aud-swap [data-aud]{animation:none}
+}
+@media (prefers-contrast:more){.aud-toggle{outline:1px solid rgba(20,20,20,.45)}}
