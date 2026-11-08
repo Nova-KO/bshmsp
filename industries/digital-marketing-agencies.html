@@ -246,10 +246,15 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         </ol>
       </nav>
       <h1 class="display" id="hero-h">IT support for digital marketing <span style="white-space:nowrap"><span class="hl fill">agencies</span>.</span></h1>
-      <p class="lede">IT support for digital marketing agencies means making sure the agency, not whoever set it up, controls its ad accounts, Macs, shared drives and licences. BSH Technologies gives each person their own login, enrols the laptops, backs up client files and removes access the day someone leaves, whether they are staff or freelancers.</p>
-      <div class="cta-row">
+      <p class="lede" data-aud="co">IT support for digital marketing agencies means making sure the agency, not whoever set it up, controls its ad accounts, Macs, shared drives and licences. BSH Technologies gives each person their own login, enrols the laptops, backs up client files and removes access the day someone leaves, whether they are staff or freelancers.</p>
+      <p class="lede" data-aud="np">This page is written for digital marketing agencies and their client accounts. A non-profit that runs its own ad accounts and shared drives can use the same ideas: one login per person, access that ends on the last day, and a backup that outlasts the Drive trash.</p>
+      <div class="cta-row" data-aud="co">
         <a class="btn btn-brand" href="/contact">Book a free IT review <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-soft" href="/blog/it-setup-for-digital-marketing-agencies">Read the agency IT setup guide</a>
+      </div>
+      <div class="cta-row" data-aud="np">
+        <a class="btn btn-brand" href="/contact">Talk to us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-soft" href="/services/disaster-recovery">Backup for non-profits</a>
       </div>
       <div class="meta-row">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>24/7 remote support</span>
@@ -279,6 +284,9 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
     <figure class="art-card"><img src="/images/art/ind-digital-marketing-agencies-1400.webp" srcset="/images/art/ind-digital-marketing-agencies-700.webp 700w, /images/art/ind-digital-marketing-agencies-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A megaphone, bar-chart blocks and a calendar tile, shown as clay-style 3D objects" loading="lazy" decoding="async"></figure>
   </section>
   <!-- /@art -->
+  <section class="wrap sec" data-aud="np" aria-label="For non-profits">
+    <aside class="aud-note" style="margin-bottom:0"><p class="label">For non-profits</p><p>If your non-profit runs ad accounts, the ownership advice applies as written: the organisation, not one person's personal login, should own the account, with two admins and 2-step verification on. The freelancer approach suits volunteers too: their own accounts or guest access instead of a shared password. Client questionnaires and data processing terms are agency matters. For the backup side, see our <a class="link" href="/services/disaster-recovery">disaster recovery page</a>.</p></aside>
+  </section>
 
   <section class="wrap sec" aria-labelledby="lose-h">
     <div class="sec-head rise" data-once>
@@ -470,13 +478,23 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
     </div>
   </section>
 
-  <section class="wrap" aria-labelledby="cta-h">
+  <section class="wrap" data-aud="co" aria-labelledby="cta-h">
     <div class="card final rise" data-once>
       <h2 class="h2" id="cta-h">Who can log in to your clients' accounts today?</h2>
       <p class="lede">Book a free IT review and we will list every ad account, drive and licence, and who owns each. You get the list in writing. We reply within 24 hours.</p>
       <div class="cta-row">
         <a class="btn btn-brand" href="/contact">Book a free IT review <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-soft" href="/pricing">How pricing works</a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap" data-aud="np" aria-labelledby="cta-np-h">
+    <div class="card final">
+      <h2 class="h2" id="cta-np-h">Who can log in to your accounts today?</h2>
+      <p class="lede">Tell us which ad accounts, shared drives and paid tools your team uses, and who owns each. We will list them in writing.</p>
+      <div class="cta-row">
+        <a class="btn btn-brand" href="/contact">Contact us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-soft" href="/pricing">See pricing</a>
       </div>
     </div>
   </section>

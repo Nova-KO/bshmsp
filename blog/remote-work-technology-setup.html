@@ -229,7 +229,8 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         <li aria-current="page">Remote work technology setup for nonprofits</li>
       </ol>
       <h1 class="display" id="post-h">Remote work technology setup for nonprofits</h1>
-      <p class="lede">Remote work technology for a nonprofit comes down to cloud accounts, one meeting and chat suite, secured devices with multi-factor authentication, a way to get help, and a leaver checklist. This guide shows how to set up each for office, home and field staff without buying anything you do not need.</p>
+      <p class="lede" data-aud="np">Remote work technology for a nonprofit comes down to cloud accounts, one meeting and chat suite, secured devices with multi-factor authentication, a way to get help, and a leaver checklist. This guide shows how to set up each for office, home and field staff without buying anything you do not need.</p>
+      <p class="lede" data-aud="co">Remote work technology for a company comes down to cloud accounts, one meeting and chat suite, managed laptops with multi-factor authentication, one route to get help and a leaver checklist. This guide shows how to set up each for office, home and travelling staff without buying tools you do not need.</p>
       <div class="meta-row">
         <span class="pill">Remote Work</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>6 min read</span>
@@ -242,8 +243,9 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
     <div class="article">
       <article class="card prose" aria-labelledby="post-h">
         <!-- @art -->
-        <figure class="art-card art-cover"><img src="/images/art/blog-remote-work-technology-setup-1400.webp" srcset="/images/art/blog-remote-work-technology-setup-700.webp 700w, /images/art/blog-remote-work-technology-setup-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A laptop, headphones, webcam and desk lamp on a floating desk tile" decoding="async"></figure>
+        <figure class="art-card art-cover"><img data-aud="np" src="/images/art/blog-remote-work-technology-setup-light-1400.webp" srcset="/images/art/blog-remote-work-technology-setup-light-700.webp 700w, /images/art/blog-remote-work-technology-setup-light-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A laptop, headphones, webcam and desk lamp on a floating desk tile" decoding="async"><img data-aud="co" src="/images/art/blog-remote-work-technology-setup-dark-1400.webp" srcset="/images/art/blog-remote-work-technology-setup-dark-700.webp 700w, /images/art/blog-remote-work-technology-setup-dark-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A laptop, headphones, webcam and desk lamp on a floating desk tile" decoding="async"></figure>
         <!-- /@art -->
+        <aside class="aud-note" data-aud="co"><p class="label">For companies</p><p>One suite, multi-factor authentication, disk encryption, a single support route and the leaver checklist apply to a company as written. The nonprofit licence grants do not, so choose a paid plan that includes device management if you want to enforce encryption and wipe a lost laptop. Read "volunteers" as contractors and interns, with an end date on their accounts. Enrol the laptops and switch on multi-factor authentication first, then see <a href="/services/identity-and-device-management">identity and device management</a>.</p></aside>
         <p>Many nonprofits are already remote without having planned it: a head office, a few people at home and field staff on their own phones. Remote work technology for a nonprofit comes down to five pieces, covered in order below: cloud accounts, a meeting and chat suite, secured devices, a way to get help and a checklist for when someone leaves.</p>
         <h2 id="accounts">What should staff work from?</h2>
         <p>Put email, calendars and shared files in one cloud suite, Microsoft 365 or Google Workspace, on your own domain. Everyone gets an individual account, so you can see who changed what and switch one person off without disturbing the others. If the files still sit on a server or desktop in the office, our <a href="/blog/cloud-migration-guide-for-nonprofits">cloud migration guide</a> shows the order to move them in.</p>
@@ -284,22 +286,37 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
           <li>Collect what went wrong, fix it and then roll out to the next team.</li>
         </ol>
         <h2 id="bsh">How BSH helps</h2>
-        <p>We set up accounts, device policies and support routes for distributed teams, and run the help desk afterwards. See our <a href="/services/it-support">IT support</a> service for what is included. We work remotely, so for hardware that needs a person on site we say so before we start. Month-to-month terms and nonprofit rates are on the <a href="/pricing">pricing page</a>, or you can <a href="/contact">send us a note</a> with your team size.</p>
+        <p>We set up accounts, device policies and support routes for distributed teams, and run the help desk afterwards. See our <a href="/services/it-support">IT support</a> service for what is included. We work remotely, so for hardware that needs a person on site we say so before we start. <span data-aud="np">Month-to-month terms and nonprofit rates are on the <a href="/pricing">pricing page</a></span><span data-aud="co">Plans are month-to-month and quoted for your people and devices, as set out on the <a href="/pricing">pricing page</a></span>, or you can <a href="/contact">send us a note</a> with your team size.</p>
       </article>
 
       <aside aria-label="Get help and keep reading">
-        <div class="card side-cta rise" data-once>
+        <div class="card side-cta rise" data-once data-aud="np">
           <h2 class="h4">Setting up for remote staff?</h2>
           <p>We set up accounts, devices and support for distributed teams.</p>
           <a class="btn btn-brand" href="/contact">Contact us
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
-        <nav class="card related rise" style="--d:1" data-once aria-labelledby="rel-h">
+        <div class="card side-cta rise" data-once data-aud="co">
+          <h2 class="h4">Setting up for a hybrid team?</h2>
+          <p>We enrol laptops, set up sign-in and run the help desk for office, home and travelling staff.</p>
+          <a class="btn btn-brand" href="/contact">Contact us
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <nav class="card related rise" style="--d:1" data-once data-aud="np" aria-labelledby="rel-h">
           <h2 class="label" id="rel-h">Related posts</h2>
           <ul>
           <li><a href="/blog/cybersecurity-best-practices-for-nonprofits"><small>Cybersecurity</small>Cybersecurity best practices for nonprofits</a></li>
           <li><a href="/blog/network-management-nonprofits"><small>Network Management</small>Network management for nonprofits: a practical guide</a></li>
           <li><a href="/blog/cloud-migration-guide-for-nonprofits"><small>Cloud Solutions</small>Cloud migration for nonprofits: a step-by-step guide</a></li>
+          </ul>
+          <a class="all-posts" href="/blog">All posts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </nav>
+        <nav class="card related rise" style="--d:1" data-once data-aud="co" aria-labelledby="rel-h-co">
+          <h2 class="label" id="rel-h-co">Related posts</h2>
+          <ul>
+          <li><a href="/blog/employee-onboarding-offboarding-it-checklist"><small>IT operations</small>IT onboarding and offboarding checklist for growing teams</a></li>
+          <li><a href="/blog/soc-2-readiness-for-small-software-companies-india"><small>Compliance</small>SOC 2 compliance in India: what a 20-person engineering team sets up</a></li>
+          <li><a href="/blog/managed-it-vs-amc-india"><small>Managed IT</small>Managed IT services vs AMC India: what each one covers</a></li>
           </ul>
           <a class="all-posts" href="/blog">All posts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </nav>

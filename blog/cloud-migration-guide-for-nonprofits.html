@@ -231,7 +231,8 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         <li aria-current="page">Cloud migration for nonprofits: a step-by-step guide</li>
       </ol>
       <h1 class="display" id="post-h">Cloud migration for nonprofits: a step-by-step guide</h1>
-      <p class="lede">Cloud migration for nonprofits means moving email, files and a few applications from office machines to services such as Microsoft 365 or Google Workspace. Do it in stages: take an inventory, check which free licences you qualify for, move email first, then files, then applications, and test each stage before the next.</p>
+      <p class="lede" data-aud="np">Cloud migration for nonprofits means moving email, files and a few applications from office machines to services such as Microsoft 365 or Google Workspace. Do it in stages: take an inventory, check which free licences you qualify for, move email first, then files, then applications, and test each stage before the next.</p>
+      <p class="lede" data-aud="co">A company moves to the cloud the same way: take an inventory, move email first, then files, then applications, and test each stage before the next. You pay standard licence rates, so decide who owns the tenant admin account and the domain login before you start.</p>
       <div class="meta-row">
         <span class="pill">Cloud Solutions</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><time datetime="2024-12-24">24 Dec 2024</time></span>
@@ -245,8 +246,9 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
     <div class="article">
       <article class="card prose" aria-labelledby="post-h">
         <!-- @art -->
-        <figure class="art-card art-cover"><img src="/images/art/blog-cloud-migration-guide-for-nonprofits-1400.webp" srcset="/images/art/blog-cloud-migration-guide-for-nonprofits-700.webp 700w, /images/art/blog-cloud-migration-guide-for-nonprofits-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A cloud receiving files from a stack of server boxes" decoding="async"></figure>
+        <figure class="art-card art-cover"><img data-aud="np" src="/images/art/blog-cloud-migration-guide-for-nonprofits-light-1400.webp" srcset="/images/art/blog-cloud-migration-guide-for-nonprofits-light-700.webp 700w, /images/art/blog-cloud-migration-guide-for-nonprofits-light-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A cloud receiving files from a stack of server boxes" decoding="async"><img data-aud="co" src="/images/art/blog-cloud-migration-guide-for-nonprofits-dark-1400.webp" srcset="/images/art/blog-cloud-migration-guide-for-nonprofits-dark-700.webp 700w, /images/art/blog-cloud-migration-guide-for-nonprofits-dark-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A cloud receiving files from a stack of server boxes" decoding="async"></figure>
         <!-- /@art -->
+        <aside class="aud-note" data-aud="co"><p class="label">For companies</p><p>The order in this guide holds as written: inventory, email, files, then applications. What differs is licensing. The free and discounted programmes below are for registered non-profits, so a company budgets for standard Microsoft 365 or Google Workspace plans and can skip the FCRA and 80G parts. The SPF, DKIM and DMARC step still matters, because it keeps invoices and customer mail out of spam. First, list who holds the admin login and the domain registrar login today. Our <a href="/services/cloud-services">cloud services page</a> covers the admin side.</p></aside>
         <p>This guide covers cloud migration for nonprofits that still run on office computers, a file server or a pile of shared spreadsheets, with email addresses that belong to individual volunteers. It assumes a small team, no full-time IT person and a budget that arrives in grant-sized pieces.</p>
         <h2 id="what-changes">What does moving to the cloud change?</h2>
         <p>Your email, files and a few applications live on a provider's servers instead of a machine in your office. Staff sign in through a browser or an app, from the office or from home. The usual things to move are:</p>
@@ -312,23 +314,38 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         <p>If your files include donor or beneficiary data, read our post on <a href="/blog/nonprofit-compliance-technology">nonprofit compliance technology in India</a> before you design the folders.</p>
         <h2 id="bsh">Where BSH helps, and where it does not</h2>
         <p>We run cloud migrations for nonprofits remotely: the inventory, tenant setup, email and file moves, multi-factor authentication and a training session for staff. We can also check which licence programme you probably qualify for and fill in the applications with you. Our <a href="/services/cloud-services">cloud services page</a> lists what is included.</p>
-        <p>We do not decide your licence eligibility, we do not file returns, and we will not promise a move without downtime if your connection cannot carry it. We will say so before you commit. Nonprofit rates and month-to-month terms are on the <a href="/pricing">pricing page</a>.</p>
+        <p>We do not decide your licence eligibility, we do not file returns, and we will not promise a move without downtime if your connection cannot carry it. We will say so before you commit. <span data-aud="np">Nonprofit rates and month-to-month terms are on the <a href="/pricing">pricing page</a>.</span><span data-aud="co">Plans are month-to-month and quoted for your people and devices, as set out on the <a href="/pricing">pricing page</a>.</span></p>
         <p>If you have a renewal date coming up, send it to info@bshtechnologies.in with a rough count of staff and we will reply within 24 hours.</p>
       </article>
 
       <aside aria-label="Get help and keep reading">
-        <div class="card side-cta rise" data-once>
+        <div class="card side-cta rise" data-once data-aud="np">
           <h2 class="h4">Planning a cloud move?</h2>
           <p>Send us your inventory and your renewal date and we will reply within 24 hours.</p>
           <a class="btn btn-brand" href="/contact">Contact us
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
-        <nav class="card related rise" style="--d:1" data-once aria-labelledby="rel-h">
+        <div class="card side-cta rise" data-once data-aud="co">
+          <h2 class="h4">Moving your company to the cloud?</h2>
+          <p>Send us your tool list and tell us who holds the admin logins today.</p>
+          <a class="btn btn-brand" href="/contact">Contact us
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <nav class="card related rise" style="--d:1" data-once aria-labelledby="rel-h" data-aud="np">
           <h2 class="label" id="rel-h">Related posts</h2>
           <ul>
           <li><a href="/blog/data-backup-strategies-nonprofits"><small>Data Protection</small>Data backup strategies for nonprofits</a></li>
           <li><a href="/blog/remote-work-technology-setup"><small>Remote Work</small>Remote work technology setup for nonprofits</a></li>
           <li><a href="/blog/digital-transformation-nonprofits"><small>Digital Transformation</small>Digital transformation for nonprofits: a practical roadmap</a></li>
+          </ul>
+          <a class="all-posts" href="/blog">All posts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </nav>
+        <nav class="card related rise" style="--d:1" data-once aria-labelledby="rel-h-co" data-aud="co">
+          <h2 class="label" id="rel-h-co">Related posts</h2>
+          <ul>
+          <li><a href="/blog/employee-onboarding-offboarding-it-checklist"><small>IT operations</small>IT onboarding and offboarding checklist for growing teams</a></li>
+          <li><a href="/blog/managed-it-vs-amc-india"><small>Managed IT</small>Managed IT services vs AMC India: what each one covers</a></li>
+          <li><a href="/blog/soc-2-readiness-for-small-software-companies-india"><small>Compliance</small>SOC 2 compliance in India: what a 20-person engineering team sets up</a></li>
           </ul>
           <a class="all-posts" href="/blog">All posts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </nav>

@@ -239,11 +239,16 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         </ol>
       </nav>
       <h1 class="display" id="hero-h">Managed IT services for startups in India: an <span class="hl">IT department</span> without the hire.</h1>
-      <p class="lede">Managed IT services for startups in India means someone else owns your accounts, laptops, backups and security settings for a fixed monthly fee. BSH Technologies does that work remotely and arranges on-site help when hardware needs hands. You stay the owner of your Google Workspace or Microsoft 365 tenant.</p>
-      <div class="cta-row">
+      <p class="lede" data-aud="co">Managed IT services for startups in India means someone else owns your accounts, laptops, backups and security settings for a fixed monthly fee. BSH Technologies does that work remotely and arranges on-site help when hardware needs hands. You stay the owner of your Google Workspace or Microsoft 365 tenant.</p>
+      <p class="lede" data-aud="np">This page compares an AMC with managed IT for startups and small companies, so the cost and company-law parts are written for companies. The first-month plan carries over to a small non-profit: a register of laptops and tools, 2-step verification, a password manager, backups with a restore test and a leaver checklist.</p>
+      <div class="cta-row" data-aud="co">
         <a class="btn btn-brand" href="/contact">Talk to us
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-soft" href="#amc">Compare with an AMC</a>
+      </div>
+      <div class="cta-row" data-aud="np">
+        <a class="btn btn-brand" href="/contact">Talk to us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-soft" href="/services/it-support">IT support for non-profits</a>
       </div>
       <div class="meta-row">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>24/7 remote support</span>
@@ -273,6 +278,9 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
     <figure class="art-card"><img src="/images/art/ind-startups-and-smes-1400.webp" srcset="/images/art/ind-startups-and-smes-700.webp 700w, /images/art/ind-startups-and-smes-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A compact desk with two laptops, a plant, a key and a coffee cup, shown as clay-style 3D objects" loading="lazy" decoding="async"></figure>
   </section>
   <!-- /@art -->
+  <section class="wrap sec" data-aud="np" aria-label="For non-profits">
+    <aside class="aud-note" style="margin-bottom:0"><p class="label">For non-profits</p><p>The sign that you need outside help is the same for a non-profit: the person who handles IT also has a day job, and IT is the thing that waits. The first-month plan below applies as written: find out what you have, close the account gaps, protect the data and the devices, then write it down. AMC pricing and company compliance are written for companies. Our <a class="link" href="/services/it-support">IT support page</a> explains what the help desk covers for non-profit teams.</p></aside>
+  </section>
 
   <section class="wrap sec" id="amc" aria-labelledby="amc-h">
     <div class="sec-head">
@@ -550,13 +558,23 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
     </ol>
   </section>
 
-  <section class="wrap" aria-labelledby="cta-h">
+  <section class="wrap" data-aud="co" aria-labelledby="cta-h">
     <div class="card final">
       <h2 class="h2" id="cta-h">Send us your AMC contract.</h2>
       <p class="lede">Tell us who handles IT today and which tools you pay for. We will mark what the AMC covers and what it leaves out, and we reply within 24 hours.</p>
       <div class="cta-row">
         <a class="btn btn-brand" href="/contact">Contact us
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-soft" href="/pricing">See pricing</a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap" data-aud="np" aria-labelledby="cta-np-h">
+    <div class="card final">
+      <h2 class="h2" id="cta-np-h">Tell us who handles IT today.</h2>
+      <p class="lede">Say which tools you pay for and who holds the admin login. We will mark what is covered and what is not.</p>
+      <div class="cta-row">
+        <a class="btn btn-brand" href="/contact">Contact us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-soft" href="/pricing">See pricing</a>
       </div>
     </div>

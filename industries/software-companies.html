@@ -246,10 +246,15 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         </ol>
       </nav>
       <h1 class="display" id="hero-h">Managed IT services for <span style="white-space:nowrap"><span class="hl fill">software companies</span>.</span></h1>
-      <p class="lede">Managed IT services for software companies means we run your internal IT: laptops, logins, cloud accounts, CI/CD access, backups and security evidence. We do not build products or write code for you. BSH Technologies takes the work that falls to your CTO or senior DevOps engineer, so enterprise questionnaires and new hires stop eating engineering time.</p>
-      <div class="cta-row">
+      <p class="lede" data-aud="co">Managed IT services for software companies means we run your internal IT: laptops, logins, cloud accounts, CI/CD access, backups and security evidence. We do not build products or write code for you. BSH Technologies takes the work that falls to your CTO or senior DevOps engineer, so enterprise questionnaires and new hires stop eating engineering time.</p>
+      <p class="lede" data-aud="np">This page is written for software companies, so the CI/CD, repository and SOC 2 parts only apply if your team builds software. The basics underneath apply to a non-profit as written: MFA for everyone, encrypted and managed laptops, a leaver checklist, and backups with a restore test.</p>
+      <div class="cta-row" data-aud="co">
         <a class="btn btn-brand" href="/contact">Book a free IT review <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-soft" href="/services/compliance-readiness">See compliance readiness</a>
+      </div>
+      <div class="cta-row" data-aud="np">
+        <a class="btn btn-brand" href="/contact">Talk to us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-soft" href="/services/cybersecurity">Cybersecurity for non-profits</a>
       </div>
       <div class="meta-row">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>24/7 remote support</span>
@@ -277,6 +282,9 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
     <figure class="art-card"><img src="/images/art/ind-software-companies-1400.webp" srcset="/images/art/ind-software-companies-700.webp 700w, /images/art/ind-software-companies-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A laptop, stacked cubes and a branching graph of connected nodes, shown as clay-style 3D objects" loading="lazy" decoding="async"></figure>
   </section>
   <!-- /@art -->
+  <section class="wrap sec" data-aud="np" aria-label="For non-profits">
+    <aside class="aud-note" style="margin-bottom:0"><p class="label">For non-profits</p><p>The first four weeks on this page start with what any small team needs: MFA for everyone, encrypted and managed laptops, a leaver checklist and backups with a restore test. Those apply to a non-profit as written. Developer environments, secrets, SOC 2 and ISO 27001 only matter if your team builds software. For the security basics in plain language, see our <a class="link" href="/services/cybersecurity">cybersecurity page for non-profits</a>.</p></aside>
+  </section>
 
   <section class="wrap sec" aria-labelledby="time-h">
     <div class="sec-head rise" data-once>
@@ -466,13 +474,23 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
     </div>
   </section>
 
-  <section class="wrap" aria-labelledby="cta-h">
+  <section class="wrap" data-aud="co" aria-labelledby="cta-h">
     <div class="card final rise" data-once>
       <h2 class="h2" id="cta-h">Got a questionnaire on your desk?</h2>
       <p class="lede">Send it over. We will tell you which answers are already true, which need a fix and how long the fixes take. We reply within 24 hours.</p>
       <div class="cta-row">
         <a class="btn btn-brand" href="/contact">Book a free IT review <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-soft" href="/pricing">How pricing works</a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap" data-aud="np" aria-labelledby="cta-np-h">
+    <div class="card final">
+      <h2 class="h2" id="cta-np-h">Does any of this match your team?</h2>
+      <p class="lede">If your non-profit builds software, tell us what you run and we will say which parts apply. If it does not, start with the help desk and the security basics.</p>
+      <div class="cta-row">
+        <a class="btn btn-brand" href="/contact">Contact us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-soft" href="/services/it-support">See IT support</a>
       </div>
     </div>
   </section>

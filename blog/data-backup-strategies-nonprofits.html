@@ -229,7 +229,8 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         <li aria-current="page">Data backup strategies for nonprofits</li>
       </ol>
       <h1 class="display" id="post-h">Data backup strategies for nonprofits</h1>
-      <p class="lede">A data backup strategy for a nonprofit decides what gets copied, how often, where the copies live and how you prove they restore. Keep three copies on two kinds of storage with one offsite, make one of them offline, and test a restore every month.</p>
+      <p class="lede" data-aud="np">A data backup strategy for a nonprofit decides what gets copied, how often, where the copies live and how you prove they restore. Keep three copies on two kinds of storage with one offsite, make one of them offline, and test a restore every month.</p>
+      <p class="lede" data-aud="co">Keep three copies of your data on two kinds of storage with one offsite, make one copy offline, and test a restore every month. For a company, the finance system, customer data and shared drives come first, and the restore log doubles as evidence for customers and auditors.</p>
       <div class="meta-row">
         <span class="pill">Data Protection</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>7 min read</span>
@@ -242,8 +243,9 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
     <div class="article">
       <article class="card prose" aria-labelledby="post-h">
         <!-- @art -->
-        <figure class="art-card art-cover"><img src="/images/art/blog-data-backup-strategies-nonprofits-1400.webp" srcset="/images/art/blog-data-backup-strategies-nonprofits-700.webp 700w, /images/art/blog-data-backup-strategies-nonprofits-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="Two backup drives and a cloud with a circular sync arrow" decoding="async"></figure>
+        <figure class="art-card art-cover"><img data-aud="np" src="/images/art/blog-data-backup-strategies-nonprofits-light-1400.webp" srcset="/images/art/blog-data-backup-strategies-nonprofits-light-700.webp 700w, /images/art/blog-data-backup-strategies-nonprofits-light-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="Two backup drives and a cloud with a circular sync arrow" decoding="async"><img data-aud="co" src="/images/art/blog-data-backup-strategies-nonprofits-dark-1400.webp" srcset="/images/art/blog-data-backup-strategies-nonprofits-dark-700.webp 700w, /images/art/blog-data-backup-strategies-nonprofits-dark-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="Two backup drives and a cloud with a circular sync arrow" decoding="async"></figure>
         <!-- /@art -->
+        <aside class="aud-note" data-aud="co"><p class="label">For companies</p><p>The 3-2-1 rule, the offline copy and the monthly restore test apply to a company as written. Swap the examples: the Tally folder on one PC becomes your accounting data, and the donor sheet becomes your customer and billing records. Microsoft 365 and Google Workspace are still not a backup, so copy mailboxes and drives somewhere the same admin login cannot delete. Keep the test log, because security questionnaires and auditors ask for it. Start by finding the one system with no tested restore. Our <a href="/services/disaster-recovery">disaster recovery service</a> covers this.</p></aside>
         <p>A data backup strategy for a nonprofit answers one question: if the laptop, the office or the cloud account disappeared tonight, what would you still have on Monday? Most small organisations find the honest answer is "less than we thought". This guide shows what to copy, how often, where the copies should live and how to prove they restore.</p>
         <h2 id="what">What should a nonprofit back up?</h2>
         <p>Start with the records you could not recreate or would hate to retype:</p>
@@ -311,23 +313,38 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         <h2 id="mistakes">What mistakes do nonprofits make with backups?</h2>
         <p>Relying on one method is the first. The second is never testing a restore. The third is forgetting that field phones and cloud apps hold data too, including whatever your donation platform keeps. The fourth is putting all copies under one admin login, so one stolen password deletes everything. The fifth is having no written recovery steps, so that only one person knows how to restore.</p>
         <h2 id="bsh">How BSH helps</h2>
-        <p>Through our <a href="/services/disaster-recovery">disaster recovery service</a> we set up scheduled backups for files, mailboxes and accounting data, check the reports, and run a restore test with you. We keep the written steps in a place two people can reach. Nonprofit rates and month-to-month terms are on our <a href="/pricing">pricing page</a>.</p>
+        <p>Through our <a href="/services/disaster-recovery">disaster recovery service</a> we set up scheduled backups for files, mailboxes and accounting data, check the reports, and run a restore test with you. We keep the written steps in a place two people can reach. <span data-aud="np">Nonprofit rates and month-to-month terms are on our <a href="/pricing">pricing page</a>.</span><span data-aud="co">Plans are month-to-month and quoted for your people and devices, as set out on the <a href="/pricing">pricing page</a>.</span></p>
         <p>If you are not sure where your Tally data or donor sheet is stored today, <a href="/contact">send us a list of your systems</a> and we will tell you which gap to close first.</p>
       </article>
 
       <aside aria-label="Get help and keep reading">
-        <div class="card side-cta rise" data-once>
+        <div class="card side-cta rise" data-once data-aud="np">
           <h2 class="h4">Not sure your backups restore?</h2>
           <p>Ask us to run a restore test with you and write down the result.</p>
           <a class="btn btn-brand" href="/contact">Contact us
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
-        <nav class="card related rise" style="--d:1" data-once aria-labelledby="rel-h">
+        <div class="card side-cta rise" data-once data-aud="co">
+          <h2 class="h4">Not sure your backups restore?</h2>
+          <p>Ask us to run a restore test on your Workspace or Microsoft 365 data and write down the result.</p>
+          <a class="btn btn-brand" href="/contact">Contact us
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <nav class="card related rise" style="--d:1" data-once aria-labelledby="rel-h" data-aud="np">
           <h2 class="label" id="rel-h">Related posts</h2>
           <ul>
           <li><a href="/blog/cybersecurity-best-practices-for-nonprofits"><small>Cybersecurity</small>Cybersecurity best practices for nonprofits</a></li>
           <li><a href="/blog/cloud-migration-guide-for-nonprofits"><small>Cloud Solutions</small>Cloud migration for nonprofits: a step-by-step guide</a></li>
           <li><a href="/blog/nonprofit-compliance-technology"><small>Compliance</small>Nonprofit compliance technology: what Indian rules ask of your IT</a></li>
+          </ul>
+          <a class="all-posts" href="/blog">All posts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </nav>
+        <nav class="card related rise" style="--d:1" data-once aria-labelledby="rel-h-co" data-aud="co">
+          <h2 class="label" id="rel-h-co">Related posts</h2>
+          <ul>
+          <li><a href="/blog/soc-2-readiness-for-small-software-companies-india"><small>Compliance</small>SOC 2 compliance in India: what a 20-person engineering team sets up</a></li>
+          <li><a href="/blog/dpdp-act-checklist-for-small-businesses"><small>Compliance</small>DPDP Act compliance checklist for small businesses</a></li>
+          <li><a href="/blog/managed-it-vs-amc-india"><small>Managed IT</small>Managed IT services vs AMC India: what each one covers</a></li>
           </ul>
           <a class="all-posts" href="/blog">All posts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </nav>

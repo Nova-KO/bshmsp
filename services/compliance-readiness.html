@@ -248,11 +248,16 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         </ol>
       </nav>
       <h1 class="display" id="hero-h">SOC 2 compliance in India: the <span class="hl fill">technical work</span> before your auditor arrives</h1>
-      <p class="lede">We implement the technical controls that SOC 2, ISO 27001 and the DPDP Rules ask for, and collect the evidence. That means device encryption, SSO and MFA, backups, logs and access reviews. We are not an auditor. A CPA firm issues SOC 2 reports, an accredited body certifies ISO 27001, and DPDP is a law.</p>
-      <div class="cta-row">
+      <p class="lede" data-aud="co">We implement the technical controls that SOC 2, ISO 27001 and the DPDP Rules ask for, and collect the evidence. That means device encryption, SSO and MFA, backups, logs and access reviews. We are not an auditor. A CPA firm issues SOC 2 reports, an accredited body certifies ISO 27001, and DPDP is a law.</p>
+      <p class="lede" data-aud="np">This page covers SOC 2, ISO 27001 and the DPDP Rules, which customers and law ask of companies, and we are not an auditor. The technical controls underneath are useful to a non-profit team too: MFA, encrypted laptops, backups with restore tests and access reviews.</p>
+      <div class="cta-row" data-aud="co">
         <a class="btn btn-brand" href="/contact">Book a free readiness check
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-soft" href="#control-map">See the control map</a>
+      </div>
+      <div class="cta-row" data-aud="np">
+        <a class="btn btn-brand" href="/contact">Talk to us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-soft" href="/services/cybersecurity">Cybersecurity for non-profits</a>
       </div>
       <div class="meta-row">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 7-7M5 4h9l5 5v11H5z"/></svg>Controls and evidence, not certificates</span>
@@ -299,6 +304,9 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
     <figure class="art-card"><img data-aud="np" src="/images/art/svc-compliance-readiness-light-1400.webp" srcset="/images/art/svc-compliance-readiness-light-700.webp 700w, /images/art/svc-compliance-readiness-light-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A clipboard with tick marks, a folder of documents and a padlock, shown as clay-style 3D objects" loading="lazy" decoding="async"><img data-aud="co" src="/images/art/svc-compliance-readiness-dark-1400.webp" srcset="/images/art/svc-compliance-readiness-dark-700.webp 700w, /images/art/svc-compliance-readiness-dark-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A clipboard with tick marks, a folder of documents and a padlock, shown as clay-style 3D objects" loading="lazy" decoding="async"></figure>
   </section>
   <!-- /@art -->
+  <section class="wrap sec" data-aud="np" aria-label="For non-profits">
+    <aside class="aud-note" style="margin-bottom:0"><p class="label">For non-profits</p><p>SOC 2 and ISO 27001 are voluntary frameworks that customers ask for, and nobody certifies you under the DPDP Act. Non-profit teams get the same technical controls from our <a class="link" href="/services/cybersecurity">cybersecurity work</a>: MFA, encrypted laptops and phones, and backups that have been restored. The page describes the DPDP Act 2023 and Rules 2025 as law, phased in, with core duties from about 13 May 2027. Check the current date, and ask a lawyer how they apply to your organisation, because we do not give legal advice.</p></aside>
+  </section>
 
   <section class="wrap sec" aria-labelledby="who-h">
     <div class="split">
@@ -628,7 +636,7 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
     </div>
   </section>
 
-  <section class="wrap" aria-labelledby="cta-h">
+  <section class="wrap" data-aud="co" aria-labelledby="cta-h">
     <div class="card final">
       <h2 class="h2" id="cta-h">Got a security questionnaire on your desk?</h2>
       <p class="lede">Send it to us. We reply within 24 hours and tell you which answers are true today and which controls to fix first.</p>
@@ -636,6 +644,16 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         <a class="btn btn-brand" href="/contact">Book a free readiness check
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-soft" href="/pricing">View pricing</a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap" data-aud="np" aria-labelledby="cta-np-h">
+    <div class="card final">
+      <h2 class="h2" id="cta-np-h">Got a security questionnaire to answer?</h2>
+      <p class="lede">Send it to us. We will say which answers are true today and which controls to fix first. We do not give legal advice.</p>
+      <div class="cta-row">
+        <a class="btn btn-brand" href="/contact">Contact us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-soft" href="/pricing">See pricing</a>
       </div>
     </div>
   </section>

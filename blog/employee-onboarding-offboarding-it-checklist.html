@@ -239,7 +239,8 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         <li aria-current="page">IT onboarding and offboarding checklist</li>
       </ol>
       <h1 class="display" id="post-h">IT onboarding and offboarding checklist for growing teams</h1>
-      <p class="lede">An IT onboarding and offboarding checklist lists every account, device and permission a new hire needs before day one, and every one a leaver must lose within hours of the last day. This one runs in five stages: before day one, day one, the first week, the last day and the week after. Each step names the system and the setting.</p>
+      <p class="lede" data-aud="co">An IT onboarding and offboarding checklist lists every account, device and permission a new hire needs before day one, and every one a leaver must lose within hours of the last day. This one runs in five stages: before day one, day one, the first week, the last day and the week after. Each step names the system and the setting.</p>
+      <p class="lede" data-aud="np">An IT onboarding and offboarding checklist for a non-profit lists every account, device and permission a new staff member or volunteer needs before day one, and every one a leaver must lose within hours of the last day. The five stages below work as written for a small team.</p>
       <div class="meta-row">
         <span class="pill">IT operations</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>By BSH Technologies</span>
@@ -253,9 +254,11 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
     <div class="article">
       <article class="card prose" aria-labelledby="post-h">
         <!-- @art -->
-        <figure class="art-card art-cover"><img src="/images/art/blog-employee-onboarding-offboarding-it-checklist-1400.webp" srcset="/images/art/blog-employee-onboarding-offboarding-it-checklist-700.webp 700w, /images/art/blog-employee-onboarding-offboarding-it-checklist-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A laptop, a key being handed over and a checklist with ticks" decoding="async"></figure>
+        <figure class="art-card art-cover"><img data-aud="np" src="/images/art/blog-employee-onboarding-offboarding-it-checklist-light-1400.webp" srcset="/images/art/blog-employee-onboarding-offboarding-it-checklist-light-700.webp 700w, /images/art/blog-employee-onboarding-offboarding-it-checklist-light-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A laptop, a key being handed over and a checklist with ticks" decoding="async"><img data-aud="co" src="/images/art/blog-employee-onboarding-offboarding-it-checklist-dark-1400.webp" srcset="/images/art/blog-employee-onboarding-offboarding-it-checklist-dark-700.webp 700w, /images/art/blog-employee-onboarding-offboarding-it-checklist-dark-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A laptop, a key being handed over and a checklist with ticks" decoding="async"></figure>
         <!-- /@art -->
-        <p>Most access problems start with a missing owner, not a missing tool. Nobody wrote down which apps a designer needs, so a new starter copies a colleague's access. Nobody owns the last-day list, so a leaver's GitHub seat, Figma licence and shared bank-portal password stay live until someone remembers. Customer security questionnaires ask about exactly this, and CERT-In's baseline for small companies asks for a formal offboarding checklist.</p>
+        <aside class="aud-note" data-aud="np"><p class="label">For non-profits</p><p>The five stages apply to a non-profit as written. Treat volunteers, interns and board members like the contractors in the list, with an end date set on day one, and run the same ticket for each. Pay particular attention to the shared logins, such as the bank portal, accounting software and donor database. Start with the last-day list, then see our <a href="/services/it-support">IT support</a> if you want it run for you.</p></aside>
+        <p data-aud="co">Most access problems start with a missing owner, not a missing tool. Nobody wrote down which apps a designer needs, so a new starter copies a colleague's access. Nobody owns the last-day list, so a leaver's GitHub seat, Figma licence and shared bank-portal password stay live until someone remembers. Customer security questionnaires ask about exactly this, and CERT-In's baseline for small companies asks for a formal offboarding checklist.</p>
+        <p data-aud="np">Most access problems start with a missing owner, not a missing tool. Nobody wrote down which accounts a new programme officer or volunteer needs, so a starter copies a colleague's access. Nobody owns the last-day list, so a leaver's donor-database login and the shared bank-portal password stay live until someone remembers. A written list with one owner fixes both.</p>
 
         <h2 id="assumptions">What does this checklist assume?</h2>
         <p>The steps assume you use Google Workspace or Microsoft 365 as your main login, company laptops, a password manager and a handful of SaaS tools. Where the two platforms differ, the step says so. Run one ticket per joiner and one per leaver, and treat freelancers and contractors the same way, with an end date set on day one.</p>
@@ -361,8 +364,10 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         </ul>
         <p>If you are preparing for an audit, our post on <a href="/blog/soc-2-readiness-for-small-software-companies-india">SOC 2 readiness for small software companies</a> covers the wider work.</p>
 
-        <h2 id="agencies">Why do agencies and software teams need extra care?</h2>
-        <p>Agencies keep clients' ad accounts, social pages and analytics outside the company's own logins, and freelancers often hold access that HR never sees. Step 8 of the last-day list is where most agency leaks happen, so give each client account at least two named admins. Our page on <a href="/industries/digital-marketing-agencies">IT for digital marketing agencies</a> goes further. Software teams add cloud consoles, CI variables and deploy keys, which is why step 7 asks for secrets to be rotated rather than only for the person to be removed.</p>
+        <h2 id="agencies" data-aud="co">Why do agencies and software teams need extra care?</h2>
+        <p data-aud="co">Agencies keep clients' ad accounts, social pages and analytics outside the company's own logins, and freelancers often hold access that HR never sees. Step 8 of the last-day list is where most agency leaks happen, so give each client account at least two named admins. Our page on <a href="/industries/digital-marketing-agencies">IT for digital marketing agencies</a> goes further. Software teams add cloud consoles, CI variables and deploy keys, which is why step 7 asks for secrets to be rotated rather than only for the person to be removed.</p>
+        <h2 id="volunteers" data-aud="np">Why do volunteers and shared devices need extra care?</h2>
+        <p data-aud="np">Volunteers, interns and board members often hold access that no one tracks, and a shared laptop keeps the last user's sessions. Treat each of them like a contractor, with an end date on the ticket from day one. On a shared device, sign out every account and clear saved passwords at the end of each shift. Step 9 of the last-day list covers shared logins: rotate the bank portal, accounting and donor-database passwords whenever someone with access leaves.</p>
 
         <h2 id="limits">What does this checklist not cover?</h2>
         <p>It is not legal advice. Final settlement, notice periods and what you may do with a leaver's personal data are questions for HR and your lawyer. It also does not replace the judgement of whoever approves access. A checklist makes sure the steps happen, and a manager still has to decide what a role needs.</p>
@@ -370,18 +375,33 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
       </article>
 
       <aside aria-label="Get help and keep reading">
-        <div class="card side-cta rise" data-once>
+        <div class="card side-cta rise" data-once data-aud="co">
           <h2 class="h4">Want this list run for you?</h2>
           <p>We handle joiners and leavers remotely and keep the ticket and evidence for each one.</p>
           <a class="btn btn-brand" href="/contact">Talk to us
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
-        <nav class="card related rise" style="--d:1" data-once aria-labelledby="rel-h">
+        <div class="card side-cta rise" data-aud="np" data-once>
+          <h2 class="h4">Staff and volunteers coming and going?</h2>
+          <p>We handle joiners and leavers remotely and keep the ticket for each one, so no old login stays live.</p>
+          <a class="btn btn-brand" href="/contact">Talk to BSH
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <nav class="card related rise" style="--d:1" data-once data-aud="co" aria-labelledby="rel-h">
           <h2 class="label" id="rel-h">Related posts</h2>
           <ul>
           <li><a href="/blog/managed-it-vs-amc-india"><small>Managed IT</small>Managed IT services vs AMC in India</a></li>
           <li><a href="/blog/soc-2-readiness-for-small-software-companies-india"><small>Compliance</small>SOC 2 readiness for small software companies in India</a></li>
           <li><a href="/blog/it-setup-for-digital-marketing-agencies"><small>Agencies</small>IT setup for digital marketing agencies</a></li>
+          </ul>
+          <a class="all-posts" href="/blog">All posts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </nav>
+        <nav class="card related rise" style="--d:1" data-once data-aud="np" aria-labelledby="rel-h-np">
+          <h2 class="label" id="rel-h-np">Related posts</h2>
+          <ul>
+            <li><a href="/blog/why-nonprofits-need-professional-it-support"><small>IT Support</small>Why nonprofits need professional IT support</a></li>
+            <li><a href="/blog/cybersecurity-best-practices-for-nonprofits"><small>Cybersecurity</small>Cybersecurity best practices for nonprofits</a></li>
+            <li><a href="/blog/remote-work-technology-setup"><small>Remote Work</small>Remote work technology setup for nonprofits</a></li>
           </ul>
           <a class="all-posts" href="/blog">All posts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </nav>

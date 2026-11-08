@@ -623,3 +623,9 @@ html[data-audience="co"] :is(.link,.prose a,.stat b,.rotate>span,.foot-card ul a
 .art-card img{width:100%;height:100%;object-fit:cover;object-position:20% 45%}
 .art-cover{aspect-ratio:16/8;border-radius:20px;margin:0 0 1.6em}
 @media(max-width:640px){.art-card{aspect-ratio:4/3}.art-cover{aspect-ratio:4/3}}
+
+/* ---- audience note: short, audience-specific framing at the top of shared pages ---- */
+.aud-note{background:var(--card-2);box-shadow:var(--sh-well);border-radius:var(--r-tile);padding:16px 20px;margin:0 0 1.6em}
+.aud-note .label{margin:0 0 6px}
+.aud-note p,.prose .aud-note p{margin:0;font-size:15px;line-height:1.6;color:var(--ink-2);max-width:none}
+.aud-note p+p{margin-top:8px}

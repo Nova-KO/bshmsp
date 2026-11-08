@@ -240,11 +240,16 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         </ol>
       </nav>
       <h1 class="display" id="hero-h">IT support for CA firms and law firms in India, planned around <span class="hl">deadlines</span>.</h1>
-      <p class="lede">IT support for CA firms and law firms in India means looking after the laptops, mailboxes, file storage and backups that hold client records, so partners stop doing it themselves. BSH Technologies runs that work remotely for a fixed monthly fee. We are not accountants or lawyers, and we do not file returns or give legal advice.</p>
-      <div class="cta-row">
+      <p class="lede" data-aud="co">IT support for CA firms and law firms in India means looking after the laptops, mailboxes, file storage and backups that hold client records, so partners stop doing it themselves. BSH Technologies runs that work remotely for a fixed monthly fee. We are not accountants or lawyers, and we do not file returns or give legal advice.</p>
+      <p class="lede" data-aud="np">This page is written for CA and law firms, so the GST, DSC token and ICAI items are specific to those firms. A non-profit that keeps finance and donor records can use the same habits: a shared password manager, organisation-owned folders for documents, and a same-day leaver checklist.</p>
+      <div class="cta-row" data-aud="co">
         <a class="btn btn-brand" href="/contact">Ask for a pre-season check
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-soft" href="#nas">NAS ransomware advisory</a>
+      </div>
+      <div class="cta-row" data-aud="np">
+        <a class="btn btn-brand" href="/contact">Talk to us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-soft" href="/services/disaster-recovery">Backup for non-profits</a>
       </div>
       <div class="meta-row">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>24/7 remote support</span>
@@ -292,6 +297,9 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
     <figure class="art-card"><img src="/images/art/ind-professional-services-1400.webp" srcset="/images/art/ind-professional-services-700.webp 700w, /images/art/ind-professional-services-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A briefcase, document folders and a locked filing cabinet, shown as clay-style 3D objects" loading="lazy" decoding="async"></figure>
   </section>
   <!-- /@art -->
+  <section class="wrap sec" data-aud="np" aria-label="For non-profits">
+    <aside class="aud-note" style="margin-bottom:0"><p class="label">For non-profits</p><p>If you run a non-profit with finance and donor records, three parts of this page apply. Keep passwords in a shared password manager by role, not a spreadsheet. Receive documents in organisation-owned folders, not on someone's personal WhatsApp. Close a leaver's accounts the same day. A drive plugged into the same network is not enough backup on its own, so see our <a class="link" href="/services/disaster-recovery">disaster recovery page</a> for non-profit finance data.</p></aside>
+  </section>
 
   <section class="wrap sec" aria-labelledby="changes-h">
     <div class="sec-head">
@@ -557,13 +565,23 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
     </div>
   </section>
 
-  <section class="wrap" aria-labelledby="cta-h">
+  <section class="wrap" data-aud="co" aria-labelledby="cta-h">
     <div class="card final">
       <h2 class="h2" id="cta-h">Ask for a pre-season check.</h2>
       <p class="lede">Tell us how many people work in the firm, where client files live today, and when your next busy week starts. We reply within 24 hours.</p>
       <div class="cta-row">
         <a class="btn btn-brand" href="/contact">Contact us
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-soft" href="/pricing">See pricing</a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap" data-aud="np" aria-labelledby="cta-np-h">
+    <div class="card final">
+      <h2 class="h2" id="cta-np-h">Tell us where your records live.</h2>
+      <p class="lede">Send us your headcount and where finance and donor files are kept today. We will say what to back up first.</p>
+      <div class="cta-row">
+        <a class="btn btn-brand" href="/contact">Contact us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-soft" href="/pricing">See pricing</a>
       </div>
     </div>

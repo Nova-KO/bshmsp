@@ -137,21 +137,32 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
   <section class="wrap lost" aria-labelledby="lost-h">
     <div class="rise" data-once>
       <h1 class="display" id="lost-h">This page has gone offline.</h1>
-      <p class="lede">The link may be old or mistyped. Everything else is still up and monitored. Try one of these, or tell us what you were looking for.</p>
-      <div class="cta-row">
+      <p data-aud="np" class="lede">The link may be old or mistyped. Everything else is still up and monitored. Try one of these, or tell us what you were looking for.</p>
+      <p class="lede" data-aud="co">The link may be old or mistyped. Everything else is still up and monitored. Try one of these, or <a class="link" href="/contact">tell us what you were looking for</a>.</p>
+      <div data-aud="np" class="cta-row">
         <a class="btn btn-brand" href="/">Back to home</a>
         <a class="btn btn-soft" href="/contact">Contact support</a>
+      </div>
+      <div class="cta-row" data-aud="co">
+        <a class="btn btn-brand" href="/">Back to home</a>
+        <a class="btn btn-soft" href="/business">Business IT overview</a>
       </div>
     </div>
 
     <nav class="card rise" style="--d:2" data-once aria-labelledby="route-h">
       <p class="cap" id="route-h">Popular pages</p>
       <p class="code" style="margin-bottom:16px">Requested: <span id="lost-path" class="scramble" data-scramble>/</span></p>
-      <div class="route">
+      <div class="route" data-aud="np">
         <a href="/services/it-support"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span><span>IT Support<small>24/7 remote help desk</small></span></a>
         <a href="/services/cybersecurity"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg></span><span>Cybersecurity<small>Protect data and accounts</small></span></a>
         <a href="/pricing"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/></svg></span><span>Pricing<small>Non-profit rates</small></span></a>
         <a href="/blog"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/></svg></span><span>Blog<small>IT guides for non-profits</small></span></a>
+      </div>
+      <div class="route" data-aud="co">
+        <a href="/business"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>Business IT<small>Overview for growing companies</small></span></a>
+        <a href="/services/it-support"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span><span>IT Support<small>24/7 remote help desk</small></span></a>
+        <a href="/services/compliance-readiness"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 7-7M5 4h9l5 5v11H5z"/></svg></span><span>Compliance readiness<small>SOC 2, ISO 27001, DPDP Act</small></span></a>
+        <a href="/blog"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/></svg></span><span>Blog<small>IT guides and checklists</small></span></a>
       </div>
     </nav>
   </section>

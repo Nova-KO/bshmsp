@@ -269,10 +269,15 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         </ol>
       </nav>
       <h1 class="display" id="hero-h">Managed IT services for companies in India, <span style="white-space:nowrap"><span class="hl fill">without the IT hire</span>.</span></h1>
-      <p class="lede">Managed IT services for companies in India means an outside team runs your laptops, logins, email, backups and cloud settings every month, so nobody on your staff does it on the side. BSH Technologies does this remotely for software companies, agencies, startups and professional firms, working inside the tools you already pay for.</p>
-      <div class="cta-row">
+      <p class="lede" data-aud="co">Managed IT services for companies in India means an outside team runs your laptops, logins, email, backups and cloud settings every month, so nobody on your staff does it on the side. BSH Technologies does this remotely for software companies, agencies, startups and professional firms, working inside the tools you already pay for.</p>
+      <p class="lede" data-aud="np">Managed IT for a non-profit is the same monthly work this page describes: an outside team runs your laptops, logins, email and backups, so no staff member does it on the side. The parts about company customers, questionnaires and audits are written for companies.</p>
+      <div class="cta-row" data-aud="co">
         <a class="btn btn-brand" href="/contact">Book a free IT review <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-soft" href="/pricing">How pricing works</a>
+      </div>
+      <div class="cta-row" data-aud="np">
+        <a class="btn btn-brand" href="/contact">Talk to us about your team <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-soft" href="/services/it-support">How IT support works</a>
       </div>
       <div class="meta-row">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>24/7 remote support</span>
@@ -301,6 +306,9 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
     <figure class="art-card"><img src="/images/art/business-1400.webp" srcset="/images/art/business-700.webp 700w, /images/art/business-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A ring of connected tiles showing a laptop, a cloud, a shield, a key and a server, shown as clay-style 3D objects" loading="lazy" decoding="async"></figure>
   </section>
   <!-- /@art -->
+  <section class="wrap sec" data-aud="np" aria-label="For non-profits">
+    <aside class="aud-note" style="margin-bottom:0"><p class="label">For non-profits</p><p>This page is written for companies in India. If you run a non-profit, the monthly work is the same: laptops, accounts, email and backups kept running remotely, with a help desk behind them. Skip the sections on company contracts and audits. Our <a class="link" href="/services/it-support">IT support page for non-profits</a> is the better starting point, and registered non-profits get special pricing.</p></aside>
+  </section>
 
   <section class="wrap sec" aria-labelledby="take-h">
     <div class="sec-head rise" data-once>
@@ -490,13 +498,23 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
     </div>
   </section>
 
-  <section class="wrap" aria-labelledby="cta-h">
+  <section class="wrap" data-aud="co" aria-labelledby="cta-h">
     <div class="card final rise" data-once>
       <h2 class="h2" id="cta-h">Tell us what you run. We will say what to fix first.</h2>
       <p class="lede">A free IT review gives you a written list of gaps, ranked by what a customer or auditor would ask about first. We reply within 24 hours.</p>
       <div class="cta-row">
         <a class="btn btn-brand" href="/contact">Book a free IT review <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-soft" href="/pricing">How pricing works</a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap" data-aud="np" aria-labelledby="cta-np-h">
+    <div class="card final">
+      <h2 class="h2" id="cta-np-h">Tell us about your team.</h2>
+      <p class="lede">Send us your headcount and the tools you use. Plans run month-to-month with no setup fees, and registered non-profits get special pricing.</p>
+      <div class="cta-row">
+        <a class="btn btn-brand" href="/contact">Contact us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-soft" href="/pricing">See pricing</a>
       </div>
     </div>
   </section>

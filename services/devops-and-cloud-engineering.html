@@ -242,11 +242,16 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         </ol>
       </nav>
       <h1 class="display" id="hero-h">DevOps and cloud engineering services in India, <span class="hl fill">run for you</span></h1>
-      <p class="lede">We run the infrastructure behind your product: CI/CD pipelines, Terraform, cloud accounts, secrets, monitoring and backups on AWS, Azure and Google Cloud. Your engineers keep writing the product. We are an IT provider, not a development shop, so we do not build or maintain your product code.</p>
-      <div class="cta-row">
+      <p class="lede" data-aud="co">We run the infrastructure behind your product: CI/CD pipelines, Terraform, cloud accounts, secrets, monitoring and backups on AWS, Azure and Google Cloud. Your engineers keep writing the product. We are an IT provider, not a development shop, so we do not build or maintain your product code.</p>
+      <p class="lede" data-aud="np">This page is for teams that run their own product on AWS, Azure or Google Cloud, so most of it will not apply to a non-profit. The cloud-permissions and backup points do apply wherever you hold cloud accounts.</p>
+      <div class="cta-row" data-aud="co">
         <a class="btn btn-brand" href="/contact">Book a free infrastructure review
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-soft" href="#first-two-weeks">See the first two weeks</a>
+      </div>
+      <div class="cta-row" data-aud="np">
+        <a class="btn btn-brand" href="/contact">Talk to us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-soft" href="/services/cloud-services">Cloud services for non-profits</a>
       </div>
       <div class="meta-row">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>Terraform and pipelines in your repositories</span>
@@ -293,6 +298,9 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
     <figure class="art-card"><img data-aud="np" src="/images/art/svc-devops-and-cloud-engineering-light-1400.webp" srcset="/images/art/svc-devops-and-cloud-engineering-light-700.webp 700w, /images/art/svc-devops-and-cloud-engineering-light-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="Cubes moving along a pipeline into a cloud beside container boxes, shown as clay-style 3D objects" loading="lazy" decoding="async"><img data-aud="co" src="/images/art/svc-devops-and-cloud-engineering-dark-1400.webp" srcset="/images/art/svc-devops-and-cloud-engineering-dark-700.webp 700w, /images/art/svc-devops-and-cloud-engineering-dark-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="Cubes moving along a pipeline into a cloud beside container boxes, shown as clay-style 3D objects" loading="lazy" decoding="async"></figure>
   </section>
   <!-- /@art -->
+  <section class="wrap sec" data-aud="np" aria-label="For non-profits">
+    <aside class="aud-note" style="margin-bottom:0"><p class="label">For non-profits</p><p>DevOps work is for teams that run a product on AWS, Azure or Google Cloud. If your non-profit does not, most of this page does not apply. Where it overlaps: no shared admin accounts, named and logged access that you can remove, and backups with a scheduled restore test. For Google Workspace or Microsoft 365 set-up, see our <a class="link" href="/services/cloud-services">cloud services page</a>.</p></aside>
+  </section>
 
   <section class="wrap sec" aria-labelledby="areas-h">
     <div class="split">
@@ -496,7 +504,7 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
     </div>
   </section>
 
-  <section class="wrap" aria-labelledby="cta-h">
+  <section class="wrap" data-aud="co" aria-labelledby="cta-h">
     <div class="card final">
       <h2 class="h2" id="cta-h">Want a second pair of eyes on your infrastructure?</h2>
       <p class="lede">Tell us what you run and where it runs. We reply within 24 hours with questions or a proposed scope.</p>
@@ -504,6 +512,16 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         <a class="btn btn-brand" href="/contact">Book a free infrastructure review
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-soft" href="/pricing">View pricing</a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap" data-aud="np" aria-labelledby="cta-np-h">
+    <div class="card final">
+      <h2 class="h2" id="cta-np-h">Not sure what your team runs?</h2>
+      <p class="lede">Tell us which cloud accounts and tools you use. We will say whether this work applies to you or whether the help desk is the better fit.</p>
+      <div class="cta-row">
+        <a class="btn btn-brand" href="/contact">Contact us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-soft" href="/services/it-support">See IT support</a>
       </div>
     </div>
   </section>

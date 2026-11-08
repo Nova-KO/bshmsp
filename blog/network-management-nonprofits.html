@@ -229,7 +229,8 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         <li aria-current="page">Network management for nonprofits: a practical guide</li>
       </ol>
       <h1 class="display" id="post-h">Network management for nonprofits: a practical guide</h1>
-      <p class="lede">Network management for nonprofits is the routine upkeep of your router, firewall, Wi-Fi and internet connection: updates, access control, monitoring and a one-page record of how it is set up. Most small offices need a guest network, a backup connection and a monthly check, not enterprise equipment.</p>
+      <p class="lede" data-aud="np">Network management for nonprofits is the routine upkeep of your router, firewall, Wi-Fi and internet connection: updates, access control, monitoring and a one-page record of how it is set up. Most small offices need a guest network, a backup connection and a monthly check, not enterprise equipment.</p>
+      <p class="lede" data-aud="co">Network management for a company is the same routine upkeep: an updated firewall and access points, staff and guest Wi-Fi, a backup internet link and a one-page record of the setup. A small office or studio needs those four things and a monthly check, not enterprise equipment.</p>
       <div class="meta-row">
         <span class="pill">Network Management</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>7 min read</span>
@@ -242,8 +243,9 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
     <div class="article">
       <article class="card prose" aria-labelledby="post-h">
         <!-- @art -->
-        <figure class="art-card art-cover"><img src="/images/art/blog-network-management-nonprofits-1400.webp" srcset="/images/art/blog-network-management-nonprofits-700.webp 700w, /images/art/blog-network-management-nonprofits-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A wifi router with separate guest and staff network signals" decoding="async"></figure>
+        <figure class="art-card art-cover"><img data-aud="np" src="/images/art/blog-network-management-nonprofits-light-1400.webp" srcset="/images/art/blog-network-management-nonprofits-light-700.webp 700w, /images/art/blog-network-management-nonprofits-light-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A wifi router with separate guest and staff network signals" decoding="async"><img data-aud="co" src="/images/art/blog-network-management-nonprofits-dark-1400.webp" srcset="/images/art/blog-network-management-nonprofits-dark-700.webp 700w, /images/art/blog-network-management-nonprofits-dark-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A wifi router with separate guest and staff network signals" decoding="async"></figure>
         <!-- /@art -->
+        <aside class="aud-note" data-aud="co"><p class="label">For companies</p><p>The staff and guest split, firmware updates, backup connection and maintenance calendar apply to an office or studio as written. Read "volunteers' personal phones" as visitors, contractors and personal devices, and keep them on the guest network. If an internal server or tool remains, reach it through a VPN with multi-factor authentication. Start with the one-page network notes and the router logins in a password manager, then see our <a href="/services/network-management">network management service</a>.</p></aside>
         <p>Network management for nonprofits is mostly routine upkeep: keeping the router and firewall updated, the Wi-Fi sorted into staff and guest networks, the internet connection working and one page of notes that says how it is all set up. This guide is for offices of 5 to 50 people and for the field offices that sit behind a basic ISP router.</p>
         <h2 id="what">What does network management involve in a small nonprofit?</h2>
         <p>It covers four jobs. Monitoring: knowing when the internet or a device goes down before staff tell you. Updating: installing firmware on the router, firewall and access points. Access control: deciding who and what may connect. Documentation: writing down the settings so the next person can fix them. Capacity planning matters less than people expect. A small office usually outgrows its Wi-Fi coverage long before it outgrows its bandwidth.</p>
@@ -305,18 +307,33 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
       </article>
 
       <aside aria-label="Get help and keep reading">
-        <div class="card side-cta rise" data-once>
+        <div class="card side-cta rise" data-once data-aud="np">
           <h2 class="h4">Network slowing your team down?</h2>
           <p>We review office networks remotely and tell you what to fix first.</p>
           <a class="btn btn-brand" href="/contact">Contact us
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
-        <nav class="card related rise" style="--d:1" data-once aria-labelledby="rel-h">
+        <div class="card side-cta rise" data-once data-aud="co">
+          <h2 class="h4">Office or studio network holding the team back?</h2>
+          <p>We review company networks remotely and list what to fix first.</p>
+          <a class="btn btn-brand" href="/contact">Contact us
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <nav class="card related rise" style="--d:1" data-once data-aud="np" aria-labelledby="rel-h">
           <h2 class="label" id="rel-h">Related posts</h2>
           <ul>
           <li><a href="/blog/remote-work-technology-setup"><small>Remote Work</small>Remote work technology setup for nonprofits</a></li>
           <li><a href="/blog/cybersecurity-best-practices-for-nonprofits"><small>Cybersecurity</small>Cybersecurity best practices for nonprofits</a></li>
           <li><a href="/blog/why-nonprofits-need-professional-it-support"><small>IT Support</small>Why nonprofits need professional IT support</a></li>
+          </ul>
+          <a class="all-posts" href="/blog">All posts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </nav>
+        <nav class="card related rise" style="--d:1" data-once data-aud="co" aria-labelledby="rel-h-co">
+          <h2 class="label" id="rel-h-co">Related posts</h2>
+          <ul>
+          <li><a href="/blog/employee-onboarding-offboarding-it-checklist"><small>IT operations</small>IT onboarding and offboarding checklist for growing teams</a></li>
+          <li><a href="/blog/managed-it-vs-amc-india"><small>Managed IT</small>Managed IT services vs AMC India: what each one covers</a></li>
+          <li><a href="/blog/it-setup-for-digital-marketing-agencies"><small>Agencies</small>IT setup for a digital marketing agency: ten steps to run this week</a></li>
           </ul>
           <a class="all-posts" href="/blog">All posts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </nav>

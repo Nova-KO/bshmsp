@@ -242,20 +242,28 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
 <!-- /@header -->
 
 <main id="main">
-  <section class="wrap hero" aria-labelledby="hero-h">
+  <section class="wrap hero">
     <div class="rise" data-once>
       <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li aria-current="page">Use cases: Management teams</li></ol></nav>
-      <h1 class="display" id="hero-h">IT your <span class="hl fill">leadership</span> team never has to chase.</h1>
-      <p class="lede">For directors and management teams at non-profits: we keep devices, accounts, data and networks secure and running, so leadership time goes to the mission, not to IT problems.</p>
-      <div class="cta-row">
+      <div data-aud-slot></div>
+      <h1 class="display" data-aud="np">IT your <span class="hl fill">leadership</span> team never has to chase.</h1>
+      <h1 class="display" data-aud="co">IT your <span class="hl fill">leadership</span> team never has to chase, and no IT hire to make.</h1>
+      <p class="lede" data-aud="np">For directors and management teams at non-profits: we keep devices, accounts, data and networks secure and running, so leadership time goes to the mission, not to IT problems.</p>
+      <p class="lede" data-aud="co">For founders, COOs and operations leads at software companies, agencies and growing firms in India: we keep laptops, logins, backups and cloud settings secure and running, so leadership time goes to the business, not to IT problems.</p>
+      <div data-aud="np" class="cta-row">
         <a class="btn btn-brand" href="/contact">Get a quote
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-soft" href="/pricing">View pricing</a>
       </div>
+      <div class="cta-row" data-aud="co">
+        <a class="btn btn-brand" href="/contact">Talk to us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-soft" href="/business">Business IT overview</a>
+      </div>
       <div class="meta-row">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>24/7 remote support</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg>Secure solutions</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg>Non-profit rates</span>
+        <span data-aud="np"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg>Non-profit rates</span>
+        <span data-aud="co"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg>Fixed monthly fee</span>
       </div>
     </div>
 
@@ -277,7 +285,7 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
           </div>
           <div class="dev">
             <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span>
-            <span><span class="nm">Donor database backup</span><span class="st">Last copy verified</span></span>
+            <span><span class="nm"><span data-aud="np">Donor database backup</span><span data-aud="co">Client data backup</span></span><span class="st">Last copy verified</span></span>
             <span class="dot" role="img" aria-label="Online"></span>
           </div>
           <div class="dev">
@@ -294,13 +302,20 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
       <div>
         <h2 class="h2" id="svc-h">What we take off your plate.</h2>
       </div>
-      <p class="lede">One partner for security, support, cloud and recovery, with dedicated rates for registered non-profits.</p>
+      <p class="lede" data-aud="np">One partner for security, support, cloud and recovery, with dedicated rates for registered non-profits.</p>
+      <p class="lede" data-aud="co">One partner for security, support, cloud and recovery, for a fixed monthly fee and no IT hire.</p>
     </div>
     <div class="grid-3">
-      <a class="card svc rise" data-once href="/services/cybersecurity">
+      <a data-aud="np" class="card svc rise" data-once href="/services/cybersecurity">
         <span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg></span>
         <p>MFA, endpoint protection, phishing defence and encrypted devices across the organisation.</p>
         <h3 class="h4">Protect donor and beneficiary data</h3>
+        <span class="go">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="card svc rise" data-aud="co" data-once href="/services/cybersecurity">
+        <span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg></span>
+        <p>MFA, endpoint protection, phishing defence and encrypted devices across the company.</p>
+        <h3 class="h4">Protect client and company data</h3>
         <span class="go">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <a class="card svc rise" style="--d:1" data-once href="/services/it-support">
@@ -327,10 +342,16 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         <h3 class="h4">Microsoft 365 &amp; cloud</h3>
         <span class="go">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="card svc rise" style="--d:2" data-once href="/pricing">
+      <a class="card svc rise" data-aud="np" style="--d:2" data-once href="/pricing">
         <span class="chip-sq orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg></span>
         <p>Registered non-profits get dedicated rates on every service we offer.</p>
         <h3 class="h4">Non-profit rates</h3>
+        <span class="go">See pricing <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="card svc rise" data-aud="co" style="--d:2" data-once href="/pricing">
+        <span class="chip-sq orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg></span>
+        <p>A fixed monthly fee based on your team size and support needs, with no setup fees.</p>
+        <h3 class="h4">Fixed monthly fee</h3>
         <span class="go">See pricing <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
     </div>
@@ -357,9 +378,11 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         <p class="lede" style="margin-top:14px">Something else on your mind? Email <a class="link" href="mailto:info@bshtechnologies.in">info@bshtechnologies.in</a> or call <a class="link" href="tel:+917356992173">+91 73569 92173</a>.</p>
       </div>
       <div class="faq rise" style="--d:1" data-once>
-        <div class="faq-item"><h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-q1">Who is this for?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button></h3><div class="faq-a" id="faq-1" role="region" aria-labelledby="faq-q1"><div><p>Directors, executive teams and operations leads at non-profits who want IT handled by a dependable partner instead of managing it themselves.</p></div></div></div>
+        <div data-aud="np" class="faq-item"><h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-q1">Who is this for?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button></h3><div class="faq-a" id="faq-1" role="region" aria-labelledby="faq-q1"><div><p>Directors, executive teams and operations leads at non-profits who want IT handled by a dependable partner instead of managing it themselves.</p></div></div></div>
+        <div class="faq-item" data-aud="co"><h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-c1" id="faq-qc1">Who is this for?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button></h3><div class="faq-a" id="faq-c1" role="region" aria-labelledby="faq-qc1"><div><p>Founders, COOs and operations leads at software companies, agencies and growing firms who want IT run by a dependable partner instead of on the side.</p></div></div></div>
         <div class="faq-item"><h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-q2">Do we need an in-house IT person?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button></h3><div class="faq-a" id="faq-2" role="region" aria-labelledby="faq-q2"><div><p>No. BSH Technologies acts as your IT team: 24/7 remote support for staff, proactive monitoring, cybersecurity, Microsoft 365 and cloud management.</p></div></div></div>
-        <div class="faq-item"><h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-q3">Do you offer non-profit pricing?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button></h3><div class="faq-a" id="faq-3" role="region" aria-labelledby="faq-q3"><div><p>Yes. Registered non-profits get dedicated rates on every service. Tell us about your team and we'll reply with a plan and a quote, with no obligation.</p></div></div></div>
+        <div data-aud="np" class="faq-item"><h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-q3">Do you offer non-profit pricing?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button></h3><div class="faq-a" id="faq-3" role="region" aria-labelledby="faq-q3"><div><p>Yes. Registered non-profits get dedicated rates on every service. Tell us about your team and we'll reply with a plan and a quote, with no obligation.</p></div></div></div>
+        <div class="faq-item" data-aud="co"><h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-c3" id="faq-qc3">How is it priced?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button></h3><div class="faq-a" id="faq-c3" role="region" aria-labelledby="faq-qc3"><div><p>A fixed monthly fee based on your team size and the support you need, with no setup fees and month-to-month terms. Tell us about your team and we'll reply with a plan and a quote, with no obligation.</p></div></div></div>
       </div>
     </div>
   </section>
@@ -370,7 +393,7 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         <h2 class="h2" id="rel-h">IT that fits every team.</h2>
       </div>
     </div>
-    <div class="grid-3">
+    <div class="grid-3" data-aud="np">
       <a class="card svc rise" data-once href="/industries/startups-and-smes">
         <p>Microsoft 365, devices and security set up right from day one.</p>
         <h3 class="h4">Startups and SMEs</h3>
@@ -387,16 +410,38 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         <span class="go">See use case <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
     </div>
+    <div class="grid-3" data-aud="co">
+      <a class="card svc rise" data-once href="/industries/software-companies" data-aud="co">
+        <p>Laptops, logins, cloud permissions and the security evidence enterprise customers ask for.</p>
+        <h3 class="h4">Software companies</h3>
+        <span class="go">See use case <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="card svc rise" style="--d:1" data-once href="/industries/digital-marketing-agencies" data-aud="co">
+        <p>One login per person on every ad account, Macs enrolled on day one, client files backed up.</p>
+        <h3 class="h4">Digital marketing agencies</h3>
+        <span class="go">See use case <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="card svc rise" style="--d:2" data-once href="/industries/startups-and-smes" data-aud="co">
+        <p>An IT department without the hire: accounts, laptops, backups and security for a fixed monthly fee.</p>
+        <h3 class="h4">Startups and SMEs</h3>
+        <span class="go">See use case <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
   </section>
 
   <section class="wrap" aria-labelledby="cta-h">
     <div class="card final rise" data-once>
       <h2 class="h2" id="cta-h">Ready to hand IT to a partner you can trust?</h2>
-      <p class="lede">Tell us how your organisation runs today. We'll reply with a plan and a quote, with no jargon and no obligation.</p>
-      <div class="cta-row">
+      <p class="lede" data-aud="np">Tell us how your organisation runs today. We'll reply with a plan and a quote, with no jargon and no obligation.</p>
+      <p class="lede" data-aud="co">Tell us how your company runs today: team size, laptops and the tools you already pay for. We'll reply with a plan and a quote, with no jargon and no obligation.</p>
+      <div data-aud="np" class="cta-row">
         <a class="btn btn-brand" href="/contact">Get a quote
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-soft" href="/pricing">View pricing</a>
+      </div>
+      <div class="cta-row" data-aud="co">
+        <a class="btn btn-brand" href="/contact">Get a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-soft" href="/business">See business IT</a>
       </div>
     </div>
   </section>

@@ -236,7 +236,8 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         <li aria-current="page">Managed IT services vs AMC in India</li>
       </ol>
       <h1 class="display" id="post-h">Managed IT services vs AMC India: what each one covers</h1>
-      <p class="lede">An AMC (annual maintenance contract) pays a vendor to repair your computers, priced per device. Managed IT services run your accounts, devices, backups and onboarding, priced per person. They solve different problems. A few desktops and no cloud accounts suit an AMC. A team on Google Workspace or Microsoft 365 usually needs managed IT.</p>
+      <p class="lede" data-aud="co">An AMC (annual maintenance contract) pays a vendor to repair your computers, priced per device. Managed IT services run your accounts, devices, backups and onboarding, priced per person. They solve different problems. A few desktops and no cloud accounts suit an AMC. A team on Google Workspace or Microsoft 365 usually needs managed IT.</p>
+      <p class="lede" data-aud="np">The same split applies to a non-profit. An AMC (annual maintenance contract) pays a vendor to repair your computers, priced per device. Managed IT services run your accounts, devices, backups and onboarding, priced per person. A few desktops and no cloud accounts suit an AMC. A team keeping donor or beneficiary records in Google Workspace or Microsoft 365 usually needs managed IT.</p>
       <div class="meta-row">
         <span class="pill">Managed IT</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>By BSH Technologies</span>
@@ -250,8 +251,9 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
     <div class="article">
       <article class="card prose" aria-labelledby="post-h">
         <!-- @art -->
-        <figure class="art-card art-cover"><img src="/images/art/blog-managed-it-vs-amc-india-1400.webp" srcset="/images/art/blog-managed-it-vs-amc-india-700.webp 700w, /images/art/blog-managed-it-vs-amc-india-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A balance scale with a wrench on one side and a monthly calendar tile on the other" decoding="async"></figure>
+        <figure class="art-card art-cover"><img data-aud="np" src="/images/art/blog-managed-it-vs-amc-india-light-1400.webp" srcset="/images/art/blog-managed-it-vs-amc-india-light-700.webp 700w, /images/art/blog-managed-it-vs-amc-india-light-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A balance scale with a wrench on one side and a monthly calendar tile on the other" decoding="async"><img data-aud="co" src="/images/art/blog-managed-it-vs-amc-india-dark-1400.webp" srcset="/images/art/blog-managed-it-vs-amc-india-dark-700.webp 700w, /images/art/blog-managed-it-vs-amc-india-dark-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A balance scale with a wrench on one side and a monthly calendar tile on the other" decoding="async"></figure>
         <!-- /@art -->
+        <aside class="aud-note" data-aud="np"><p class="label">For non-profits</p><p>The comparison applies to a non-profit as written. A small NGO with a few shared desktops and no cloud accounts can stay on an AMC. Managed IT earns its fee where staff and volunteers use Google Workspace or Microsoft 365 and people join and leave often. The prices quoted are vendor-published ranges for companies, not non-profit rates: our own terms are on the <a href="/pricing">pricing page</a>, and registered non-profit organisations get special pricing.</p></aside>
         <p>Search for "managed IT services vs AMC India" and most results are vendor pages that sell one of the two. This post compares the four ways a small Indian company usually handles IT: an AMC, managed IT, compliance software and a full-time hire. It says what each one leaves uncovered, and it says when the cheapest option is the right one. We sell managed IT, so read it with that in mind. We have tried to give the AMC its due.</p>
 
         <h2 id="amc">What does an AMC cover?</h2>
@@ -327,7 +329,7 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
           <li>A customer, bank or investor sent a security questionnaire and nobody could answer it with evidence.</li>
           <li>The person who "knew everything" about IT is busy with their real job or has left.</li>
         </ul>
-        <p>The AMC renewal date is a good moment to check. Many companies keep the AMC for hardware and add managed IT for the rest, because the two overlap very little. We describe how that works for <a href="/industries/startups-and-smes">startups and SMEs</a> and for <a href="/business">growing companies in general</a>, and our <a href="/services/it-support">IT support</a> page lists what the day-to-day help covers.</p>
+        <p>The AMC renewal date is a good moment to check. Many companies keep the AMC for hardware and add managed IT for the rest, because the two overlap very little. <span data-aud="co">We describe how that works for <a href="/industries/startups-and-smes">startups and SMEs</a> and for <a href="/business">growing companies in general</a>, and our <a href="/services/it-support">IT support</a> page lists what the day-to-day help covers.</span><span data-aud="np">Our <a href="/services/it-support">IT support</a> page lists what the day-to-day help covers, and the <a href="/pricing">pricing page</a> has our non-profit terms.</span></p>
 
         <h2 id="gap">Why does the gap matter for compliance?</h2>
         <p>Three Indian sources put dates on it, and all three are mostly about accounts, devices and backups rather than hardware.</p>
@@ -354,18 +356,33 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
       </article>
 
       <aside aria-label="Get help and keep reading">
-        <div class="card side-cta rise" data-once>
+        <div class="card side-cta rise" data-once data-aud="co">
           <h2 class="h4">Not sure which one you need?</h2>
           <p>Tell us how many people you have and which tools they use. We will say what an AMC would cover and what it would not.</p>
           <a class="btn btn-brand" href="/contact">Talk to us
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
-        <nav class="card related rise" style="--d:1" data-once aria-labelledby="rel-h">
+        <div class="card side-cta rise" data-aud="np" data-once>
+          <h2 class="h4">Not sure which one your team needs?</h2>
+          <p>Tell us how many people you support and which tools they use. We will say what an AMC would cover and what it would not.</p>
+          <a class="btn btn-brand" href="/contact">Talk to BSH
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <nav class="card related rise" style="--d:1" data-once data-aud="co" aria-labelledby="rel-h">
           <h2 class="label" id="rel-h">Related posts</h2>
           <ul>
           <li><a href="/blog/employee-onboarding-offboarding-it-checklist"><small>Onboarding</small>IT onboarding and offboarding checklist</a></li>
           <li><a href="/blog/soc-2-readiness-for-small-software-companies-india"><small>Compliance</small>SOC 2 readiness for small software companies in India</a></li>
           <li><a href="/blog/dpdp-act-checklist-for-small-businesses"><small>Compliance</small>DPDP Act checklist for small businesses</a></li>
+          </ul>
+          <a class="all-posts" href="/blog">All posts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </nav>
+        <nav class="card related rise" style="--d:1" data-once data-aud="np" aria-labelledby="rel-h-np">
+          <h2 class="label" id="rel-h-np">Related posts</h2>
+          <ul>
+            <li><a href="/blog/why-nonprofits-need-professional-it-support"><small>IT Support</small>Why nonprofits need professional IT support</a></li>
+            <li><a href="/blog/data-backup-strategies-nonprofits"><small>Data Protection</small>Data backup strategies for nonprofits</a></li>
+            <li><a href="/blog/remote-work-technology-setup"><small>Remote Work</small>Remote work technology setup for nonprofits</a></li>
           </ul>
           <a class="all-posts" href="/blog">All posts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </nav>

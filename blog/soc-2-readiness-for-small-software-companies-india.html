@@ -244,7 +244,8 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         <li aria-current="page">SOC 2 compliance in India: what a 20-person team sets up</li>
       </ol>
       <h1 class="display" id="post-h">SOC 2 compliance in India: what a 20-person engineering team sets up</h1>
-      <p class="lede">SOC 2 compliance in India is voluntary: no Indian law requires it. It is a report a licensed CPA firm writes about your controls, and mostly US customers ask software vendors for it. A 20-person team gets ready by setting up eight technical controls and keeping the evidence. An independent auditor then issues the report.</p>
+      <p class="lede" data-aud="co">SOC 2 compliance in India is voluntary: no Indian law requires it. It is a report a licensed CPA firm writes about your controls, and mostly US customers ask software vendors for it. A 20-person team gets ready by setting up eight technical controls and keeping the evidence. An independent auditor then issues the report.</p>
+      <p class="lede" data-aud="np">SOC 2 is voluntary in India and mostly something US customers ask software vendors for, so most non-profits will not need a report. The eight technical controls behind it, from encrypted laptops and MFA to backups with restore tests, are still a sound baseline, and the DPDP Rules ask for several of them.</p>
       <div class="meta-row">
         <span class="pill">Compliance</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>By BSH Technologies</span>
@@ -258,9 +259,11 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
     <div class="article">
       <article class="card prose" aria-labelledby="post-h">
         <!-- @art -->
-        <figure class="art-card art-cover"><img src="/images/art/blog-soc-2-readiness-for-small-software-companies-india-1400.webp" srcset="/images/art/blog-soc-2-readiness-for-small-software-companies-india-700.webp 700w, /images/art/blog-soc-2-readiness-for-small-software-companies-india-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A laptop, shield, evidence folders and a clipboard of ticks" decoding="async"></figure>
+        <figure class="art-card art-cover"><img data-aud="np" src="/images/art/blog-soc-2-readiness-for-small-software-companies-india-light-1400.webp" srcset="/images/art/blog-soc-2-readiness-for-small-software-companies-india-light-700.webp 700w, /images/art/blog-soc-2-readiness-for-small-software-companies-india-light-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A laptop, shield, evidence folders and a clipboard of ticks" decoding="async"><img data-aud="co" src="/images/art/blog-soc-2-readiness-for-small-software-companies-india-dark-1400.webp" srcset="/images/art/blog-soc-2-readiness-for-small-software-companies-india-dark-700.webp 700w, /images/art/blog-soc-2-readiness-for-small-software-companies-india-dark-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A laptop, shield, evidence folders and a clipboard of ticks" decoding="async"></figure>
         <!-- /@art -->
-        <p>This guide is for engineering-led teams of roughly 10 to 50 people who have just received their first security questionnaire, or an email from a customer asking for a SOC 2 report. It separates what Indian law requires from what customers ask for, maps one set of controls to both, and says which parts only an outside auditor can do.</p>
+        <aside class="aud-note" data-aud="np"><p class="label">For non-profits</p><p>Read this post as a map of controls, not a plan for a report. The DPDP column applies to a non-profit as written, because the Act has no charitable exemption. Whether the CERT-In Directions cover trusts and societies is unclear, so ask your lawyer before you rely on that column. The same controls help if a funder asks how you protect donor and beneficiary data. Start with encrypted laptops, MFA and one restore test, then see our <a href="/services/cybersecurity">cybersecurity service</a>.</p></aside>
+        <p data-aud="co">This guide is for engineering-led teams of roughly 10 to 50 people who have just received their first security questionnaire, or an email from a customer asking for a SOC 2 report. It separates what Indian law requires from what customers ask for, maps one set of controls to both, and says which parts only an outside auditor can do.</p>
+        <p data-aud="np">This guide is for the person who looks after IT in a non-profit and has been asked about SOC 2, or about security controls in general. It separates what Indian law requires from what is voluntary, maps one set of controls to both, and says which parts only an outside auditor can do.</p>
         <div class="note" role="note">One note up front. BSH Technologies is not an auditor, a CPA firm or a certification body. We set up the technical controls and keep the evidence. We cannot issue a report or a certificate, and nobody honest can promise you will pass.</div>
 
         <h2 id="what-is-soc-2">What is SOC 2, and does Indian law require it?</h2>
@@ -413,9 +416,12 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
           </li>
         </ol>
         <p>Policies and a risk assessment sit on top of this. SOC 2 expects written policies approved by management, a risk assessment and vendor reviews. CERT-In's MSME baseline asks for a named security owner (GC.1) and an approved security policy (GC.2). We can draft working policies from what you really do, but management has to adopt them and follow them.</p>
-        <aside class="inline-cta" aria-label="SOC 2 groundwork"><div><p class="inline-cta-t">Found a gap in the table?</p>
+        <aside class="inline-cta" data-aud="co" aria-label="SOC 2 groundwork"><div><p class="inline-cta-t">Found a gap in the table?</p>
         <p>We close the technical ones and keep the evidence in one place.</p>
         </div><a class="btn btn-soft btn-sm" href="/services/compliance-readiness">See compliance readiness</a></aside>
+        <aside class="inline-cta" data-aud="np" aria-label="Controls for non-profits"><div><p class="inline-cta-t">Found a gap in the table?</p>
+        <p>We close the technical ones, such as MFA, encrypted laptops and backups, and keep the evidence in one place.</p>
+        </div><a class="btn btn-soft btn-sm" href="/services/cybersecurity">See cybersecurity</a></aside>
 
         <h2 id="compliance-tools">What do tools like Vanta, Drata and Sprinto do?</h2>
         <p>Compliance automation tools, such as Vanta, Drata, Sprinto and Scrut, connect to your cloud account, identity provider and HR system. They test controls on a schedule, collect evidence and give your auditor a place to look. That saves real time.</p>
@@ -441,7 +447,7 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         </ul>
 
         <h2 id="where-bsh-fits">Where does BSH fit, and where does it stop?</h2>
-        <p>We do the hands-on IT work in the table: device management, SSO and MFA, onboarding and offboarding, backups with restore tests, log retention and patching, and we keep the evidence together. We work alongside your compliance tool and your auditor. We do not audit or certify anyone, we are not a CPA firm, and we do not write or review your product code. Our <a href="/services/compliance-readiness">compliance readiness service</a> describes the scope, and our page for <a href="/industries/software-companies">software companies</a> explains how we run internal IT for engineering teams. If you want to talk through your own gaps, <a href="/contact">contact us</a>.</p>
+        <p>We do the hands-on IT work in the table: device management, SSO and MFA, onboarding and offboarding, backups with restore tests, log retention and patching, and we keep the evidence together. We work alongside your compliance tool and your auditor. We do not audit or certify anyone, we are not a CPA firm, and we do not write or review your product code. <span data-aud="co">Our <a href="/services/compliance-readiness">compliance readiness service</a> describes the scope, and our page for <a href="/industries/software-companies">software companies</a> explains how we run internal IT for engineering teams.</span><span data-aud="np">Our <a href="/services/cybersecurity">cybersecurity service</a> describes the security work we do for non-profits.</span> If you want to talk through your own gaps, <a href="/contact">contact us</a>.</p>
 
         <h2 id="sources">Sources and dates</h2>
         <ul class="sources">
@@ -455,18 +461,33 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
       </article>
 
       <aside aria-label="Get help and keep reading">
-        <div class="card side-cta rise" data-once>
+        <div class="card side-cta rise" data-once data-aud="co">
           <h2 class="h4">Close the gaps before the auditor arrives</h2>
           <p>We set up device management, SSO, MFA, backups and logs, and keep the evidence. We are not an auditor.</p>
           <a class="btn btn-brand" href="/contact">Talk to BSH
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
-        <nav class="card related rise" style="--d:1" data-once aria-labelledby="rel-h">
+        <div class="card side-cta rise" data-aud="np" data-once>
+          <h2 class="h4">A funder asking about security?</h2>
+          <p>We set up MFA, encrypted laptops, backups and logs, and keep the evidence. We are not an auditor.</p>
+          <a class="btn btn-brand" href="/contact">Talk to BSH
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <nav class="card related rise" style="--d:1" data-once data-aud="co" aria-labelledby="rel-h">
           <h2 class="label" id="rel-h">Related posts</h2>
           <ul>
             <li><a href="/blog/dpdp-act-checklist-for-small-businesses"><small>Compliance</small>DPDP Act compliance checklist for small businesses</a></li>
             <li><a href="/blog/it-setup-for-digital-marketing-agencies"><small>Agencies</small>IT setup for a digital marketing agency</a></li>
             <li><a href="/blog/managed-it-vs-amc-india"><small>Managed IT</small>Managed IT vs an AMC contract in India</a></li>
+          </ul>
+          <a class="all-posts" href="/blog">All posts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </nav>
+        <nav class="card related rise" style="--d:1" data-once data-aud="np" aria-labelledby="rel-h-np">
+          <h2 class="label" id="rel-h-np">Related posts</h2>
+          <ul>
+            <li><a href="/blog/nonprofit-compliance-technology"><small>Compliance</small>Nonprofit compliance technology: what Indian rules ask of your IT</a></li>
+            <li><a href="/blog/cybersecurity-best-practices-for-nonprofits"><small>Cybersecurity</small>Cybersecurity best practices for nonprofits</a></li>
+            <li><a href="/blog/data-backup-strategies-nonprofits"><small>Data Protection</small>Data backup strategies for nonprofits</a></li>
           </ul>
           <a class="all-posts" href="/blog">All posts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </nav>

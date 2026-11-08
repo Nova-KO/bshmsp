@@ -244,7 +244,8 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         <li aria-current="page">DPDP Act compliance checklist for small businesses</li>
       </ol>
       <h1 class="display" id="post-h">DPDP Act compliance checklist for small businesses</h1>
-      <p class="lede">The DPDP Act applies to any business that handles personal data in digital form, and most duties start around 13 May 2027, so check the current date. This DPDP Act compliance checklist has seven jobs: know your data, give notice, secure it, plan for breaches, keep logs, bind your processors and publish a contact.</p>
+      <p class="lede" data-aud="co">The DPDP Act applies to any business that handles personal data in digital form, and most duties start around 13 May 2027, so check the current date. This DPDP Act compliance checklist has seven jobs: know your data, give notice, secure it, plan for breaches, keep logs, bind your processors and publish a contact.</p>
+      <p class="lede" data-aud="np">Yes, the DPDP Act applies to a non-profit that handles personal data in digital form, and most duties start around 13 May 2027, so check the current date. The seven jobs are the same for a trust, society or NGO: know your donor, beneficiary and volunteer data, give notice, secure it, plan for breaches, keep logs, bind your processors and publish a contact.</p>
       <div class="meta-row">
         <span class="pill">Compliance</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>By BSH Technologies</span>
@@ -258,9 +259,11 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
     <div class="article">
       <article class="card prose" aria-labelledby="post-h">
         <!-- @art -->
-        <figure class="art-card art-cover"><img src="/images/art/blog-dpdp-act-checklist-for-small-businesses-1400.webp" srcset="/images/art/blog-dpdp-act-checklist-for-small-businesses-700.webp 700w, /images/art/blog-dpdp-act-checklist-for-small-businesses-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A clipboard with ticks, a padlock and a data cube in a case" decoding="async"></figure>
+        <figure class="art-card art-cover"><img data-aud="np" src="/images/art/blog-dpdp-act-checklist-for-small-businesses-light-1400.webp" srcset="/images/art/blog-dpdp-act-checklist-for-small-businesses-light-700.webp 700w, /images/art/blog-dpdp-act-checklist-for-small-businesses-light-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A clipboard with ticks, a padlock and a data cube in a case" decoding="async"><img data-aud="co" src="/images/art/blog-dpdp-act-checklist-for-small-businesses-dark-1400.webp" srcset="/images/art/blog-dpdp-act-checklist-for-small-businesses-dark-700.webp 700w, /images/art/blog-dpdp-act-checklist-for-small-businesses-dark-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A clipboard with ticks, a padlock and a data cube in a case" decoding="async"></figure>
         <!-- /@art -->
-        <p>This checklist is for owners and operations leads of small companies that hold customer, employee or lead data in digital form: a 30-person software company, a retailer with an online store, an accounting firm, an agency running client campaigns. It lists seven jobs in order, with what finished looks like for each.</p>
+        <aside class="aud-note" data-aud="np"><p class="label">For non-profits</p><p>This checklist applies to a trust, society or NGO as written: the Act has no charitable exemption, so donor, beneficiary, volunteer and staff records count as personal data. Where the text says customers and leads, read donors and beneficiaries. Start with job 1, a list of where those records live, then job 3, the security safeguards. Our <a href="/services/cybersecurity">cybersecurity service</a> covers the technical half.</p></aside>
+        <p data-aud="co">This checklist is for owners and operations leads of small companies that hold customer, employee or lead data in digital form: a 30-person software company, a retailer with an online store, an accounting firm, an agency running client campaigns. It lists seven jobs in order, with what finished looks like for each.</p>
+        <p data-aud="np">This checklist is for the person who looks after operations or IT in a non-profit that holds donor, beneficiary, volunteer or staff data in digital form: a small NGO, a trust, a foundation or a research body. It lists seven jobs in order, with what finished looks like for each.</p>
         <div class="note" role="note">This is not legal advice. BSH Technologies is not a law firm. Ask a lawyer to read your notices and contracts. The rules below come from the published Act and Rules, and the dates may move.</div>
 
         <h2 id="timeline">When do the DPDP rules start?</h2>
@@ -364,12 +367,15 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
             </tbody>
           </table>
         </div>
-        <aside class="inline-cta" aria-label="DPDP readiness"><div><p class="inline-cta-t">Want the IT half done?</p>
+        <aside class="inline-cta" data-aud="co" aria-label="DPDP readiness"><div><p class="inline-cta-t">Want the IT half done?</p>
         <p>We set up the safeguards and logs, and keep the evidence your lawyer will ask for.</p>
         </div><a class="btn btn-soft btn-sm" href="/services/compliance-readiness">See compliance readiness</a></aside>
+        <aside class="inline-cta" data-aud="np" aria-label="DPDP readiness for non-profits"><div><p class="inline-cta-t">Want the IT half done?</p>
+        <p>We set up MFA, encryption, backups and logs for donor and beneficiary data, and keep a record of each.</p>
+        </div><a class="btn btn-soft btn-sm" href="/services/cybersecurity">See cybersecurity</a></aside>
 
         <h2 id="where-to-start">Where should a small business start?</h2>
-        <p>Start with jobs 1 and 3, because they decide how much work the rest will be. Once you know where the data lives, you can see which of the Rule 6 safeguards you already meet, usually device encryption, MFA on email and some backups, and which you do not, usually logs kept long enough and a restore test. Small teams with no IT staff can read how we approach this in our page for <a href="/industries/startups-and-smes">startups and SMEs</a>.</p>
+        <p>Start with jobs 1 and 3, because they decide how much work the rest will be. Once you know where the data lives, you can see which of the Rule 6 safeguards you already meet, usually device encryption, MFA on email and some backups, and which you do not, usually logs kept long enough and a restore test. <span data-aud="co">Small teams with no IT staff can read how we approach this in our page for <a href="/industries/startups-and-smes">startups and SMEs</a>.</span><span data-aud="np">Small teams with no IT staff can read how we approach this in our page on <a href="/services/disaster-recovery">disaster recovery</a>, since backups you can restore are one of the Rule 6 safeguards.</span></p>
         <p>If you want a second pair of hands on the technical half, <a href="/contact">talk to us</a>. We will say plainly which parts need your lawyer instead.</p>
 
         <h2 id="sources">Sources and dates</h2>
@@ -383,18 +389,33 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
       </article>
 
       <aside aria-label="Get help and keep reading">
-        <div class="card side-cta rise" data-once>
+        <div class="card side-cta rise" data-once data-aud="co">
           <h2 class="h4">Need the technical half done?</h2>
           <p>We set up the safeguards in Rule 6 and keep the evidence. Your lawyer handles notices and contracts.</p>
           <a class="btn btn-brand" href="/contact">Talk to BSH
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
-        <nav class="card related rise" style="--d:1" data-once aria-labelledby="rel-h">
+        <div class="card side-cta rise" data-once data-aud="np">
+          <h2 class="h4">Holding donor and beneficiary data?</h2>
+          <p>We set up the Rule 6 safeguards and keep the evidence. Your lawyer handles notices and contracts.</p>
+          <a class="btn btn-brand" href="/contact">Talk to BSH
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <nav class="card related rise" style="--d:1" data-once data-aud="co" aria-labelledby="rel-h">
           <h2 class="label" id="rel-h">Related posts</h2>
           <ul>
             <li><a href="/blog/soc-2-readiness-for-small-software-companies-india"><small>Compliance</small>SOC 2 compliance in India: what a 20-person team sets up</a></li>
             <li><a href="/blog/employee-onboarding-offboarding-it-checklist"><small>Onboarding</small>Employee onboarding and offboarding: an IT checklist</a></li>
             <li><a href="/blog/it-setup-for-digital-marketing-agencies"><small>Agencies</small>IT setup for a digital marketing agency</a></li>
+          </ul>
+          <a class="all-posts" href="/blog">All posts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </nav>
+        <nav class="card related rise" style="--d:1" data-once data-aud="np" aria-labelledby="rel-h-np">
+          <h2 class="label" id="rel-h-np">Related posts</h2>
+          <ul>
+            <li><a href="/blog/nonprofit-compliance-technology"><small>Compliance</small>Nonprofit compliance technology: what Indian rules ask of your IT</a></li>
+            <li><a href="/blog/cybersecurity-best-practices-for-nonprofits"><small>Cybersecurity</small>Cybersecurity best practices for nonprofits</a></li>
+            <li><a href="/blog/data-backup-strategies-nonprofits"><small>Data Protection</small>Data backup strategies for nonprofits</a></li>
           </ul>
           <a class="all-posts" href="/blog">All posts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </nav>

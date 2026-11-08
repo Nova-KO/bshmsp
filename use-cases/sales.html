@@ -242,20 +242,28 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
 <!-- /@header -->
 
 <main id="main">
-  <section class="wrap hero" aria-labelledby="hero-h">
+  <section class="wrap hero">
     <div class="rise" data-once>
       <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li aria-current="page">Use cases: Sales &amp; fundraising</li></ol></nav>
-      <h1 class="display" id="hero-h">Keep your team <span class="hl fill">selling</span>, anywhere.</h1>
-      <p class="lede">For sales, fundraising and partnerships teams who work on the move: fast remote help, secure devices and dependable Microsoft 365, so no meeting is lost to a tech problem.</p>
-      <div class="cta-row">
+      <div data-aud-slot></div>
+      <h1 class="display" data-aud="np">Keep your team <span class="hl fill">selling</span>, anywhere.</h1>
+      <h1 class="display" data-aud="co">Keep your team <span class="hl fill">selling</span>, on the road or at a client site.</h1>
+      <p class="lede" data-aud="np">For sales, fundraising and partnerships teams who work on the move: fast remote help, secure devices and dependable Microsoft 365, so no meeting is lost to a tech problem.</p>
+      <p class="lede" data-aud="co">For sales, account management and customer success teams who work from home, client offices and the road: fast remote help, managed laptops and dependable Microsoft 365, so no client meeting is lost to a tech problem.</p>
+      <div data-aud="np" class="cta-row">
         <a class="btn btn-brand" href="/contact">Get a quote
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-soft" href="/pricing">View pricing</a>
       </div>
+      <div class="cta-row" data-aud="co">
+        <a class="btn btn-brand" href="/contact">Talk to us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-soft" href="/business">Business IT overview</a>
+      </div>
       <div class="meta-row">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>24/7 remote support</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg>Secure solutions</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg>Non-profit rates</span>
+        <span data-aud="np"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg>Non-profit rates</span>
+        <span data-aud="co"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg>No setup fees</span>
       </div>
     </div>
 
@@ -266,8 +274,10 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
       </div>
       <div class="demo-body">
         <div class="thread stage">
-          <span class="who r">Fundraising lead</span>
-          <p class="bub user">I'm pitching to a donor in 15 minutes and Teams won't open on my laptop.</p>
+          <span class="who r" data-aud="np">Fundraising lead</span>
+          <span class="who r" data-aud="co">Sales lead</span>
+          <p class="bub user" data-aud="np">I'm pitching to a donor in 15 minutes and Teams won't open on my laptop.</p>
+          <p class="bub user" data-aud="co">I'm presenting to a client in 15 minutes and Teams won't open on my laptop.</p>
           <span class="who">BSH support</span>
           <p class="bub agent">Connected remotely: a stuck update was blocking Teams. It's fixed and your laptop is up to date. Good luck with the pitch!</p>
           <p class="bub user">Joined on time. Thank you!</p>
@@ -314,10 +324,16 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         <h3 class="h4">Data backed up</h3>
         <span class="go">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <a class="card svc rise" style="--d:2" data-once href="/pricing">
+      <a class="card svc rise" data-aud="np" style="--d:2" data-once href="/pricing">
         <span class="chip-sq orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg></span>
         <p>Registered non-profits get dedicated rates on every service we offer.</p>
         <h3 class="h4">Non-profit rates</h3>
+        <span class="go">See pricing <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="card svc rise" data-aud="co" style="--d:2" data-once href="/pricing">
+        <span class="chip-sq orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg></span>
+        <p>A fixed monthly fee based on your team size and support needs, with no setup fees.</p>
+        <h3 class="h4">Fixed monthly fee</h3>
         <span class="go">See pricing <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
     </div>
@@ -346,7 +362,8 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
       <div class="faq rise" style="--d:1" data-once>
         <div class="faq-item"><h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-q1">Can you help staff who are travelling or working from home?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button></h3><div class="faq-a" id="faq-1" role="region" aria-labelledby="faq-q1"><div><p>Yes. Our support is remote, so we can help your team wherever they are, 24/7.</p></div></div></div>
         <div class="faq-item"><h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-q2">What happens if a laptop or phone is lost?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button></h3><div class="faq-a" id="faq-2" role="region" aria-labelledby="faq-q2"><div><p>Managed devices are encrypted, accounts are protected with MFA and data is backed up, which limits the damage. Tell us straight away and we'll help secure the accounts.</p></div></div></div>
-        <div class="faq-item"><h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-q3">Do you offer non-profit pricing?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button></h3><div class="faq-a" id="faq-3" role="region" aria-labelledby="faq-q3"><div><p>Yes. Registered non-profits get dedicated rates on every service. Tell us about your team and we'll reply with a plan and a quote, with no obligation.</p></div></div></div>
+        <div data-aud="np" class="faq-item"><h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-q3">Do you offer non-profit pricing?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button></h3><div class="faq-a" id="faq-3" role="region" aria-labelledby="faq-q3"><div><p>Yes. Registered non-profits get dedicated rates on every service. Tell us about your team and we'll reply with a plan and a quote, with no obligation.</p></div></div></div>
+        <div class="faq-item" data-aud="co"><h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-c3" id="faq-qc3">How is it priced?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button></h3><div class="faq-a" id="faq-c3" role="region" aria-labelledby="faq-qc3"><div><p>A fixed monthly fee based on your team size and the support you need, with no setup fees and month-to-month terms. Tell us about your team and we'll reply with a plan and a quote, with no obligation.</p></div></div></div>
       </div>
     </div>
   </section>
@@ -357,7 +374,7 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         <h2 class="h2" id="rel-h">IT that fits every team.</h2>
       </div>
     </div>
-    <div class="grid-3">
+    <div class="grid-3" data-aud="np">
       <a class="card svc rise" data-once href="/use-cases/management">
         <p>Secure, dependable IT so leadership time goes to the mission.</p>
         <h3 class="h4">Management teams</h3>
@@ -374,16 +391,37 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         <span class="go">See use case <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
     </div>
+    <div class="grid-3" data-aud="co">
+      <a class="card svc rise" data-once href="/industries/digital-marketing-agencies" data-aud="co">
+        <p>One login per person on every ad account, Macs enrolled on day one, client files backed up.</p>
+        <h3 class="h4">Digital marketing agencies</h3>
+        <span class="go">See use case <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="card svc rise" style="--d:1" data-once href="/industries/startups-and-smes" data-aud="co">
+        <p>An IT department without the hire: accounts, laptops, backups and security for a fixed monthly fee.</p>
+        <h3 class="h4">Startups and SMEs</h3>
+        <span class="go">See use case <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="card svc rise" style="--d:2" data-once href="/industries/professional-services" data-aud="co">
+        <p>CA, law and consulting firms: the laptops, mailboxes, file storage and backups that hold client records.</p>
+        <h3 class="h4">Professional services</h3>
+        <span class="go">See use case <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
   </section>
 
   <section class="wrap" aria-labelledby="cta-h">
     <div class="card final rise" data-once>
       <h2 class="h2" id="cta-h">Ready to stop losing time to tech problems?</h2>
       <p class="lede">Tell us how your team works. We'll reply with a plan and a quote, with no jargon and no obligation.</p>
-      <div class="cta-row">
+      <div data-aud="np" class="cta-row">
         <a class="btn btn-brand" href="/contact">Get a quote
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-soft" href="/pricing">View pricing</a>
+      </div>
+      <div class="cta-row" data-aud="co">
+        <a class="btn btn-brand" href="/contact">Get a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-soft" href="/business">See business IT</a>
       </div>
     </div>
   </section>

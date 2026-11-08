@@ -233,11 +233,16 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         </ol>
       </nav>
       <h1 class="display" id="hero-h">Device management for startups in India: laptops enrolled, <span class="hl fill">access closed</span> on the last day</h1>
-      <p class="lede">We enrol your laptops in device management, set up single sign-on and MFA, and run onboarding and offboarding so access starts and ends on the right day. We work with Google Workspace, Microsoft 365, Apple Business, Intune and Jamf, and we tell you plainly what each one can and cannot do.</p>
-      <div class="cta-row">
+      <p class="lede" data-aud="co">We enrol your laptops in device management, set up single sign-on and MFA, and run onboarding and offboarding so access starts and ends on the right day. We work with Google Workspace, Microsoft 365, Apple Business, Intune and Jamf, and we tell you plainly what each one can and cannot do.</p>
+      <p class="lede" data-aud="np">The work is the same for a non-profit: one account per person, MFA for everyone, laptops enrolled so a lost one can be wiped, and a checklist that closes access on the last day. The GitHub, cloud console and Figma examples on this page are written for startups and will differ from your tools.</p>
+      <div class="cta-row" data-aud="co">
         <a class="btn btn-brand" href="/contact">Book a free access review
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-soft" href="#first-two-weeks">See the first two weeks</a>
+      </div>
+      <div class="cta-row" data-aud="np">
+        <a class="btn btn-brand" href="/contact">Talk to us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-soft" href="/services/it-support">IT support for non-profits</a>
       </div>
       <div class="meta-row">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>One account per person</span>
@@ -268,6 +273,9 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
     <figure class="art-card"><img data-aud="np" src="/images/art/svc-identity-and-device-management-light-1400.webp" srcset="/images/art/svc-identity-and-device-management-light-700.webp 700w, /images/art/svc-identity-and-device-management-light-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A key, a phone with a toggle switch and a laptop with a padlock badge, shown as clay-style 3D objects" loading="lazy" decoding="async"><img data-aud="co" src="/images/art/svc-identity-and-device-management-dark-1400.webp" srcset="/images/art/svc-identity-and-device-management-dark-700.webp 700w, /images/art/svc-identity-and-device-management-dark-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A key, a phone with a toggle switch and a laptop with a padlock badge, shown as clay-style 3D objects" loading="lazy" decoding="async"></figure>
   </section>
   <!-- /@art -->
+  <section class="wrap sec" data-aud="np" aria-label="For non-profits">
+    <aside class="aud-note" style="margin-bottom:0"><p class="label">For non-profits</p><p>Staff, volunteers and shared PCs need the same things: an account each, MFA, encrypted laptops and a same-day checklist when someone leaves. If people use their own laptops, we set up limited work-profile management and tell you what it can and cannot enforce. The startup tools named on this page will differ from yours. Our <a class="link" href="/services/it-support">IT support page</a> covers the help desk that handles joiners and leavers and keeps track of who has access to what.</p></aside>
+  </section>
 
   <section class="wrap sec" aria-labelledby="setup-h">
     <div class="setup">
@@ -471,7 +479,7 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
     </div>
   </section>
 
-  <section class="wrap" aria-labelledby="cta-h">
+  <section class="wrap" data-aud="co" aria-labelledby="cta-h">
     <div class="card final">
       <h2 class="h2" id="cta-h">Not sure who still has access to what?</h2>
       <p class="lede">We reply within 24 hours and can start with a read-only export of your accounts and devices, so you get the answer in writing.</p>
@@ -479,6 +487,16 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         <a class="btn btn-brand" href="/contact">Book a free access review
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-soft" href="/pricing">View pricing</a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap" data-aud="np" aria-labelledby="cta-np-h">
+    <div class="card final">
+      <h2 class="h2" id="cta-np-h">Not sure who still has access to what?</h2>
+      <p class="lede">We can start with a read-only export of your accounts and devices, so you get the answer in writing.</p>
+      <div class="cta-row">
+        <a class="btn btn-brand" href="/contact">Contact us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-soft" href="/pricing">See pricing</a>
       </div>
     </div>
   </section>

@@ -173,8 +173,10 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
           <li aria-current="page">Careers</li>
         </ol>
       </nav>
+      <div data-aud-slot></div>
       <h1 class="display" id="careers-h"><span class="hl box">Careers</span> at BSH Technologies</h1>
-      <p class="lede">We hire people who like building useful software and supporting real teams. Open roles and internships are listed below.</p>
+      <p data-aud="np" class="lede">We hire people who like building useful software and supporting real teams. Open roles and internships are listed below.</p>
+      <p class="lede" data-aud="co">We hire people who like building useful software and supporting real teams. BSH Technologies runs IT, DevOps and security for software companies, agencies and growing teams across India. Open roles and internships are listed below.</p>
       <div class="cta-row">
         <a class="btn btn-brand" href="#open-positions">View open positions
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
@@ -183,7 +185,8 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
       <div class="meta-row" style="margin-top:36px">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Remote-first</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M1 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8"/></svg>Expert mentorship</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg>Work for non-profits</span>
+        <span data-aud="np"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg>Work for non-profits</span>
+        <span data-aud="co"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg>Work with growing companies</span>
       </div>
     </div>
   </section>
@@ -274,7 +277,8 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
       <div>
         <h2 class="h2" id="why-h">Grow your skills on work that matters.</h2>
       </div>
-      <p class="lede">At BSH Technologies, you'll be part of a mission-driven team, enjoy flexible remote work, and have opportunities to grow your skills and career. We value innovation, collaboration, and making a positive impact.</p>
+      <p data-aud="np" class="lede">At BSH Technologies, you'll be part of a mission-driven team, enjoy flexible remote work, and have opportunities to grow your skills and career. We value innovation, collaboration, and making a positive impact.</p>
+      <p class="lede" data-aud="co">At BSH Technologies, you'll work remote-first alongside engineers who run IT, DevOps and security for software companies and agencies, with room to grow your skills and career. We value collaboration and clear, practical work.</p>
     </div>
     <div class="grid-3">
       <article class="card perk rise" data-once>
@@ -309,13 +313,21 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         <p>Join a diverse, welcoming team where every voice matters and collaboration drives innovation.</p>
         <h3 class="h4">Inclusive team</h3>
       </article>
-      <article class="card perk rise" style="--d:1" data-once>
+      <article data-aud="np" class="card perk rise" style="--d:1" data-once>
         <div class="perk-top">
           <span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg></span>
           <span class="pill">Purpose-driven</span>
         </div>
         <p>Work on meaningful projects that help nonprofits and create positive change in communities.</p>
         <h3 class="h4">Social impact</h3>
+      </article>
+      <article class="card perk rise" data-aud="co" style="--d:1" data-once>
+        <div class="perk-top">
+          <span class="chip-sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg></span>
+          <span class="pill">Hands-on</span>
+        </div>
+        <p>Learn how internal IT, DevOps and security are run at software companies and agencies, from engineers who do it every day.</p>
+        <h3 class="h4">Practical engineering</h3>
       </article>
       <article class="card perk rise" style="--d:2" data-once>
         <div class="perk-top">
@@ -331,16 +343,23 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
   <section class="wrap" aria-labelledby="cta-h">
     <div class="card final rise" data-once>
       <h2 class="h2" id="cta-h">Ready to make an impact?</h2>
-      <p class="lede">Take the first step towards an exciting career where you'll work on meaningful projects, learn from experts, and grow with a purpose-driven team.</p>
+      <p data-aud="np" class="lede">Take the first step towards an exciting career where you'll work on meaningful projects, learn from experts, and grow with a purpose-driven team.</p>
+      <p class="lede" data-aud="co">Take the first step towards a career with a remote-first team that runs IT, DevOps and security for growing companies in India.</p>
       <div class="meta-row">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Fast application process</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Remote opportunities</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Immediate start</span>
       </div>
-      <div class="cta-row">
+      <div data-aud="np" class="cta-row">
         <a class="btn btn-brand" href="/internship-application">Apply now
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-soft" href="#open-positions">View positions</a>
+      </div>
+      <div class="cta-row" data-aud="co">
+        <a class="btn btn-brand" href="/internship-application">Apply now
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-soft" href="#open-positions">View positions</a>
+        <a class="btn btn-soft" href="/business">What we do for companies</a>
       </div>
     </div>
   </section>

@@ -229,7 +229,8 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
         <li aria-current="page">Nonprofit compliance technology: what Indian rules ask of your IT</li>
       </ol>
       <h1 class="display" id="post-h">Nonprofit compliance technology: what Indian rules ask of your IT</h1>
-      <p class="lede">Nonprofit compliance technology is the set of systems, records and access controls behind your legal duties in India: donor statements, FCRA books, CSR registration and the DPDP Act. We do not file returns or give legal advice. We make sure the data your CA and lawyer rely on is clean, controlled and backed up.</p>
+      <p class="lede" data-aud="np">Nonprofit compliance technology is the set of systems, records and access controls behind your legal duties in India: donor statements, FCRA books, CSR registration and the DPDP Act. We do not file returns or give legal advice. We make sure the data your CA and lawyer rely on is clean, controlled and backed up.</p>
+      <p class="lede" data-aud="co">Compliance technology for a company is the set of systems, records and access controls behind the DPDP Act, log retention and any SOC 2 or ISO 27001 request from a customer. We implement the technical controls and keep the evidence, but we do not audit, certify or give legal advice.</p>
       <div class="meta-row">
         <span class="pill">Compliance</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>7 min read</span>
@@ -242,8 +243,9 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
     <div class="article">
       <article class="card prose" aria-labelledby="post-h">
         <!-- @art -->
-        <figure class="art-card art-cover"><img src="/images/art/blog-nonprofit-compliance-technology-1400.webp" srcset="/images/art/blog-nonprofit-compliance-technology-700.webp 700w, /images/art/blog-nonprofit-compliance-technology-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A clipboard with ticks, a shield and a small folder" decoding="async"></figure>
+        <figure class="art-card art-cover"><img data-aud="np" src="/images/art/blog-nonprofit-compliance-technology-light-1400.webp" srcset="/images/art/blog-nonprofit-compliance-technology-light-700.webp 700w, /images/art/blog-nonprofit-compliance-technology-light-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A clipboard with ticks, a shield and a small folder" decoding="async"><img data-aud="co" src="/images/art/blog-nonprofit-compliance-technology-dark-1400.webp" srcset="/images/art/blog-nonprofit-compliance-technology-dark-700.webp 700w, /images/art/blog-nonprofit-compliance-technology-dark-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A clipboard with ticks, a shield and a small folder" decoding="async"></figure>
         <!-- /@art -->
+        <aside class="aud-note" data-aud="co"><p class="label">For companies</p><p>The donor-statement, FCRA and CSR-1 rows in the table are non-profit rules, so skip them. The DPDP Act, CERT-In log retention, email authentication, vendor questions and evidence folder apply to a company as written. SOC 2 and ISO 27001 are not Indian legal requirements, but customers may ask for them. Start with the data inventory and the access list, then see our <a href="/services/compliance-readiness">compliance readiness service</a>.</p></aside>
         <p>Most of a nonprofit's compliance load in India is financial and legal, but all of it depends on clean IT: donor records that export correctly, separate books for foreign funds, access that is removed when staff leave and backups that restore. This post lists the main rules and what each one needs from your systems. We checked every item against the linked sources on 3 October 2026. Rules change, and none of this is legal advice, so confirm with your CA or lawyer.</p>
         <h2 id="map">Which rules need what from your IT?</h2>
         <div class="table-scroll"><table>
@@ -304,18 +306,33 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
       </article>
 
       <aside aria-label="Get help and keep reading">
-        <div class="card side-cta rise" data-once>
+        <div class="card side-cta rise" data-once data-aud="np">
           <h2 class="h4">Unsure what your records need?</h2>
           <p>We can review your IT groundwork alongside your CA or lawyer.</p>
           <a class="btn btn-brand" href="/contact">Contact us
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
-        <nav class="card related rise" style="--d:1" data-once aria-labelledby="rel-h">
+        <div class="card side-cta rise" data-once data-aud="co">
+          <h2 class="h4">A customer asked about your security controls?</h2>
+          <p>We set up the technical controls and keep the evidence your auditor or lawyer will ask for.</p>
+          <a class="btn btn-brand" href="/contact">Contact us
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <nav class="card related rise" style="--d:1" data-once data-aud="np" aria-labelledby="rel-h">
           <h2 class="label" id="rel-h">Related posts</h2>
           <ul>
           <li><a href="/blog/cybersecurity-best-practices-for-nonprofits"><small>Cybersecurity</small>Cybersecurity best practices for nonprofits</a></li>
           <li><a href="/blog/data-backup-strategies-nonprofits"><small>Data Protection</small>Data backup strategies for nonprofits</a></li>
           <li><a href="/blog/digital-transformation-nonprofits"><small>Digital Transformation</small>Digital transformation for nonprofits: a practical roadmap</a></li>
+          </ul>
+          <a class="all-posts" href="/blog">All posts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </nav>
+        <nav class="card related rise" style="--d:1" data-once data-aud="co" aria-labelledby="rel-h-co">
+          <h2 class="label" id="rel-h-co">Related posts</h2>
+          <ul>
+          <li><a href="/blog/dpdp-act-checklist-for-small-businesses"><small>Compliance</small>DPDP Act compliance checklist for small businesses</a></li>
+          <li><a href="/blog/soc-2-readiness-for-small-software-companies-india"><small>Compliance</small>SOC 2 compliance in India: what a 20-person engineering team sets up</a></li>
+          <li><a href="/blog/employee-onboarding-offboarding-it-checklist"><small>IT operations</small>IT onboarding and offboarding checklist for growing teams</a></li>
           </ul>
           <a class="all-posts" href="/blog">All posts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </nav>
