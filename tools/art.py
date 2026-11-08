@@ -7,7 +7,7 @@
 
 Raw images come from Hermes `image_generate` (provider openai-codex, gpt-image-2-high)
 on the bsh server. Slugs: svc-<service>-{light,dark}, ind-<industry>, home-np, home-co,
-business, blog-<post>. Light variants show to non-profit visitors, dark to business.
+business, blog-<post>-{light,dark}. Light variants show to non-profit visitors, dark to business.
 
 Blocks are fenced with <!-- @art --> ... <!-- /@art --> so re-running replaces them.
 """
@@ -95,10 +95,11 @@ def pair_block(np_slug, co_slug, alt_np, alt_co):
 
 
 def blog_block(name):
-    slug = f"blog-{name}"
-    if not have(slug):
+    s_l, s_d = f"blog-{name}-light", f"blog-{name}-dark"
+    if not (have(s_l) and have(s_d)):
         return None
-    return (f'<!-- @art -->\n        <figure class="art-card art-cover">{img(slug, BLOGS[name], eager=True)}</figure>\n'
+    inner = img(s_l, BLOGS[name], "np", eager=True) + img(s_d, BLOGS[name], "co", eager=True)
+    return (f'<!-- @art -->\n        <figure class="art-card art-cover">{inner}</figure>\n'
             f'        <!-- /@art -->\n')
 
 

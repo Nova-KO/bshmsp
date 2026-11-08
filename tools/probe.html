@@ -35,6 +35,9 @@
         audience: de.getAttribute('data-audience'), visibleH1: h1.length,
         h1: h1.map(function (e) { return e.textContent.trim().slice(0, 90); }),
         wideElements: wide, tinyTargets: small, title: d.title,
+        mainLen: (d.querySelector('main') || {innerText: ''}).innerText.length,
+        mainHash: (function (t) { var h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return h; })((d.querySelector('main') || {innerText: ''}).innerText),
+        lede: ([].slice.call(d.querySelectorAll('main p.lede')).filter(function (e) { return e.offsetParent !== null; })[0] || {textContent: ''}).textContent.trim().slice(0, 60),
         errors: (win.__errs || [])
       });
     } catch (e) { out.textContent = JSON.stringify({ error: String(e) }); }
