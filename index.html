@@ -146,6 +146,13 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
   .cmp .us{background:var(--card-2);color:var(--ink)}
   .cmp-note{margin-top:18px;color:var(--ink-2);font-size:15px;max-width:70ch}
 </style>
+<!-- swarm-build intro: desktop pointer + motion allowed only. Hides sections until the engine mounts; removed after 4s if it never does. -->
+<style>[data-swarm-pending] #main > :not([data-swarm="skip"]){opacity:0}</style>
+<script data-cookieconsent="ignore">
+(function(){var d=document.documentElement;
+if(matchMedia('(min-width:900px) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute('data-swarm-pending')},4000);}})();
+</script>
 </head>
 <body>
 <!-- @header -->
@@ -229,7 +236,7 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
 <!-- /@header -->
 
 <main id="main">
-  <section class="wrap hero-wide" aria-labelledby="hero-h">
+  <section class="wrap hero-wide" data-swarm="skip" aria-labelledby="hero-h">
     <div data-aud-slot></div>
     <h1 class="display rise" data-once data-aud="np" id="hero-h">Managed IT for non-profits, so your team can get on with the <span class="hl fill">work</span>.</h1>
     <h1 class="display rise" data-once data-aud="co">Managed IT, DevOps and security for <span class="hl fill">growing teams</span> in India.</h1>
@@ -295,7 +302,7 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
   <!-- /@art -->
 
   <!-- ================= non-profit view ================= -->
-  <section class="wrap sec" data-aud="np" aria-labelledby="svc-h">
+  <section class="wrap sec" data-aud="np" data-swarm="media" aria-labelledby="svc-h">
     <div class="sec-head rise" data-once>
       <div>
         <h2 class="h2" id="svc-h">One team for your <span class="rotate" data-words="Microsoft 365.|Google Workspace.|field phones.|network.">Microsoft 365.</span></h2>
@@ -671,7 +678,7 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
   </section>
 
   <!-- ================= shared closing ================= -->
-  <section class="wrap" aria-labelledby="cta-h">
+  <section class="wrap" data-swarm="media" aria-labelledby="cta-h">
     <div class="card final rise" data-once>
       <h2 class="h2" id="cta-h" data-aud="np">Tell us what is slowing your team down.</h2>
       <h2 class="h2" id="cta-h-co" data-aud="co">Send us the questionnaire you could not answer.</h2>
@@ -756,6 +763,12 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
       el.appendChild(b);
     }
   });
+</script>
+<script src="/js/swarm-build.js" data-cookieconsent="ignore"></script>
+<script data-cookieconsent="ignore">
+(function(){var d=document.documentElement;
+if(!d.hasAttribute('data-swarm-pending')||!window.SwarmBuild)return d.removeAttribute('data-swarm-pending');
+SwarmBuild.mount({root:'#main',logo:'/images/favicon.png',hint:'Scroll to build',agents:12,autoStart:6000,finale:'flock'});})();
 </script>
 </body>
 </html>
