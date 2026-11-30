@@ -618,7 +618,6 @@ html[data-audience="co"] :is(.link,.prose a,.stat b,.rotate>span,.foot-card ul a
    Illustrations (images/art, generated with Hermes image_generate)
    Light variants are shown to non-profit visitors, dark to business.
    ========================================================== */
-.art-sec{padding-top:0;margin-bottom:var(--section)}
 .art-card{margin:0;border-radius:var(--r-card);overflow:hidden;box-shadow:var(--sh-card);background:var(--card-2);aspect-ratio:2/1}
 .art-card img{width:100%;height:100%;object-fit:cover;object-position:20% 45%}
 .art-cover{aspect-ratio:16/8;border-radius:20px;margin:0 0 1.6em}

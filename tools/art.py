@@ -5,9 +5,10 @@
     python3 tools/art.py insert              # (re)write the illustration blocks in the pages
     python3 tools/art.py insert --check      # exit 1 if a page is out of date
 
-Raw images come from Hermes `image_generate` (provider openai-codex, gpt-image-2-high)
-on the bsh server. Slugs: svc-<service>-{light,dark}, ind-<industry>, home-np, home-co,
-business, blog-<post>-{light,dark}. Light variants show to non-profit visitors, dark to business.
+Blog covers only. Raw images come from Hermes `image_generate` (provider openai-codex,
+gpt-image-2-high) on the bsh server. Slugs: blog-<post>-{light,dark}. Light variants show
+to non-profit visitors, dark to business. Service, industry, home and hub pages carry no
+generated art: their hero already holds a product view.
 
 Blocks are fenced with <!-- @art --> ... <!-- /@art --> so re-running replaces them.
 """
@@ -21,22 +22,6 @@ WIDTHS = (700, 1400)
 SIZES = "(min-width:1240px) 1176px, calc(100vw - 32px)"
 BLOCK = re.compile(r"[ \t]*<!-- @art -->.*?<!-- /@art -->\n?", re.S)
 
-SERVICES = {
-    "it-support": "A headset, a laptop and a ticket card with a check mark, shown as clay-style 3D objects",
-    "cybersecurity": "A shield with a check mark, a padlock and a laptop, shown as clay-style 3D objects",
-    "cloud-services": "Layered clouds above server blocks and storage buckets, shown as clay-style 3D objects",
-    "network-management": "A wifi router, a network switch and a small firewall wall, shown as clay-style 3D objects",
-    "disaster-recovery": "A backup drive with a restore arrow, a cloud and a clock, shown as clay-style 3D objects",
-    "devops-and-cloud-engineering": "Cubes moving along a pipeline into a cloud beside container boxes, shown as clay-style 3D objects",
-    "compliance-readiness": "A clipboard with tick marks, a folder of documents and a padlock, shown as clay-style 3D objects",
-    "identity-and-device-management": "A key, a phone with a toggle switch and a laptop with a padlock badge, shown as clay-style 3D objects",
-}
-INDUSTRIES = {
-    "software-companies": "A laptop, stacked cubes and a branching graph of connected nodes, shown as clay-style 3D objects",
-    "digital-marketing-agencies": "A megaphone, bar-chart blocks and a calendar tile, shown as clay-style 3D objects",
-    "startups-and-smes": "A compact desk with two laptops, a plant, a key and a coffee cup, shown as clay-style 3D objects",
-    "professional-services": "A briefcase, document folders and a locked filing cabinet, shown as clay-style 3D objects",
-}
 BLOGS = {
     "cloud-migration-guide-for-nonprofits": "A cloud receiving files from a stack of server boxes",
     "cybersecurity-best-practices-for-nonprofits": "A padlock on a laptop with a phishing hook deflected by a shield",
@@ -52,11 +37,6 @@ BLOGS = {
     "managed-it-vs-amc-india": "A balance scale with a wrench on one side and a monthly calendar tile on the other",
     "soc-2-readiness-for-small-software-companies-india": "A laptop, shield, evidence folders and a clipboard of ticks",
 }
-HOME = {
-    "home-np": "A laptop, a shield, a cloud and a small community building block joined by thin lines, shown as clay-style 3D objects",
-    "home-co": "A laptop, a pipeline of cubes, a shield and a cloud joined by glowing lines, shown as clay-style 3D objects",
-    "business": "A ring of connected tiles showing a laptop, a cloud, a shield, a key and a server, shown as clay-style 3D objects",
-}
 
 
 def have(slug):
@@ -71,29 +51,6 @@ def img(slug, alt, aud=None, eager=False):
             f'width="1400" height="788" alt="{alt}"{load} decoding="async">')
 
 
-def banner(inner, label):
-    return (f'  <!-- @art -->\n  <section class="wrap art-sec" aria-label="{label}">\n'
-            f'    <figure class="art-card">{inner}</figure>\n  </section>\n  <!-- /@art -->\n')
-
-
-def service_block(name):
-    s_l, s_d = f"svc-{name}-light", f"svc-{name}-dark"
-    if not (have(s_l) and have(s_d)):
-        return None
-    alt = SERVICES[name]
-    return banner(img(s_l, alt, "np") + img(s_d, alt, "co"), "Illustration")
-
-
-def single_block(slug, alt):
-    return banner(img(slug, alt), "Illustration") if have(slug) else None
-
-
-def pair_block(np_slug, co_slug, alt_np, alt_co):
-    if not (have(np_slug) and have(co_slug)):
-        return None
-    return banner(img(np_slug, alt_np, "np") + img(co_slug, alt_co, "co"), "Illustration")
-
-
 def blog_block(name):
     s_l, s_d = f"blog-{name}-light", f"blog-{name}-dark"
     if not (have(s_l) and have(s_d)):
@@ -101,15 +58,6 @@ def blog_block(name):
     inner = img(s_l, BLOGS[name], "np", eager=True) + img(s_d, BLOGS[name], "co", eager=True)
     return (f'<!-- @art -->\n        <figure class="art-card art-cover">{inner}</figure>\n'
             f'        <!-- /@art -->\n')
-
-
-def place_after_hero(src, block):
-    """Insert the banner after the first </section> that follows the hero section."""
-    m = re.search(r'<section class="wrap (?:hero|hero-wide)[^"]*"', src)
-    if not m:
-        return None
-    end = src.index("</section>", m.end()) + len("</section>\n")
-    return src[:end] + block + src[end:]
 
 
 def place_in_article(src, block):
@@ -124,11 +72,6 @@ def strip(src):
 
 
 def targets():
-    for n in SERVICES:
-        yield ROOT / f"services/{n}.html", service_block(n), place_after_hero
-    for n, alt in INDUSTRIES.items():
-        yield ROOT / f"industries/{n}.html", single_block(f"ind-{n}", alt), place_after_hero
-    yield ROOT / "business.html", single_block("business", HOME["business"]), place_after_hero
     for n in BLOGS:
         yield ROOT / f"blog/{n}.html", blog_block(n), place_in_article
 
