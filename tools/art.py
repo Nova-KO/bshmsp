@@ -128,7 +128,6 @@ def targets():
         yield ROOT / f"services/{n}.html", service_block(n), place_after_hero
     for n, alt in INDUSTRIES.items():
         yield ROOT / f"industries/{n}.html", single_block(f"ind-{n}", alt), place_after_hero
-    yield ROOT / "index.html", pair_block("home-np", "home-co", HOME["home-np"], HOME["home-co"]), place_after_hero
     yield ROOT / "business.html", single_block("business", HOME["business"]), place_after_hero
     for n in BLOGS:
         yield ROOT / f"blog/{n}.html", blog_block(n), place_in_article

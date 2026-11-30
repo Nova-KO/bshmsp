@@ -33,6 +33,7 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
 <!-- cumulus.js sets no cookies; exempt it from Cookiebot auto-blocking so the page never waits on consent -->
 <script src="/js/cumulus.js" defer data-cookieconsent="ignore"></script>
 <!-- /@head -->
+<link rel="stylesheet" href="/css/home-unslop.css">
 <title>Managed IT in India for NGOs and Teams | BSH Technologies</title>
 <meta name="description" content="We run day-to-day IT for non-profits, software companies, agencies and growing teams: accounts, laptops, backups and security. See what we take over.">
 <meta name="author" content="BSH Technologies">
@@ -102,23 +103,7 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
   .send{width:36px;height:36px;border-radius:50%;background:var(--card);box-shadow:var(--sh-raise);display:grid;place-items:center;color:var(--ink)}
   .send svg{width:16px;height:16px}
   @media(max-width:960px){.ticket{min-height:0}}
-  .uptime{display:flex;gap:3px;margin-top:18px;align-items:flex-end;height:34px}
-  .uptime i{flex:1;border-radius:3px;background:var(--mint);height:100%;opacity:.85;transform-origin:bottom;transform:scaleY(0)}
-  .uptime i.low{opacity:.35}
-  .run .uptime i{animation:barUp 820ms var(--ease-io) forwards;animation-delay:calc(var(--i) * 18ms + .3s)}
-  @keyframes barUp{to{transform:scaleY(1)}}
-  @media (prefers-reduced-motion:reduce){.uptime i{transform:none}}
-  .uptime-meta{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--ink-2);margin-top:8px}
   .panel{margin-top:22px}
-  .arc{position:relative;height:168px}
-  .arc::before,.arc::after{content:"";position:absolute;left:50%;top:100%;border-radius:50%;border:1px solid rgba(20,20,20,.05);transform:translate(-50%,-50%)}
-  .arc::before{width:260px;height:260px}.arc::after{width:150px;height:150px}
-  .ch{position:absolute;border-radius:50%;background:var(--card);box-shadow:var(--sh-chip);display:grid;place-items:center;color:var(--ink)}
-  .ch.on{background:var(--blue);color:#fff;box-shadow:0 6px 16px -4px rgba(47,124,246,.5)}
-  .ch-a{width:48px;height:48px;left:6%;top:58%}.ch-b{width:56px;height:56px;left:24%;top:16%}
-  .ch-c{width:64px;height:64px;left:50%;top:0;transform:translateX(-50%)}
-  .ch-d{width:52px;height:52px;right:22%;top:18%}.ch-e{width:44px;height:44px;right:6%;top:60%}
-  .ch-a svg,.ch-e svg{width:18px;height:18px}.ch-b svg,.ch-d svg{width:21px;height:21px}.ch-c svg{width:26px;height:26px}
   .hero-wide{padding-top:clamp(48px,7vw,104px);padding-bottom:var(--section)}
   .hero-wide .display{font-size:clamp(30px,5.6vw,88px);letter-spacing:-.035em;line-height:.98;max-width:none;margin-bottom:clamp(28px,4vw,56px)}
   .hero-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center}
@@ -154,7 +139,7 @@ if(matchMedia('(min-width:900px) and (pointer:fine)').matches&&!matchMedia('(pre
 d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute('data-swarm-pending')},4000);}})();
 </script>
 </head>
-<body>
+<body class="home">
 <!-- @header -->
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap site-head">
@@ -238,8 +223,8 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
 <main id="main">
   <section class="wrap hero-wide" data-swarm="skip" aria-labelledby="hero-h">
     <div data-aud-slot></div>
-    <h1 class="display rise" data-once data-aud="np" id="hero-h">Managed IT for non-profits, so your team can get on with the <span class="hl fill">work</span>.</h1>
-    <h1 class="display rise" data-once data-aud="co">Managed IT, DevOps and security for <span class="hl fill">growing teams</span> in India.</h1>
+    <h1 class="display rise" data-once data-aud="np" id="hero-h">Managed IT for non-profits, so your team can get on with the <span class="hl fill">work</span></h1>
+    <h1 class="display rise" data-once data-aud="co">Managed IT, DevOps and security for <span class="hl fill">growing teams</span> in India</h1>
     <div class="hero-split">
       <div class="rise" style="--d:1" data-once>
         <p class="lede" data-aud="np">BSH Technologies is a managed IT provider for non-profits in India. We set up and look after your email, laptops, phones, backups and security, support your staff remotely, and tell you plainly what to fix first. Registered non-profits get non-profit rates.</p>
@@ -295,17 +280,49 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
       </figure>
     </div>
   </section>
-  <!-- @art -->
-  <section class="wrap art-sec" aria-label="Illustration">
-    <figure class="art-card"><img data-aud="np" src="/images/art/home-np-1400.webp" srcset="/images/art/home-np-700.webp 700w, /images/art/home-np-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A laptop, a shield, a cloud and a small community building block joined by thin lines, shown as clay-style 3D objects" loading="lazy" decoding="async"><img data-aud="co" src="/images/art/home-co-1400.webp" srcset="/images/art/home-co-700.webp 700w, /images/art/home-co-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A laptop, a pipeline of cubes, a shield and a cloud joined by glowing lines, shown as clay-style 3D objects" loading="lazy" decoding="async"></figure>
+  <!-- ledger: the product view for the hero -->
+  <section class="wrap sec ledger-sec" data-aud="np" data-swarm="media" aria-labelledby="chk-h">
+    <div class="ledger-grid">
+      <div class="rise" data-once>
+        <h2 class="h2" id="chk-h">What we check each month</h2>
+        <p class="lede">A short list, written down, so you can see what was done and what is still open.</p>
+      </div>
+      <figure class="card ledger rise" style="--d:1" data-once aria-label="Example monthly check">
+        <figcaption class="ledger-head"><span class="label">Monthly check</span><span class="ticket-id">Example</span></figcaption>
+        <ol class="ledger-rows">
+        <li class="ledger-row"><span class="wk">Week 1</span><span>Laptops</span><span class="res"><i aria-hidden="true"></i>Patched and encrypted</span></li>
+        <li class="ledger-row"><span class="wk">Week 1</span><span>Accounts backup</span><span class="res"><i aria-hidden="true"></i>Test restore passed</span></li>
+        <li class="ledger-row open"><span class="wk">Week 2</span><span>Field phones</span><span class="res"><i aria-hidden="true"></i>Screen lock on, 1 phone to fix</span></li>
+        <li class="ledger-row"><span class="wk">Week 3</span><span>Leaver access</span><span class="res"><i aria-hidden="true"></i>Closed the same day</span></li>
+        <li class="ledger-row"><span class="wk">Week 4</span><span>Microsoft 365 licences</span><span class="res"><i aria-hidden="true"></i>Reviewed, 2 unused</span></li>
+        </ol>
+      </figure>
+    </div>
   </section>
-  <!-- /@art -->
+  <section class="wrap sec ledger-sec" data-aud="co" data-swarm="media" aria-labelledby="chk-h-co">
+    <div class="ledger-grid">
+      <div class="rise" data-once>
+        <h2 class="h2" id="chk-h-co">What we check each month</h2>
+        <p class="lede">A short list with the evidence attached, ready for the next customer questionnaire.</p>
+      </div>
+      <figure class="card ledger rise" style="--d:1" data-once aria-label="Example monthly check">
+        <figcaption class="ledger-head"><span class="label">Monthly check</span><span class="ticket-id">Example</span></figcaption>
+        <ol class="ledger-rows">
+        <li class="ledger-row"><span class="wk">Week 1</span><span>Laptops</span><span class="res"><i aria-hidden="true"></i>Encrypted and patched</span></li>
+        <li class="ledger-row"><span class="wk">Week 1</span><span>Production backups</span><span class="res"><i aria-hidden="true"></i>Test restore passed</span></li>
+        <li class="ledger-row"><span class="wk">Week 2</span><span>GitHub and AWS access</span><span class="res"><i aria-hidden="true"></i>Quarterly review done</span></li>
+        <li class="ledger-row"><span class="wk">Week 3</span><span>Leaver access</span><span class="res"><i aria-hidden="true"></i>Closed the same day</span></li>
+        <li class="ledger-row open"><span class="wk">Week 4</span><span>Log retention</span><span class="res"><i aria-hidden="true"></i>180 days, 1 source to fix</span></li>
+        </ol>
+      </figure>
+    </div>
+  </section>
 
   <!-- ================= non-profit view ================= -->
   <section class="wrap sec" data-aud="np" data-swarm="media" aria-labelledby="svc-h">
     <div class="sec-head rise" data-once>
       <div>
-        <h2 class="h2" id="svc-h">One team for your <span class="rotate" data-words="Microsoft 365.|Google Workspace.|field phones.|network.">Microsoft 365.</span></h2>
+        <h2 class="h2" id="svc-h">One team for your <span class="rotate" data-words="Microsoft 365|Google Workspace|field phones|network">Microsoft 365</span></h2>
       </div>
       <p class="lede">Accounts, devices, backups and security, looked after by one small team that knows your setup. We start with a plain list of what needs attention first.</p>
     </div>
@@ -333,8 +350,6 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
             <span><span class="nm">Field team phones</span><span class="st">Screen lock enforced</span></span>
             <span class="dot" role="img" aria-label="Online"></span>
           </div>
-          <div class="uptime" aria-hidden="true" data-uptime="30" data-low="11"></div>
-          <div class="uptime-meta" aria-hidden="true"><span>Example: 30 days of checks</span><span>Today</span></div>
         </div>
         <p class="cap">Example status view</p>
         <h3 class="h3">Backups, patches and phone settings, checked on a schedule</h3>
@@ -396,12 +411,10 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
 
       <article class="card sheen" data-once>
         <div class="demo">
-          <div class="arc" aria-hidden="true">
-            <span class="ch ch-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
-            <span class="ch ch-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
-            <span class="ch ch-c on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M10 8l4 2-4 2z"/></svg></span>
-            <span class="ch ch-d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.8A8 8 0 1 1 21 12z"/></svg></span>
-            <span class="ch ch-e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg></span>
+          <div class="panel">
+            <div class="kv"><span class="k">Phone</span><span class="v">talk it through</span></div>
+            <div class="kv"><span class="k">Email</span><span class="v">written down</span></div>
+            <div class="kv"><span class="k">Screen-share</span><span class="v">fixed with you</span></div>
           </div>
         </div>
         <p class="cap">Support channels</p>
@@ -413,7 +426,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
   <section class="wrap sec" data-aud="np" aria-labelledby="lic-h">
     <div class="card pair rise" data-once>
       <div>
-        <h2 class="h2" id="lic-h">Free licences are real, but narrower than most guides say.</h2>
+        <h2 class="h2" id="lic-h">Free licences are real, but narrower than most guides say</h2>
         <p class="lede">Before you pay for Microsoft 365 or Google Workspace, we check which grant or discount your organisation qualifies for. The rules changed in 2025, and India has its own conditions for Google.</p>
         <p class="lede">Moving to the free Business Basic plan drops device management and Defender for Business, so we plan that before your renewal date, not after. No FCRA registration? You can still move staff off personal Gmail onto paid accounts on your own domain.</p>
         <div class="cta-row">
@@ -436,7 +449,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
   <section class="wrap sec" data-aud="np" aria-labelledby="rec-h">
     <div class="card pair rise" data-once>
       <div>
-        <h2 class="h2" id="rec-h">Your accountant files. We keep the records behind the filing.</h2>
+        <h2 class="h2" id="rec-h">Your accountant files. We keep the records behind the filing</h2>
         <p class="lede">We do not file donor statements, FCRA returns or CSR registrations, and we are not your CA. We make sure the data your accountant depends on is complete, access-controlled and recoverable.</p>
         <p class="src">The Digital Personal Data Protection Act has no exemption for charities. Most duties under the 2025 Rules start around 13 May 2027 (check the current date; <a class="link" href="https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf" rel="noopener">PIB summary of the Rules, 17 November 2025</a>). We do the IT groundwork alongside your legal adviser.</p>
       </div>
@@ -453,7 +466,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
   <section class="wrap sec" data-aud="np" aria-labelledby="inst-h">
     <div class="sec-head">
       <div>
-        <h2 class="h2" id="inst-h">What we look after.</h2>
+        <h2 class="h2" id="inst-h">What we look after</h2>
       </div>
       <p class="lede">Five services, one team. Each page says what is covered and where the limits are.</p>
     </div>
@@ -489,7 +502,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
   <section class="wrap sec" data-aud="np" aria-labelledby="how-h">
     <div class="sec-head rise" data-once>
       <div>
-        <h2 class="h2" id="how-h">How we start.</h2>
+        <h2 class="h2" id="how-h">How we start</h2>
       </div>
       <p class="lede">A short onboarding, then we work in the background until someone needs us.</p>
     </div>
@@ -503,7 +516,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
   <section class="wrap sec" data-aud="np" aria-labelledby="rates-h">
     <div class="card pair rise" data-once>
       <div>
-        <h2 class="h2" id="rates-h">Non-profit rates for registered non-profits.</h2>
+        <h2 class="h2" id="rates-h">Non-profit rates for registered non-profits</h2>
         <p class="lede">Public charitable trusts, registered societies and Section 8 companies get non-profit rates. Tell us your registration type and team size, and we quote from there. See <a class="link" href="/pricing">how the plans work</a>, or read <a class="link" href="/about">who we are</a>.</p>
         <div class="cta-row">
           <a class="btn btn-brand" href="/pricing">Get a quote</a>
@@ -524,7 +537,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
   <section class="wrap sec" data-aud="co" aria-labelledby="co-svc-h">
     <div class="sec-head rise" data-once>
       <div>
-        <h2 class="h2" id="co-svc-h">What we take over.</h2>
+        <h2 class="h2" id="co-svc-h">What we take over</h2>
       </div>
       <p class="lede">Eight services, one team. Everything is set up in accounts you own, and we write down what we do so you can take it in-house later.</p>
     </div>
@@ -575,7 +588,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
   <section class="wrap sec" data-aud="co" aria-labelledby="hands-h">
     <div class="card pair rise" data-once>
       <div>
-        <h2 class="h2" id="hands-h">The hands-on work that compliance tools and auditors do not do.</h2>
+        <h2 class="h2" id="hands-h">The hands-on work that compliance tools and auditors do not do</h2>
         <p class="lede">A compliance platform shows which checks fail. An auditor tests the controls. Somebody still has to enrol the laptops, switch on SSO and close the old accounts. That part is ours.</p>
         <div class="limits">
           <p>We are not an auditor. SOC 2 reports and ISO 27001 certificates come from an independent auditor or certification body.</p>
@@ -600,7 +613,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
   <section class="wrap sec" data-aud="co" aria-labelledby="cmp-h">
     <div class="sec-head rise" data-once>
       <div>
-        <h2 class="h2" id="cmp-h">How this compares with the other ways teams cover IT.</h2>
+        <h2 class="h2" id="cmp-h">How this compares with the other ways teams cover IT</h2>
       </div>
       <p class="lede">Four common setups, compared on what each one does. Most teams end up using two of them.</p>
     </div>
@@ -635,7 +648,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
   <section class="wrap sec" data-aud="co" aria-labelledby="who-h">
     <div class="sec-head rise" data-once>
       <div>
-        <h2 class="h2" id="who-h">Who we work with.</h2>
+        <h2 class="h2" id="who-h">Who we work with</h2>
       </div>
       <p class="lede">Pick the page closest to your team. Each one covers the tools, the risks and the customer questions that kind of team runs into. Not sure? <a class="link" href="/business">Start with the business overview</a>.</p>
     </div>
@@ -666,7 +679,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
   <section class="wrap sec" data-aud="co" aria-labelledby="co-how-h">
     <div class="sec-head rise" data-once>
       <div>
-        <h2 class="h2" id="co-how-h">How we start.</h2>
+        <h2 class="h2" id="co-how-h">How we start</h2>
       </div>
       <p class="lede">We begin with a read-only look at what you run, then fix things in order of risk.</p>
     </div>
@@ -680,8 +693,8 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
   <!-- ================= shared closing ================= -->
   <section class="wrap" data-swarm="media" aria-labelledby="cta-h">
     <div class="card final rise" data-once>
-      <h2 class="h2" id="cta-h" data-aud="np">Tell us what is slowing your team down.</h2>
-      <h2 class="h2" id="cta-h-co" data-aud="co">Send us the questionnaire you could not answer.</h2>
+      <h2 class="h2" id="cta-h" data-aud="np">Tell us what is slowing your team down</h2>
+      <h2 class="h2" id="cta-h-co" data-aud="co">Send us the questionnaire you could not answer</h2>
       <p class="lede" data-aud="np">We reply within 24 hours with a plan and a quote. There is no obligation.</p>
       <p class="lede" data-aud="co">We reply within 24 hours. Bring the security form, the offboarding list you wish you had, or a plain list of what you are tired of fixing.</p>
       <div class="cta-row">
@@ -752,18 +765,6 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
   </div>
 </footer>
 <!-- /@footer -->
-<script data-cookieconsent="ignore">
-  /* uptime strip: bars generated from data attributes, never hand-written */
-  document.querySelectorAll('[data-uptime]').forEach(function (el) {
-    var days = +el.dataset.uptime, low = +el.dataset.low;
-    for (var i = 0; i < days; i++) {
-      var b = document.createElement('i');
-      b.style.setProperty('--i', i);
-      if (i === low) b.className = 'low';
-      el.appendChild(b);
-    }
-  });
-</script>
 <script src="/js/swarm-build.js" data-cookieconsent="ignore"></script>
 <script data-cookieconsent="ignore">
 (function(){var d=document.documentElement;

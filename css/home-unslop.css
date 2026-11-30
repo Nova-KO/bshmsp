@@ -1,0 +1,60 @@
+/* Home page only. Overrides where the unslop pass disagrees with Cumulus:
+   lighter weights, flat buttons without glow, sentence-case labels, radius that
+   follows size, icons in one colour, no colour wash behind the hero.
+   Scoped to body.home so every other page keeps Cumulus as shipped. */
+
+body.home{--sh-brand:none;--r-card:16px;--r-tile:10px}
+
+/* type: 400 to 600, hierarchy from size and colour */
+body.home .display,body.home .h2{font-weight:600;letter-spacing:-.022em}
+body.home .h3,body.home .h4,body.home .index .name{font-weight:600}
+body.home .stat b{font-weight:600}
+body.home .label{text-transform:none;letter-spacing:0;font-size:13px;font-weight:500}
+
+/* surfaces: no wash, no glow, hairlines carry the edge */
+body.home .wash{background:var(--card)}
+body.home .dot{box-shadow:none}
+body.home .btn-soft{box-shadow:inset 0 0 0 1px var(--line)}
+body.home .btn-soft:hover{background:var(--card-2)}
+body.home .bub.user{box-shadow:none}
+body.home .aud-knob{box-shadow:none}
+
+/* radius by size; inner = outer minus padding */
+body.home .btn{border-radius:10px}
+body.home .nav{border-radius:16px}
+body.home .nav .btn,body.home .burger{border-radius:8px}
+body.home .aud-toggle{border-radius:12px}
+body.home .aud-toggle button,body.home .aud-knob{border-radius:8px}
+body.home .tiers{border-radius:12px}
+body.home .tier{border-radius:8px}
+body.home .ticket-id,body.home .eyebrow,body.home .pill{border-radius:8px}
+body.home .ticket-foot{border-radius:12px}
+body.home .well{border-radius:12px}
+body.home .index .go,body.home .icon-chip{border-radius:10px}
+body.home .index .name .chip-sq{border-radius:10px}
+
+/* icons take the text colour, one tint */
+body.home .chip-sq,body.home .chip-sq.orange,body.home .chip-sq.mint{background:var(--card-2);color:var(--ink-2)}
+
+/* entrance: a short fade and rise, no blur */
+.js body.home main>:first-child .rise{filter:none;transform:translateY(12px)}
+
+/* the product view: a monthly check you can read */
+.ledger-sec{padding-top:0}
+.ledger-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start}
+.ledger-grid .lede{margin-top:16px}
+.ledger{padding:8px 24px 12px}
+.ledger-head{display:flex;align-items:center;justify-content:space-between;padding:16px 0 12px}
+.ledger-rows{list-style:none;margin:0;padding:0}
+.ledger-row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;
+  padding:16px 0;border-top:1px solid var(--line);font-size:15px;font-weight:500}
+.ledger-row .wk,.ledger-row .res{font-family:var(--font-mono);font-size:12px;font-weight:400;color:var(--ink-2)}
+.ledger-row .res{display:flex;align-items:center;gap:8px;text-align:right;justify-content:flex-end}
+.ledger-row .res i{width:8px;height:8px;border-radius:50%;background:var(--mint);flex:none}
+.ledger-row.open .res i{background:var(--orange)}
+@media(max-width:900px){.ledger-grid{grid-template-columns:1fr}}
+@media(max-width:560px){
+  .ledger{padding:4px 16px 8px}
+  .ledger-row{grid-template-columns:56px minmax(0,1fr);gap:4px 12px}
+  .ledger-row .res{grid-column:2;justify-content:flex-start;text-align:left}
+}
