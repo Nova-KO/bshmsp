@@ -80,7 +80,16 @@
         var clipped = [].slice.call(d.querySelectorAll('main h1,main h2,main h3,main p,main a,main button,main .btn')).filter(function (e) {
           return vis(e) && e.scrollWidth > e.clientWidth + 2 && ['hidden', 'clip'].indexOf(getComputedStyle(e).overflowX) >= 0 && getComputedStyle(e).textOverflow !== 'ellipsis';
         }).slice(0, 4).map(function (e) { return e.tagName.toLowerCase() + ':' + e.innerText.trim().slice(0, 30); });
-        cb({ faq: qs.length, emptyFaq: emptyFaq, collapsedFaq: collapsed, brokenImgs: broken, stuckHidden: stuck, emptyBlocks: emptyBlocks, emptyPanels: emptyPanels, placeholders: ph, badLinks: badLinks, clipped: clipped });
+        var stackBroken = [].slice.call(d.querySelectorAll('.steps.stack')).filter(vis).filter(function (ol) {
+          var st = ol.querySelector('.step'); if (!st) return true;
+          if (getComputedStyle(st).position !== 'sticky') return true;
+          for (var p = ol; p && p !== d.documentElement; p = p.parentElement) {
+            var c = getComputedStyle(p); if (p !== d.body && (c.overflowX !== 'visible' || c.overflowY !== 'visible')) return true;
+          }
+          return !(st.querySelector('.step-n') && st.querySelector('.h3') && st.querySelector('p'));
+        }).length;
+        var svc = d.querySelectorAll('.svc').length;
+        cb({ stackBroken: stackBroken, svcCards: svc, faq: qs.length, emptyFaq: emptyFaq, collapsedFaq: collapsed, brokenImgs: broken, stuckHidden: stuck, emptyBlocks: emptyBlocks, emptyPanels: emptyPanels, placeholders: ph, badLinks: badLinks, clipped: clipped });
       }, 700);
     })();
   }
