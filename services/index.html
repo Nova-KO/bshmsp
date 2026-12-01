@@ -301,6 +301,55 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
     </ol></div>
   </section>
 
+  <!-- beam: services flow into one team and out as results (css/cumulus.css .beam, js/cumulus.js [data-beam]) -->
+  <section class="wrap sec" aria-labelledby="beam-h">
+    <div class="sec-head rise" data-once>
+      <div>
+        <h2 class="h2" id="beam-h" data-aud="np">One team behind all five</h2>
+        <h2 class="h2" data-aud="co">One team behind all eight</h2>
+      </div>
+      <p class="lede" data-aud="np">Whichever service you start with, we begin from the same plain list of your devices, accounts, network and backups.</p>
+      <p class="lede" data-aud="co">Whichever service you start with, we begin with a read-only inventory of what you run, in accounts you own.</p>
+    </div>
+    <figure class="card beam rise" style="--d:1" data-once data-beam data-aud="np" aria-label="Five services, one team, and what you get from them">
+      <ul class="beam-col" aria-label="Services">
+        <li class="beam-node" data-beam-from><a href="/services/it-support"><span class="beam-dot" aria-hidden="true"></span>IT support</a></li>
+        <li class="beam-node" data-beam-from><a href="/services/cybersecurity"><span class="beam-dot" aria-hidden="true"></span>Cybersecurity</a></li>
+        <li class="beam-node" data-beam-from><a href="/services/cloud-services"><span class="beam-dot" aria-hidden="true"></span>Cloud services</a></li>
+        <li class="beam-node" data-beam-from><a href="/services/network-management"><span class="beam-dot" aria-hidden="true"></span>Network management</a></li>
+        <li class="beam-node" data-beam-from><a href="/services/disaster-recovery"><span class="beam-dot" aria-hidden="true"></span>Disaster recovery</a></li>
+      </ul>
+      <div class="beam-hub" data-beam-hub><b>BSH</b><small>one team</small></div>
+      <ul class="beam-col" aria-label="What you get">
+        <li class="beam-node" data-beam-to><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>A plain list of what needs attention first</li>
+        <li class="beam-node" data-beam-to><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>The urgent gaps fixed first</li>
+        <li class="beam-node" data-beam-to><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Backups, patches and phones checked on a schedule</li>
+        <li class="beam-node" data-beam-to><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Help when something breaks</li>
+      </ul>
+      <svg class="beam-svg" aria-hidden="true" data-swarm="skip"></svg>
+    </figure>
+    <figure class="card beam rise" style="--d:1" data-once data-beam data-aud="co" aria-label="Eight services, one team, and what you get from them">
+      <ul class="beam-col" aria-label="Services">
+        <li class="beam-node" data-beam-from><a href="/services/identity-and-device-management"><span class="beam-dot" aria-hidden="true"></span>Identity and devices</a></li>
+        <li class="beam-node" data-beam-from><a href="/services/compliance-readiness"><span class="beam-dot" aria-hidden="true"></span>Compliance readiness</a></li>
+        <li class="beam-node" data-beam-from><a href="/services/devops-and-cloud-engineering"><span class="beam-dot" aria-hidden="true"></span>DevOps and cloud</a></li>
+        <li class="beam-node" data-beam-from><a href="/services/it-support"><span class="beam-dot" aria-hidden="true"></span>IT support</a></li>
+        <li class="beam-node" data-beam-from><a href="/services/cybersecurity"><span class="beam-dot" aria-hidden="true"></span>Cybersecurity</a></li>
+        <li class="beam-node" data-beam-from><a href="/services/cloud-services"><span class="beam-dot" aria-hidden="true"></span>Cloud services</a></li>
+        <li class="beam-node" data-beam-from><a href="/services/network-management"><span class="beam-dot" aria-hidden="true"></span>Network management</a></li>
+        <li class="beam-node" data-beam-from><a href="/services/disaster-recovery"><span class="beam-dot" aria-hidden="true"></span>Disaster recovery</a></li>
+      </ul>
+      <div class="beam-hub" data-beam-hub><b>BSH</b><small>one team</small></div>
+      <ul class="beam-col" aria-label="What you get">
+        <li class="beam-node" data-beam-to><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>A read-only inventory before anything changes</li>
+        <li class="beam-node" data-beam-to><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Fixes in order of risk, each approved by you</li>
+        <li class="beam-node" data-beam-to><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Onboarding, offboarding and patching every month</li>
+        <li class="beam-node" data-beam-to><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>A short monthly report you can forward to a customer</li>
+      </ul>
+      <svg class="beam-svg" aria-hidden="true" data-swarm="skip"></svg>
+    </figure>
+  </section>
+
   <section class="wrap sec" aria-labelledby="which-h">
     <div class="sec-head rise" data-once>
       <div>

@@ -780,3 +780,8 @@ html[data-audience="co"] .steps.stack>.step{box-shadow:0 -10px 24px -12px rgba(0
   .beam-node{font-size:14px;padding:11px 14px}
 }
 @media(prefers-reduced-motion:reduce){.beam-lit{filter:none}}
+
+/* linked source nodes (services hub): the whole node is the link */
+.beam-node>a{display:flex;align-items:center;gap:12px;flex:1;min-width:0;color:inherit;text-decoration:none}
+.beam-node:has(>a):hover{background:var(--card)}
+.beam-node>a:hover{color:var(--brand)}
