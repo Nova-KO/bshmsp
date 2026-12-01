@@ -335,8 +335,9 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
   </section>
 
   <!-- ================= non-profit view ================= -->
-  <!-- beam: tools flow into BSH and out as controls kept in order (css/cumulus.css .beam, js/cumulus.js [data-beam]) -->
-  <section class="wrap sec" data-swarm="skip" aria-labelledby="beam-h">
+  <!-- beam: tools flow into BSH and out as controls kept in order (css/cumulus.css .beam, js/cumulus.js [data-beam]).
+       data-swarm="media": swarm-build sweeps it in without retyping text, so the beam endpoints stay put -->
+  <section class="wrap sec" data-swarm="media" aria-labelledby="beam-h">
     <div class="sec-head rise" data-once>
       <div>
         <h2 class="h2" id="beam-h" data-aud="np">Your tools in, a checked setup out</h2>
