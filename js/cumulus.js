@@ -423,6 +423,45 @@
     });
   }
 
+  /* ---- scroll marquee: two rows slide in opposite directions as the page scrolls.
+     Each row is repeated (aria-hidden clones) until it covers the viewport; the transform
+     is written straight from one passive scroll listener. Reduced motion keeps rows still.
+     Rows build on first sight, so the row of the hidden audience builds when it is shown. ---- */
+  (function () {
+    var rows = [].slice.call(document.querySelectorAll('.mq-row'));
+    if (!rows.length || calm) return;
+    function build(row) {
+      if (!row._src) row._src = [].slice.call(row.children);
+      [].slice.call(row.querySelectorAll('.mq-copy')).forEach(function (c) { row.removeChild(c); });
+      var gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+      var one = row.scrollWidth + gap;
+      if (!one) return;
+      var copies = Math.ceil((innerWidth * 2) / one) + 2;
+      for (var i = 0; i < copies; i++) {
+        var copy = document.createElement('div');
+        copy.className = 'mq-copy';
+        copy.setAttribute('aria-hidden', 'true');
+        row._src.forEach(function (chip) { copy.appendChild(chip.cloneNode(true)); });
+        row.appendChild(copy);
+      }
+      row._one = one;
+    }
+    function update() {
+      rows.forEach(function (row) {
+        if (!row.offsetParent) return;
+        if (!row._one) build(row);
+        if (!row._one) return;
+        var d = (innerHeight - row.getBoundingClientRect().top) * 0.3 * (+row.dataset.dir || 1);
+        row.style.transform = 'translate3d(' + (-row._one + (d % row._one)) + 'px,0,0)';
+      });
+    }
+    function rebuild() { rows.forEach(function (r) { r._one = 0; }); update(); }
+    update();
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', rebuild);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(rebuild);
+  })();
+
   /* ---- one-shot entrances: fire once, then stop observing ---- */
   var els = document.querySelectorAll('[data-once]');
   if (!('IntersectionObserver' in window)) {

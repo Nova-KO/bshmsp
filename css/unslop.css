@@ -66,3 +66,7 @@ html body :is(.cmp,.map,.prose .map) th,html body .who .kind,html body .group le
 body .hl{padding:0 .14em;margin:0 -.04em}
 body .hl::before{-webkit-mask-image:none;mask-image:none;left:0;right:0;top:.08em;bottom:.04em;border-radius:.16em}
 body .hl.fill::before,body .hl.box::before{border-radius:.16em}
+
+/* 404: ghost numeral behind the heading */
+.f404{margin:0 0 -.18em;font-size:clamp(104px,19vw,232px);font-weight:600;letter-spacing:-.05em;line-height:.9;color:var(--ink);opacity:.07;user-select:none}
+html[data-audience="co"] .f404{opacity:.1;text-shadow:0 0 72px rgba(255,255,255,.18)}
