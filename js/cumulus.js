@@ -612,6 +612,84 @@
     });
   }
 
+  /* ---- radial diagram pulses (services hub): a lit segment travels out along each spoke from the hub, clockwise in turn,
+     and the service chip glows as it lands. Plays only while the diagram is on screen and built (swarm), still under reduced motion. ---- */
+  (function () {
+    var svgs = [].slice.call(document.querySelectorAll('.orbit-lines'));
+    if (!svgs.length || calm) return;
+    var NS = 'http://www.w3.org/2000/svg', PERIOD = 6000, LEN = 0.3, TRAVEL = 0.26, uid = 0;
+    var ease = 'cubic-bezier(.45,0,.2,1)';
+    svgs.forEach(function (svg) {
+      var orbit = svg.closest('.orbit'), lines = [].slice.call(svg.querySelectorAll('line'));
+      var nodes = orbit ? [].slice.call(orbit.querySelectorAll('.orbit-node')) : [];
+      var core = orbit && orbit.querySelector('.orbit-core');
+      if (!lines.length) return;
+      var anims = [], onScreen = false, defs = document.createElementNS(NS, 'defs');
+      svg.insertBefore(defs, svg.firstChild);
+      var n = lines.length;
+      lines.forEach(function (ln, i) {
+        var id = 'orbit' + (uid++);
+        var g = document.createElementNS(NS, 'linearGradient');
+        ['x1', 'y1', 'x2', 'y2'].forEach(function (k) { g.setAttribute(k, ln.getAttribute(k)); });
+        g.setAttribute('id', id); g.setAttribute('gradientUnits', 'userSpaceOnUse');
+        [['0', 'var(--brand)'], ['1', 'var(--mint,var(--brand))']].forEach(function (st) {
+          var stop = document.createElementNS(NS, 'stop');
+          stop.setAttribute('offset', st[0]); stop.setAttribute('style', 'stop-color:' + st[1]);
+          g.appendChild(stop);
+        });
+        defs.appendChild(g);
+        var lit = document.createElementNS(NS, 'path');
+        lit.setAttribute('d', 'M' + ln.getAttribute('x1') + ' ' + ln.getAttribute('y1') + 'L' + ln.getAttribute('x2') + ' ' + ln.getAttribute('y2'));
+        lit.setAttribute('class', 'orbit-lit');
+        lit.setAttribute('pathLength', '1');
+        lit.setAttribute('stroke', 'url(#' + id + ')');
+        lit.setAttribute('stroke-dasharray', LEN + ' 2');
+        lit.style.strokeDashoffset = LEN;
+        svg.appendChild(lit);
+        var phase = (i / n) * (1 - TRAVEL - 0.1) + 0.04;
+        anims.push(lit.animate([
+          { strokeDashoffset: LEN, opacity: 0, offset: 0 },
+          { opacity: 1, offset: TRAVEL * 0.2 },
+          { strokeDashoffset: -1, opacity: 1, offset: TRAVEL, easing: 'linear' },
+          { strokeDashoffset: -1, opacity: 0, offset: 1 }
+        ], { duration: PERIOD, delay: 1600 + phase * PERIOD, iterations: Infinity, easing: ease }));
+        var chip = nodes[i] && nodes[i].querySelector('.icon-chip');
+        if (chip) {
+          var at = Math.min(0.92, phase + TRAVEL), cl = function (v) { return Math.min(1, Math.max(0, v)); };
+          anims.push(chip.animate([
+            { boxShadow: '0 0 0 0 transparent', offset: 0 },
+            { boxShadow: '0 0 0 0 transparent', offset: cl(at - 0.02) },
+            { boxShadow: '0 0 0 4px color-mix(in srgb, var(--brand) 32%, transparent)', offset: cl(at + 0.03) },
+            { boxShadow: '0 0 0 0 transparent', offset: cl(at + 0.12) },
+            { boxShadow: '0 0 0 0 transparent', offset: 1 }
+          ], { duration: PERIOD, delay: 1600, iterations: Infinity }));
+        }
+      });
+      if (core) {   /* the hub swells as the sweep starts */
+        anims.push(core.animate([
+          { boxShadow: 'var(--sh-card), 0 0 0 0 transparent', offset: 0 },
+          { boxShadow: 'var(--sh-card), 0 0 0 8px color-mix(in srgb, var(--brand) 22%, transparent)', offset: 0.03 },
+          { boxShadow: 'var(--sh-card), 0 0 0 0 transparent', offset: 0.14 },
+          { boxShadow: 'var(--sh-card), 0 0 0 0 transparent', offset: 1 }
+        ], { duration: PERIOD, delay: 1600, iterations: Infinity }));
+      }
+      function sync() {
+        var run = onScreen && !document.hidden && !svg.closest('[data-swarm-hidden]');
+        anims.forEach(function (a) { if (run) a.play(); else a.pause(); });
+      }
+      anims.forEach(function (a) { a.pause(); });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; sync(); }, { rootMargin: '60px' }).observe(orbit);
+      } else { onScreen = true; sync(); }
+      document.addEventListener('visibilitychange', sync);
+      if ('MutationObserver' in window) {
+        new MutationObserver(sync).observe(orbit.closest('.orbit-wrap') || orbit, { subtree: true, attributes: true, attributeFilter: ['data-swarm-hidden'] });
+        var hidden = svg.closest('[data-swarm-hidden]');
+        if (hidden) new MutationObserver(sync).observe(hidden, { attributes: true, attributeFilter: ['data-swarm-hidden'] });
+      }
+    });
+  })();
+
   /* ---- animated beam: SVG paths from each source node to a hub and from the hub to each result node.
      A lit segment (dash on a 0-1 pathLength) travels each path; inbound beams run first, the hub pulses as they land,
      then outbound beams run and their nodes glow on arrival. Rebuilt on resize (ResizeObserver), paused when off-screen
