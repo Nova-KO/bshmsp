@@ -52,7 +52,9 @@ p{font-size:28px;line-height:1.35;color:#625F5B;margin-top:22px;max-width:960px;
 
 def slug_for(rel):
     s = rel.as_posix()
-    return "home" if s == "index.html" else re.sub(r"\.html$", "", s).replace("/", "-")
+    if s == "index.html":
+        return "home"
+    return re.sub(r"(/index)?\.html$", "", s).replace("/", "-")
 
 
 def pages(only):

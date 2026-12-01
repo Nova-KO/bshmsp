@@ -145,6 +145,8 @@ def clean_url(rel):
     s = str(rel).replace("\\", "/")
     if s == "index.html":
         return HOST + "/"
+    if s.endswith("/index.html"):
+        return HOST + "/" + s[:-len("index.html")]      # directory hub: /services/
     return HOST + "/" + re.sub(r"\.html$", "", s)
 
 

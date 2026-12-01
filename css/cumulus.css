@@ -651,7 +651,7 @@ html[data-audience="co"] :is(.link,.prose a,.stat b,.rotate>span,.foot-card ul a
 .svc{position:relative;display:flex;flex-direction:column;height:100%;min-height:clamp(272px,24vw,320px);padding:24px;border-radius:var(--r-card,22px);
   background:var(--card);box-shadow:var(--sh-card);overflow:hidden}
 .svc .chip-sq{flex:none;width:48px;height:48px;border-radius:12px}
-.svc-body{display:grid;gap:10px;margin-top:auto}
+.svc-body{display:grid;gap:10px;margin-top:clamp(28px,3.4vw,44px)}
 .svc-name{font-size:clamp(20px,1.7vw,24px);font-weight:600;letter-spacing:-.018em;line-height:1.15}
 .svc p{margin:0;color:var(--ink-2);font-size:15px}
 .svc-more{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;padding:11px 16px;border-radius:10px;
@@ -701,3 +701,58 @@ html[data-audience="co"] .steps.stack>.step{box-shadow:0 -10px 24px -12px rgba(0
   @keyframes vtIn{from{opacity:0;transform:translateY(8px)}}
 }
 @media(prefers-reduced-motion:reduce){.scroll-bar{display:none}.js .reveal{opacity:1;transform:none}}
+
+/* ---- radial service diagram (services hub hero): spokes draw in, nodes pop, hovering a node lights its spoke ---- */
+.orbit-wrap{display:grid;gap:14px;justify-items:center;align-self:center;width:100%}
+.orbit{position:relative;width:min(100%,460px);aspect-ratio:1;margin-inline:auto}
+.orbit-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.orbit-ring{fill:none;stroke:var(--ink-2);stroke-width:.3;opacity:.28}
+.orbit-lines line{stroke:var(--ink-2);stroke-width:.35;opacity:.35;stroke-linecap:round;transition:stroke var(--d-tip) ease,stroke-width var(--d-tip) ease,opacity var(--d-tip) ease}
+.orbit-core{position:absolute;left:50%;top:50%;width:27%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-content:center;text-align:center;
+  background:var(--card);box-shadow:var(--sh-card);z-index:1}
+.orbit-core b{font-size:clamp(13px,1.6vw,17px);font-weight:600;letter-spacing:-.01em}
+.orbit-core small{font-size:12px;color:var(--ink-2)}
+.orbit-node{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:2;
+  font-weight:600;font-size:13px;color:var(--ink);text-align:center;white-space:nowrap}
+.orbit-node .icon-chip{width:48px;height:48px;transition:transform var(--d-tip) var(--ease-out),background var(--d-tip) ease,color var(--d-tip) ease}
+.orbit-node:hover .icon-chip,.orbit-node:focus-visible .icon-chip{transform:scale(1.1);background:var(--brand);color:#fff}
+.orbit-cap{margin:0;color:var(--ink-2);font-size:14px;text-align:center;max-width:36ch}
+.js .orbit-wrap:not(.run) .orbit-node>*,.js .orbit-wrap:not(.run) .orbit-core{opacity:0}
+.js .orbit-wrap:not(.run) .orbit-lines :is(line,.orbit-ring){stroke-dasharray:1;stroke-dashoffset:1}
+.run .orbit-lines :is(line,.orbit-ring){stroke-dasharray:1;stroke-dashoffset:0;animation:orbitDraw 900ms var(--ease-out) backwards;animation-delay:calc(var(--i,0) * 70ms + 150ms)}
+.run .orbit-node>*{animation:orbitIn 520ms var(--ease-out) backwards;animation-delay:calc(var(--i,0) * 70ms + 300ms)}
+.run .orbit-core{animation:orbitIn 520ms var(--ease-out) backwards}
+@keyframes orbitDraw{from{stroke-dashoffset:1}}
+@keyframes orbitIn{from{opacity:0;transform:scale(.6)}}
+.orbit-lines line:nth-of-type(1){--i:0}.orbit-lines line:nth-of-type(2){--i:1}.orbit-lines line:nth-of-type(3){--i:2}.orbit-lines line:nth-of-type(4){--i:3}
+.orbit-lines line:nth-of-type(5){--i:4}.orbit-lines line:nth-of-type(6){--i:5}.orbit-lines line:nth-of-type(7){--i:6}.orbit-lines line:nth-of-type(8){--i:7}
+@media(max-width:520px){.orbit-label{display:none}.orbit-node .icon-chip{width:40px;height:40px}.orbit-core small{display:none}}
+@media(prefers-reduced-motion:reduce){.js .orbit-wrap:not(.run) :is(.orbit-node>*,.orbit-core){opacity:1}.js .orbit-wrap:not(.run) .orbit-lines :is(line,.orbit-ring){stroke-dashoffset:0}}
+.orbit:has(.orbit-node:nth-of-type(1):is(:hover,:focus-visible)) .orbit-lines line:nth-of-type(1){stroke:var(--brand);stroke-width:.9;opacity:1}
+.orbit:has(.orbit-node:nth-of-type(2):is(:hover,:focus-visible)) .orbit-lines line:nth-of-type(2){stroke:var(--brand);stroke-width:.9;opacity:1}
+.orbit:has(.orbit-node:nth-of-type(3):is(:hover,:focus-visible)) .orbit-lines line:nth-of-type(3){stroke:var(--brand);stroke-width:.9;opacity:1}
+.orbit:has(.orbit-node:nth-of-type(4):is(:hover,:focus-visible)) .orbit-lines line:nth-of-type(4){stroke:var(--brand);stroke-width:.9;opacity:1}
+.orbit:has(.orbit-node:nth-of-type(5):is(:hover,:focus-visible)) .orbit-lines line:nth-of-type(5){stroke:var(--brand);stroke-width:.9;opacity:1}
+.orbit:has(.orbit-node:nth-of-type(6):is(:hover,:focus-visible)) .orbit-lines line:nth-of-type(6){stroke:var(--brand);stroke-width:.9;opacity:1}
+.orbit:has(.orbit-node:nth-of-type(7):is(:hover,:focus-visible)) .orbit-lines line:nth-of-type(7){stroke:var(--brand);stroke-width:.9;opacity:1}
+.orbit:has(.orbit-node:nth-of-type(8):is(:hover,:focus-visible)) .orbit-lines line:nth-of-type(8){stroke:var(--brand);stroke-width:.9;opacity:1}
+
+/* ---- mouse-trail CTA: service icons drop where the cursor moves inside the card (js/cumulus.js [data-trail]) ---- */
+.trail{position:relative;overflow:hidden;isolation:isolate}
+.trail>:not(.trail-layer){position:relative;z-index:1}
+.trail-src[hidden]{display:none}
+.trail-bit{position:absolute;left:0;top:0;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--card-2);box-shadow:var(--sh-card);color:var(--brand);will-change:transform,opacity}
+.trail-bit svg{width:22px;height:22px}
+
+/* ---- "start with" table (services hub): problem on the left, service link on the right ---- */
+.pick{padding:clamp(8px,1.4vw,16px)}
+.pick .table-scroll{overflow-x:auto}
+.pick table{width:100%;border-collapse:collapse;font-size:16px}
+.pick th,.pick td{text-align:left;vertical-align:top;padding:16px clamp(12px,2vw,24px);border-top:1px solid var(--line)}
+.pick thead th{border-top:0;font-size:13px;font-weight:600;color:var(--ink-2)}
+.pick tbody th{font-weight:500;color:var(--ink);width:64%}
+.pick td{white-space:nowrap}
+.pick td a{font-weight:600}
+.pick tbody tr{transition:background var(--d-tip) ease}
+@media(hover:hover){.pick tbody tr:hover{background:var(--card-2)}}
+@media(max-width:640px){.pick td{white-space:normal}.pick tbody th{width:56%}.svc{min-height:0}}

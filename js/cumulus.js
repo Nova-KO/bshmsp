@@ -545,6 +545,37 @@
     });
   }
 
+  /* ---- mouse-trail CTA: service icons drop at the cursor, drift up and fade (Web Animations, one node per ~90ms, max 14 alive) ---- */
+  if (canHover && !calm) {
+    document.querySelectorAll('[data-trail]').forEach(function (box) {
+      var chips = [].slice.call(box.querySelectorAll('.trail-chip'));
+      if (!chips.length) return;
+      var layer = document.createElement('div');
+      layer.className = 'trail-layer';
+      layer.setAttribute('aria-hidden', 'true');
+      layer.style.cssText = 'position:absolute;inset:0;z-index:0;pointer-events:none';
+      box.insertBefore(layer, box.firstChild);
+      var last = 0, live = 0;
+      box.addEventListener('pointermove', function (e) {
+        var now = performance.now();
+        if (now - last < 90 || live >= 14) return;
+        last = now;
+        var r = box.getBoundingClientRect(), x = e.clientX - r.left - 24, y = e.clientY - r.top - 24;
+        var bit = document.createElement('span');
+        bit.className = 'trail-bit';
+        bit.appendChild(chips[Math.floor(Math.random() * chips.length)].firstElementChild.cloneNode(true));
+        layer.appendChild(bit);
+        live++;
+        var rot = ((Math.random() - 0.5) * 28).toFixed(1);
+        var at = function (dy, sc, op, off) {
+          return { opacity: op, offset: off, transform: 'translate(' + x + 'px,' + (y + dy) + 'px) scale(' + sc + ') rotate(' + rot + 'deg)' };
+        };
+        bit.animate([at(0, 0.6, 0, 0), at(-4, 1, 1, 0.2), at(-26, 0.9, 0, 1)], { duration: 1000, easing: 'cubic-bezier(.23,1,.32,1)' })
+          .onfinish = function () { layer.removeChild(bit); live--; };
+      });
+    });
+  }
+
   /* ---- one-shot entrances: fire once, then stop observing ---- */
   var els = document.querySelectorAll('[data-once]');
   if (!('IntersectionObserver' in window)) {

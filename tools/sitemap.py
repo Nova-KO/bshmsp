@@ -25,7 +25,11 @@ NON_PUBLIC = {"admin-login.html", "admin-dashboard.html", "admin-jobs.html",
 
 def url_for(rel):
     s = rel.as_posix()
-    return HOST + "/" if s == "index.html" else HOST + "/" + re.sub(r"\.html$", "", s)
+    if s == "index.html":
+        return HOST + "/"
+    if s.endswith("/index.html"):
+        return HOST + "/" + s[:-len("index.html")]      # directory hub: /services/
+    return HOST + "/" + re.sub(r"\.html$", "", s)
 
 
 def lastmod(rel):
