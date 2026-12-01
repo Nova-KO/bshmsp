@@ -276,7 +276,8 @@ svg{display:block}
 .faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--d-panel) var(--ease-out)}
 .faq-a>div{overflow:hidden}
 .faq-a p{padding:0 24px 22px;color:var(--ink-2);max-width:72ch}
-.faq-q[aria-expanded="true"]+.faq-a{grid-template-rows:1fr}
+.faq-q[aria-expanded="true"]+.faq-a,.faq-item:has(.faq-q[aria-expanded="true"])>.faq-a{grid-template-rows:1fr}
+.faq-a>div{min-height:0}
 
 /* ---- forms: inputs are wells ---- */
 .form{display:grid;gap:16px}

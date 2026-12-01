@@ -61,3 +61,8 @@ html body :is(.cmp,.map,.prose .map) th,html body .who .kind,html body .group le
   .ledger-row{grid-template-columns:56px minmax(0,1fr);gap:4px 12px}
   .ledger-row .res{grid-column:2;justify-content:flex-start;text-align:left}
 }
+
+/* highlight: a clean rounded block instead of the rough brush mask */
+body .hl{padding:0 .14em;margin:0 -.04em}
+body .hl::before{-webkit-mask-image:none;mask-image:none;left:0;right:0;top:.08em;bottom:.04em;border-radius:.16em}
+body .hl.fill::before,body .hl.box::before{border-radius:.16em}

@@ -40,8 +40,49 @@
         lede: ([].slice.call(d.querySelectorAll('main p.lede')).filter(function (e) { return e.offsetParent !== null; })[0] || {textContent: ''}).textContent.trim().slice(0, 60),
         errors: (win.__errs || [])
       });
+      var base = JSON.parse(out.textContent);
+      deep(d, win, function (x) { for (var k in x) base[k] = x[k]; out.textContent = JSON.stringify(base); });
     } catch (e) { out.textContent = JSON.stringify({ error: String(e) }); }
     f.style.height = Math.min(de0(), 6000) + 'px';
+  }
+
+  /* deep audit: open every accordion, scroll the page to fire reveals, then look for empty or stuck UI */
+  function deep(d, win, cb) {
+    var vis = function (e) { return e.offsetParent !== null || getComputedStyle(e).position === 'fixed'; };
+    var st = d.createElement('style'); st.textContent = '*{transition:none!important}'; d.head.appendChild(st);   /* virtual time does not tick CSS transitions */
+    var qs = [].slice.call(d.querySelectorAll('.faq-q')).filter(vis);
+    qs.forEach(function (q) { if (q.getAttribute('aria-expanded') !== 'true') q.click(); });
+    var y = 0, H = d.documentElement.scrollHeight;
+    (function step() {
+      if (y < H) { win.scrollTo(0, y); y += 500; return setTimeout(step, 60); }
+      win.scrollTo(0, 0);
+      setTimeout(function () {
+        var emptyFaq = [], collapsed = [];
+        qs.forEach(function (q) {
+          var a = q.closest('.faq-item').querySelector('.faq-a');
+          var t = a ? a.innerText.trim() : '';
+          var h = a ? a.getBoundingClientRect().height : 0;
+          if (t.length < 15) emptyFaq.push(q.innerText.trim().slice(0, 50));
+          else if (h < 20) collapsed.push(q.innerText.trim().slice(0, 50));
+        });
+        var broken = [].slice.call(d.images).filter(function (i) { return vis(i) && i.complete && !i.naturalWidth; }).map(function (i) { return i.getAttribute('src'); });
+        var stuck = [].slice.call(d.querySelectorAll('body *')).filter(function (e) {
+          var r = e.getBoundingClientRect(); if (!(r.width > 20 && r.height > 12 && vis(e))) return false;
+          var c = getComputedStyle(e); return +c.opacity < 0.05 && !e.closest('[aria-hidden="true"],.skip,[hidden]') && (e.innerText || '').trim().length > 10;
+        }).slice(0, 5).map(function (e) { return e.tagName.toLowerCase() + '.' + String(e.className).split(' ')[0]; });
+        var emptyBlocks = [].slice.call(d.querySelectorAll('main .card, main .tier, main .step, main .tab-panel, main [role=tabpanel], main li, main section')).filter(function (e) {
+          return vis(e) && e.getBoundingClientRect().height > 0 && !e.innerText.trim() && !e.querySelector('img,svg,canvas,video,input,iframe,picture');
+        }).slice(0, 5).map(function (e) { return e.tagName.toLowerCase() + '.' + String(e.className).split(' ')[0]; });
+        var emptyPanels = [].slice.call(d.querySelectorAll('[role=tabpanel]')).filter(function (e) { return !e.hidden && vis(e) && e.innerText.trim().length < 10; }).length;
+        var txt = d.querySelector('main') ? d.querySelector('main').innerText : '';
+        var ph = (txt.match(/lorem ipsum|undefined|\bNaN\b|\[X\]|TODO|\{\{|\}\}|null\b/gi) || []).slice(0, 5);
+        var badLinks = [].slice.call(d.querySelectorAll('main a')).filter(function (a) { var h = a.getAttribute('href'); return vis(a) && (!h || h === '#' || h === '' || /^javascript:/.test(h)); }).slice(0, 5).map(function (a) { return a.innerText.trim().slice(0, 30); });
+        var clipped = [].slice.call(d.querySelectorAll('main h1,main h2,main h3,main p,main a,main button,main .btn')).filter(function (e) {
+          return vis(e) && e.scrollWidth > e.clientWidth + 2 && ['hidden', 'clip'].indexOf(getComputedStyle(e).overflowX) >= 0 && getComputedStyle(e).textOverflow !== 'ellipsis';
+        }).slice(0, 4).map(function (e) { return e.tagName.toLowerCase() + ':' + e.innerText.trim().slice(0, 30); });
+        cb({ faq: qs.length, emptyFaq: emptyFaq, collapsedFaq: collapsed, brokenImgs: broken, stuckHidden: stuck, emptyBlocks: emptyBlocks, emptyPanels: emptyPanels, placeholders: ph, badLinks: badLinks, clipped: clipped });
+      }, 700);
+    })();
   }
   function de0() { try { return f.contentDocument.documentElement.scrollHeight; } catch (e) { return h; } }
   f.addEventListener('load', function () { setTimeout(measure, 2500); });
