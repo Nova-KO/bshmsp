@@ -788,3 +788,18 @@ html[data-audience="co"] .steps.stack>.step{box-shadow:0 -10px 24px -12px rgba(0
 
 /* radial diagram pulse: a lit segment on top of each spoke (js/cumulus.js) */
 .orbit-lit{fill:none;stroke-width:.9;stroke-linecap:round;filter:drop-shadow(0 0 2px color-mix(in srgb,var(--brand) 60%,transparent));pointer-events:none}
+
+/* ---- border beam on the radial diagram's outer ring: a comet (bright head, fading tail) circles the line.
+   A conic gradient masked to a 2px ring, turned with transform only; a blurred twin gives the glow. Two beams run in
+   opposite directions. Paused off-screen (.is-live set from js/cumulus.js), hidden under reduced motion. ---- */
+.orbit-beam{--flip:scaleX(1);position:absolute;left:13%;top:13%;width:74%;height:74%;border-radius:50%;pointer-events:none;opacity:0;
+  transition:opacity 800ms ease 1.6s;animation:orbitSpin 9s linear infinite;animation-play-state:paused;will-change:transform}
+.orbit-beam::before,.orbit-beam::after{content:"";position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0deg 235deg,color-mix(in srgb,var(--brand) 35%,transparent) 300deg,var(--brand) 346deg,var(--mint,var(--brand)) 360deg);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px))}
+.orbit-beam::after{filter:blur(4px);opacity:.7}
+.orbit-beam.rev{--flip:scaleX(-1);animation-duration:12s;animation-delay:-5s}
+.orbit-wrap.run .orbit-beam{opacity:1}
+.orbit.is-live .orbit-beam{animation-play-state:running}
+@keyframes orbitSpin{from{transform:var(--flip) rotate(0deg)}to{transform:var(--flip) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.orbit-beam{display:none}}

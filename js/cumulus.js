@@ -626,6 +626,13 @@
       if (!lines.length) return;
       var anims = [], onScreen = false, defs = document.createElementNS(NS, 'defs');
       svg.insertBefore(defs, svg.firstChild);
+      /* border beam on the outer ring: two comets, opposite directions, driven by CSS (.orbit-beam) */
+      ['', ' rev'].forEach(function (cls) {
+        var b = document.createElement('span');
+        b.className = 'orbit-beam' + cls;
+        b.setAttribute('aria-hidden', 'true');
+        svg.parentNode.insertBefore(b, svg.nextSibling);
+      });
       var n = lines.length;
       lines.forEach(function (ln, i) {
         var id = 'orbit' + (uid++);
@@ -675,6 +682,7 @@
       }
       function sync() {
         var run = onScreen && !document.hidden && !svg.closest('[data-swarm-hidden]');
+        orbit.classList.toggle('is-live', run);
         anims.forEach(function (a) { if (run) a.play(); else a.pause(); });
       }
       anims.forEach(function (a) { a.pause(); });
