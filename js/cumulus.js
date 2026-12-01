@@ -462,6 +462,89 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(rebuild);
   })();
 
+  /* ---- scroll progress bar: a 3px line at the top, scaled by how far down the page you are ---- */
+  if (!calm) {
+    var bar = document.createElement('div');
+    bar.className = 'scroll-bar';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+    var barQueued = false;
+    var barUpdate = function () {
+      barQueued = false;
+      var max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
+    };
+    addEventListener('scroll', function () {
+      if (!barQueued) { barQueued = true; requestAnimationFrame(barUpdate); }
+    }, { passive: true });
+    barUpdate();
+  }
+
+  /* ---- scroll reveal: below-the-fold headings, cards and FAQ rows fade up once, staggered per group.
+     Skipped on pages that run swarm-build, for reduced motion, and without IntersectionObserver.
+     Classes are removed afterwards so hover transitions go back to normal. ---- */
+  if (!calm && 'IntersectionObserver' in window && !document.querySelector('[data-swarm]')) {
+    var first = document.querySelector('main > :first-child');
+    var targets = [].slice.call(document.querySelectorAll(
+      'main .sec-head, main .card, main .svc-cards > li, main .faq-item, main .index li, main .prose > h2'
+    )).filter(function (el) {
+      return !(first && first.contains(el)) && !el.closest('.rise, [data-once], .step, .words, .steps.stack');
+    });
+    var seen = new Map();
+    targets.forEach(function (el) {
+      var i = seen.get(el.parentElement) || 0;
+      seen.set(el.parentElement, i + 1);
+      el.style.setProperty('--rd', Math.min(i, 6) * 70 + 'ms');
+      el.classList.add('reveal');
+    });
+    var pending = targets.slice();
+    var reveal = function (el) {
+      var i = pending.indexOf(el);
+      if (i < 0) return;
+      pending.splice(i, 1);
+      revealIO.unobserve(el);
+      el.classList.add('in');
+      setTimeout(function () {
+        el.classList.remove('reveal', 'in');
+        el.style.removeProperty('--rd');
+      }, 1100 + (parseFloat(el.style.getPropertyValue('--rd')) || 0));
+    };
+    var revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) reveal(e.target); });
+    }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+    targets.forEach(function (el) { revealIO.observe(el); });
+    /* fallback: if an observer callback is ever missed, scroll position still reveals what is on screen */
+    var sweepQueued = false;
+    var sweep = function () {
+      sweepQueued = false;
+      pending.slice().forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < innerHeight * 0.92 && r.bottom > 0) reveal(el);
+      });
+    };
+    var queueSweep = function () { if (!sweepQueued && pending.length) { sweepQueued = true; requestAnimationFrame(sweep); } };
+    addEventListener('scroll', queueSweep, { passive: true });
+    addEventListener('resize', queueSweep);
+    addEventListener('load', queueSweep);
+    queueSweep();
+  }
+
+  /* ---- pointer tilt on service cards: a few degrees toward the cursor, one rAF write per frame ---- */
+  if (canHover && !calm) {
+    document.querySelectorAll('.svc').forEach(function (el) {
+      var raf = 0;
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(function () {
+          el.style.transform = 'perspective(900px) rotateX(' + (-y * 4).toFixed(2) + 'deg) rotateY(' + (x * 4).toFixed(2) + 'deg) translateY(-2px)';
+        });
+      });
+      el.addEventListener('pointerleave', function () { cancelAnimationFrame(raf); el.style.transform = ''; });
+    });
+  }
+
   /* ---- one-shot entrances: fire once, then stop observing ---- */
   var els = document.querySelectorAll('[data-once]');
   if (!('IntersectionObserver' in window)) {

@@ -41,9 +41,8 @@
         errors: (win.__errs || [])
       });
       var base = JSON.parse(out.textContent);
-      deep(d, win, function (x) { for (var k in x) base[k] = x[k]; out.textContent = JSON.stringify(base); });
-    } catch (e) { out.textContent = JSON.stringify({ error: String(e) }); }
-    f.style.height = Math.min(de0(), 6000) + 'px';
+      deep(d, win, function (x) { for (var k in x) base[k] = x[k]; out.textContent = JSON.stringify(base); f.style.height = Math.min(de0(), 6000) + 'px'; });
+    } catch (e) { out.textContent = JSON.stringify({ error: String(e) }); f.style.height = Math.min(de0(), 6000) + 'px'; }
   }
 
   /* deep audit: open every accordion, scroll the page to fire reveals, then look for empty or stuck UI */
@@ -54,7 +53,7 @@
     qs.forEach(function (q) { if (q.getAttribute('aria-expanded') !== 'true') q.click(); });
     var y = 0, H = d.documentElement.scrollHeight;
     (function step() {
-      if (y < H) { win.scrollTo(0, y); y += 500; return setTimeout(step, 60); }
+      if (y < H) { win.scrollTo(0, y); y += 500; return setTimeout(step, 260); }
       win.scrollTo(0, 0);
       setTimeout(function () {
         var emptyFaq = [], collapsed = [];
@@ -69,7 +68,7 @@
         var stuck = [].slice.call(d.querySelectorAll('body *')).filter(function (e) {
           var r = e.getBoundingClientRect(); if (!(r.width > 20 && r.height > 12 && vis(e))) return false;
           var c = getComputedStyle(e); return +c.opacity < 0.05 && !e.closest('[aria-hidden="true"],.skip,[hidden]') && (e.innerText || '').trim().length > 10;
-        }).slice(0, 5).map(function (e) { return e.tagName.toLowerCase() + '.' + String(e.className).split(' ')[0]; });
+        }).slice(0, 5).map(function (e) { return e.tagName.toLowerCase() + '.' + String(e.className).replace(/\s+/g, '.') + '@' + Math.round(e.getBoundingClientRect().top); });
         var emptyBlocks = [].slice.call(d.querySelectorAll('main .card, main .tier, main .step, main .tab-panel, main [role=tabpanel], main li, main section')).filter(function (e) {
           return vis(e) && e.getBoundingClientRect().height > 0 && !e.innerText.trim() && !e.querySelector('img,svg,canvas,video,input,iframe,picture');
         }).slice(0, 5).map(function (e) { return e.tagName.toLowerCase() + '.' + String(e.className).split(' ')[0]; });
@@ -90,7 +89,7 @@
         }).length;
         var svc = d.querySelectorAll('.svc').length;
         cb({ stackBroken: stackBroken, svcCards: svc, faq: qs.length, emptyFaq: emptyFaq, collapsedFaq: collapsed, brokenImgs: broken, stuckHidden: stuck, emptyBlocks: emptyBlocks, emptyPanels: emptyPanels, placeholders: ph, badLinks: badLinks, clipped: clipped });
-      }, 700);
+      }, 1600);
     })();
   }
   function de0() { try { return f.contentDocument.documentElement.scrollHeight; } catch (e) { return h; } }

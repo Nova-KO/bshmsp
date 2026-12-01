@@ -678,3 +678,26 @@ html[data-audience="co"] :is(.link,.prose a,.stat b,.rotate>span,.foot-card ul a
 @media(max-width:860px){.steps.stack>.step{top:calc(88px + var(--i,0) * 10px);min-height:0}}
 .steps.stack>.step{box-shadow:0 -10px 24px -14px rgba(28,25,23,.22),var(--sh-card)}
 html[data-audience="co"] .steps.stack>.step{box-shadow:0 -10px 24px -12px rgba(0,0,0,.6),var(--sh-card)}
+
+/* ---- more motion: all transform/opacity, all off under reduced motion ---- */
+.scroll-bar{position:fixed;left:0;top:0;width:100%;height:3px;background:var(--brand);transform:scaleX(0);transform-origin:left center;z-index:70;pointer-events:none}
+.js .reveal{opacity:0;transform:translateY(18px)}
+.js .reveal.in{opacity:1;transform:none;transition:opacity 620ms var(--ease-out) var(--rd,0ms),transform 620ms var(--ease-out) var(--rd,0ms)}
+.btn svg{transition:transform var(--d-tip) var(--ease-out)}
+.svc-more svg{transition:transform var(--d-tip) var(--ease-out)}
+@media(hover:hover) and (pointer:fine){
+  .btn:hover svg,.svc:hover .svc-more svg{transform:translateX(3px)}
+  .svc{transition:transform var(--d-panel) var(--ease-out),box-shadow var(--d-panel) var(--ease-out)}
+  .svc:hover{box-shadow:var(--sh-card),0 18px 40px -16px rgba(28,25,23,.22)}
+  html[data-audience="co"] .svc:hover{box-shadow:var(--sh-card),0 18px 40px -16px rgba(0,0,0,.7)}
+}
+/* page-to-page cross-fade; the floating nav stays put */
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .nav{view-transition-name:site-nav}
+  ::view-transition-old(root){animation:vtOut 160ms ease both}
+  ::view-transition-new(root){animation:vtIn 320ms var(--ease-out) both}
+  @keyframes vtOut{to{opacity:0}}
+  @keyframes vtIn{from{opacity:0;transform:translateY(8px)}}
+}
+@media(prefers-reduced-motion:reduce){.scroll-bar{display:none}.js .reveal{opacity:1;transform:none}}

@@ -2,7 +2,7 @@
 # Layout probe + screenshot for one page, one audience, one width.
 #   tools/probe.sh /services/it-support co 375           -> JSON metrics
 #   tools/probe.sh /pricing np 1440 out.png 2400         -> metrics + screenshot
-# audience: np | co.  Needs the dev server on :4173 (preview "site").
+# audience: np | co.  PROBE_MOTION=1 keeps animations on (default forces reduced motion).  Needs the dev server on :4173 (preview "site").
 # Uses an isolated Chrome profile and blocks third-party hosts (except fonts), so
 # parallel runs and the shared browser pane never interfere.
 set -uo pipefail
@@ -15,7 +15,7 @@ URL="$BASE?url=$ENC&w=$W&h=$H&for=$FOR"
 PROF="$(mktemp -d)"; TMP="$(mktemp)"; trap 'kill $CPID 2>/dev/null; rm -rf "$PROF" "$TMP"' EXIT
 FLAGS=(--host-resolver-rules="MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1, EXCLUDE fonts.googleapis.com, EXCLUDE fonts.gstatic.com"
   --headless=new --disable-gpu --hide-scrollbars --no-first-run --user-data-dir="$PROF"
-  --force-prefers-reduced-motion --window-size=$((W>500?W:500)),$((H+60)) --virtual-time-budget=9000)
+  ${PROBE_MOTION:+} $([ -z "${PROBE_MOTION:-}" ] && echo --force-prefers-reduced-motion) --window-size=$((W>500?W:500)),$((H+60)) --virtual-time-budget=9000)
 
 "$CHROME" "${FLAGS[@]}" --dump-dom "$URL" >"$TMP" 2>/dev/null & CPID=$!
 for _ in $(seq 1 60); do grep -q '</pre>' "$TMP" 2>/dev/null && break; sleep 0.5; done
