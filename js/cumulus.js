@@ -470,7 +470,7 @@
     var d = document.documentElement;
     if (!d.hasAttribute('data-swarm-pending')) return;
     if (window.SwarmBuild || document.querySelector('script[src*="swarm-build"]')) return;
-    var ROOTS = '#main, .svc-cards, .steps, .faq, .grid-2, .grid-3, .bento, [data-beam], .beam-col';
+    var ROOTS = '#main, .site-foot, .foot-card, .svc-cards, .steps, .faq, .grid-2, .grid-3, .bento, [data-beam], .beam-col';
     var release = function () { d.removeAttribute('data-swarm-pending'); };
     function layerOf(el) {
       for (var n = el; n && n.parentElement; n = n.parentElement) {
