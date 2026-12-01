@@ -576,6 +576,119 @@
     });
   }
 
+  /* ---- animated beam: SVG paths from each source node to a hub and from the hub to each result node.
+     A lit segment (dash on a 0-1 pathLength) travels each path; inbound beams run first, the hub pulses as they land,
+     then outbound beams run and their nodes glow on arrival. Rebuilt on resize (ResizeObserver), paused when off-screen
+     or the tab is hidden, drawn static under reduced motion. Hover or focus a node to light just its beam. ---- */
+  (function () {
+    var boxes = [].slice.call(document.querySelectorAll('[data-beam]'));
+    if (!boxes.length) return;
+    var NS = 'http://www.w3.org/2000/svg', PERIOD = 5200, LEN = 0.26, TRAVEL = 0.4, uid = 0;
+    var ease = 'cubic-bezier(.45,0,.2,1)';
+    function el(name, attrs) {
+      var n = document.createElementNS(NS, name);
+      for (var k in attrs) n.setAttribute(k, attrs[k]);
+      return n;
+    }
+    boxes.forEach(function (box) {
+      var svg = box.querySelector('.beam-svg'), hub = box.querySelector('[data-beam-hub]');
+      var ins = [].slice.call(box.querySelectorAll('[data-beam-from]'));
+      var outs = [].slice.call(box.querySelectorAll('[data-beam-to]'));
+      if (!svg || !hub || !ins.length || !outs.length) return;
+      var anims = [], onScreen = false, queued = false;
+
+      /* point on a node's edge (r, l, t, b) in box coordinates: beams run edge to edge so the whole pulse is visible */
+      function edge(n, b, side) {
+        var r = n.getBoundingClientRect();
+        var cx = r.left - b.left + r.width / 2, cy = r.top - b.top + r.height / 2;
+        if (side === 'r') return { x: r.right - b.left, y: cy };
+        if (side === 'l') return { x: r.left - b.left, y: cy };
+        if (side === 't') return { x: cx, y: r.top - b.top };
+        return { x: cx, y: r.bottom - b.top };
+      }
+      function route(a, b, vertical) {
+        if (vertical) { var my = (a.y + b.y) / 2; return 'M' + a.x + ' ' + a.y + 'C' + a.x + ' ' + my + ' ' + b.x + ' ' + my + ' ' + b.x + ' ' + b.y; }
+        var mx = (a.x + b.x) / 2;
+        return 'M' + a.x + ' ' + a.y + 'C' + mx + ' ' + a.y + ' ' + mx + ' ' + b.y + ' ' + b.x + ' ' + b.y;
+      }
+      function hook(node, track) {
+        var on = function () { track.classList.add('on'); }, off = function () { track.classList.remove('on'); };
+        node.addEventListener('pointerenter', on); node.addEventListener('pointerleave', off);
+      }
+      function build() {
+        queued = false;
+        anims.forEach(function (a) { a.cancel(); }); anims = [];
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+        var b = box.getBoundingClientRect();
+        if (!b.width || !b.height) return;
+        svg.setAttribute('viewBox', '0 0 ' + b.width + ' ' + b.height);
+        var vertical = getComputedStyle(box).getPropertyValue('--beam-axis').trim() === 'y';
+        var defs = el('defs', {});
+        svg.appendChild(defs);
+
+        function beam(from, to, phase, node, endNode) {
+          var d = route(from, to, vertical), id = 'beam' + (uid++);
+          var g = el('linearGradient', { id: id, gradientUnits: 'userSpaceOnUse', x1: from.x, y1: from.y, x2: to.x, y2: to.y });
+          g.appendChild(el('stop', { offset: '0', style: 'stop-color:var(--brand)' }));
+          g.appendChild(el('stop', { offset: '1', style: 'stop-color:var(--mint,var(--brand))' }));
+          defs.appendChild(g);
+          var track = el('path', { d: d, class: 'beam-track' });
+          var lit = el('path', { d: d, class: 'beam-lit', pathLength: 1, stroke: 'url(#' + id + ')', 'stroke-dasharray': LEN + ' 2' });
+          svg.appendChild(track); svg.appendChild(lit);
+          if (node) hook(node, track);
+          if (calm) { lit.style.strokeDasharray = 'none'; lit.style.opacity = '.5'; return; }
+          lit.style.strokeDashoffset = LEN;
+          anims.push(lit.animate([
+            { strokeDashoffset: LEN, opacity: 0, offset: 0 },
+            { opacity: 1, offset: TRAVEL * 0.15 },
+            { strokeDashoffset: -1, opacity: 1, offset: TRAVEL, easing: 'linear' },
+            { strokeDashoffset: -1, opacity: 0, offset: 1 }
+          ], { duration: PERIOD, delay: phase * PERIOD, iterations: Infinity, easing: ease }));
+          if (endNode) {   /* the node glows as the beam lands */
+            var at = Math.min(0.9, phase + TRAVEL), cl = function (v) { return Math.min(1, Math.max(0, v)); };
+            anims.push(endNode.animate([
+              { boxShadow: '0 0 0 0 transparent', offset: 0 },
+              { boxShadow: '0 0 0 0 transparent', offset: cl(at - 0.02) },
+              { boxShadow: '0 0 0 4px color-mix(in srgb, var(--brand) 28%, transparent)', offset: cl(at + 0.03) },
+              { boxShadow: '0 0 0 0 transparent', offset: cl(at + 0.12) },
+              { boxShadow: '0 0 0 0 transparent', offset: 1 }
+            ], { duration: PERIOD, iterations: Infinity }));
+          }
+        }
+        var a = vertical ? ['b', 't', 'b', 't'] : ['r', 'l', 'r', 'l'];   /* in-node exit, hub entry, hub exit, out-node entry */
+        var outStart = 0.46;
+        if (vertical) {   /* stacked layout: one trunk beam per group, so beams never pass behind other nodes */
+          beam(edge(ins[0].parentElement, b, 'b'), edge(hub, b, 't'), 0, null, null);
+          beam(edge(hub, b, 'b'), edge(outs[0].parentElement, b, 't'), outStart, null, null);
+        } else {
+          ins.forEach(function (n, i) { beam(edge(n, b, a[0]), edge(hub, b, a[1]), i * 0.04, n, null); });
+          outs.forEach(function (n, j) { beam(edge(hub, b, a[2]), edge(n, b, a[3]), outStart + j * 0.04, n, n); });
+        }
+        if (!calm) {   /* hub pulse while the inbound beams land */
+          var land = TRAVEL + 0.02, end = Math.min(0.9, TRAVEL + (vertical ? 0 : ins.length - 1) * 0.04 + 0.14);
+          anims.push(hub.animate([
+            { transform: 'scale(1)', offset: 0 }, { transform: 'scale(1)', offset: land },
+            { transform: 'scale(1.07)', offset: (land + end) / 2 }, { transform: 'scale(1)', offset: end }, { transform: 'scale(1)', offset: 1 }
+          ], { duration: PERIOD, iterations: Infinity }));
+        }
+        sync();
+      }
+      function sync() {
+        var run = onScreen && !document.hidden;
+        anims.forEach(function (a) { if (run) a.play(); else a.pause(); });
+      }
+      function queue() { if (!queued) { queued = true; requestAnimationFrame(build); } }
+
+      if ('ResizeObserver' in window) new ResizeObserver(queue).observe(box); else addEventListener('resize', queue);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; sync(); }, { rootMargin: '80px' }).observe(box);
+      } else { onScreen = true; }
+      document.addEventListener('visibilitychange', sync);
+      queue();
+    });
+  })();
+
   /* ---- one-shot entrances: fire once, then stop observing ---- */
   var els = document.querySelectorAll('[data-once]');
   if (!('IntersectionObserver' in window)) {
