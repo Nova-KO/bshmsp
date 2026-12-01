@@ -33,6 +33,15 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="Xnj3UYSo1lJU5yuMIW7O4g" async></script>
 <!-- cumulus.js sets no cookies; exempt it from Cookiebot auto-blocking so the page never waits on consent -->
 <script src="/js/cumulus.js" defer data-cookieconsent="ignore"></script>
+<!-- swarm-build gate: desktop pointer + motion allowed only, and never on pages marked data-no-swarm (forms, admin). Content stays hidden
+     until the engine mounts (js/cumulus.js loads it); the attribute is removed after 6s if it never does, so a page can not stay blank. -->
+<style>[data-swarm-pending] #main > :not([data-swarm="skip"]){opacity:0}</style>
+<script data-cookieconsent="ignore">
+(function(){var d=document.documentElement;
+if(d.hasAttribute('data-no-swarm'))return;
+if(matchMedia('(min-width:900px) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute('data-swarm-pending')},6000);}})();
+</script>
 <!-- /@head -->
 <title>Digital transformation for nonprofits | BSH Technologies</title>
 <meta name="description" content="A practical roadmap for Indian nonprofits: find the slowest jobs, fix the basics, choose donor and field-data tools, and budget IT into grant proposals.">

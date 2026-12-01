@@ -462,6 +462,42 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(rebuild);
   })();
 
+  /* ---- swarm-build on every page (home mounts its own copy): the head partial sets data-swarm-pending on desktop with a pointer
+     and motion allowed. The engine is fetched only then, so phones and reduced-motion visitors never download it. Cards, steps,
+     FAQ rows and beam nodes are extra roots, so each one builds on its own. Widgets that rewrite their own text are swept in
+     ("media") instead of retyped. ---- */
+  (function () {
+    var d = document.documentElement;
+    if (!d.hasAttribute('data-swarm-pending')) return;
+    if (window.SwarmBuild || document.querySelector('script[src*="swarm-build"]')) return;
+    var ROOTS = '#main, .svc-cards, .steps, .faq, .grid-2, .grid-3, .bento, [data-beam], .beam-col';
+    var release = function () { d.removeAttribute('data-swarm-pending'); };
+    function layerOf(el) {
+      for (var n = el; n && n.parentElement; n = n.parentElement) {
+        if (n.parentElement.matches(ROOTS)) return n;
+      }
+      return null;
+    }
+    function tag() {
+      [].slice.call(document.querySelectorAll('[data-typed],[data-count],[data-scramble],.rotate,.words,.stage,.faq-item,.tiers,.mq')).forEach(function (el) {
+        var layer = el.classList.contains('faq-item') ? el : layerOf(el);
+        if (layer && !layer.hasAttribute('data-swarm')) layer.setAttribute('data-swarm', el.classList.contains('mq') ? 'skip' : 'media');
+      });
+    }
+    var s = document.createElement('script');
+    s.src = '/js/swarm-build.js';
+    s.setAttribute('data-cookieconsent', 'ignore');
+    s.onload = function () {
+      if (!window.SwarmBuild) return release();
+      try {
+        tag();
+        window.SwarmBuild.mount({ root: ROOTS, logo: '/images/favicon.png', hint: '', start: 'immediate', agents: 12, finale: 'flock' });
+      } catch (e) { release(); }
+    };
+    s.onerror = release;
+    document.head.appendChild(s);
+  })();
+
   /* ---- scroll progress bar: a 3px line at the top, scaled by how far down the page you are ---- */
   if (!calm) {
     var bar = document.createElement('div');
@@ -483,7 +519,7 @@
   /* ---- scroll reveal: below-the-fold headings, cards and FAQ rows fade up once, staggered per group.
      Skipped on pages that run swarm-build, for reduced motion, and without IntersectionObserver.
      Classes are removed afterwards so hover transitions go back to normal. ---- */
-  if (!calm && 'IntersectionObserver' in window && !document.querySelector('[data-swarm]')) {
+  if (!calm && 'IntersectionObserver' in window && !document.querySelector('[data-swarm]') && !document.documentElement.hasAttribute('data-swarm-pending')) {
     var first = document.querySelector('main > :first-child');
     var targets = [].slice.call(document.querySelectorAll(
       'main .sec-head, main .card, main .svc-cards > li, main .faq-item, main .index li, main .prose > h2'
