@@ -337,7 +337,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
   <!-- ================= non-profit view ================= -->
   <!-- beam: tools flow into BSH and out as controls kept in order (css/cumulus.css .beam, js/cumulus.js [data-beam]).
        data-swarm="media": swarm-build sweeps it in without retyping text, so the beam endpoints stay put -->
-  <section class="wrap sec" data-swarm="media" aria-labelledby="beam-h">
+  <section class="wrap sec" aria-labelledby="beam-h">
     <div class="sec-head rise" data-once>
       <div>
         <h2 class="h2" id="beam-h" data-aud="np">Your tools in, a checked setup out</h2>
@@ -361,7 +361,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
         <li class="beam-node" data-beam-to><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Phones locked and wipeable</li>
         <li class="beam-node" data-beam-to><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Wi-Fi and firewall monitored</li>
       </ul>
-      <svg class="beam-svg" aria-hidden="true"></svg>
+      <svg class="beam-svg" aria-hidden="true" data-swarm="skip"></svg>
     </figure>
     <figure class="card beam rise" style="--d:1" data-once data-beam data-aud="co" aria-label="Your stack connects to BSH, which keeps access, devices, backups and evidence in order">
       <ul class="beam-col" aria-label="Your tools">
@@ -378,7 +378,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
         <li class="beam-node" data-beam-to><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Backups with a written restore test</li>
         <li class="beam-node" data-beam-to><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Evidence ready for customer questionnaires</li>
       </ul>
-      <svg class="beam-svg" aria-hidden="true"></svg>
+      <svg class="beam-svg" aria-hidden="true" data-swarm="skip"></svg>
     </figure>
     <p class="beam-note">Illustration of how the work flows, not a live system.</p>
   </section>
@@ -834,7 +834,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
 <script data-cookieconsent="ignore">
 (function(){var d=document.documentElement;
 if(!d.hasAttribute('data-swarm-pending')||!window.SwarmBuild)return d.removeAttribute('data-swarm-pending');
-SwarmBuild.mount({root:'#main',logo:'/images/favicon.png',hint:'Scroll to build',agents:12,autoStart:6000,finale:'flock'});})();
+SwarmBuild.mount({root:'#main, [data-beam], .beam-col',logo:'/images/favicon.png',hint:'Scroll to build',agents:12,autoStart:6000,finale:'flock'});})();
 </script>
 </body>
 </html>

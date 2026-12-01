@@ -595,7 +595,7 @@
       var ins = [].slice.call(box.querySelectorAll('[data-beam-from]'));
       var outs = [].slice.call(box.querySelectorAll('[data-beam-to]'));
       if (!svg || !hub || !ins.length || !outs.length) return;
-      var anims = [], onScreen = false, queued = false;
+      var anims = [], paths = [], onScreen = false, queued = false;
 
       /* point on a node's edge (r, l, t, b) in box coordinates: beams run edge to edge so the whole pulse is visible */
       function edge(n, b, side) {
@@ -617,7 +617,7 @@
       }
       function build() {
         queued = false;
-        anims.forEach(function (a) { a.cancel(); }); anims = [];
+        anims.forEach(function (a) { a.cancel(); }); anims = []; paths = [];
         while (svg.firstChild) svg.removeChild(svg.firstChild);
         var b = box.getBoundingClientRect();
         if (!b.width || !b.height) return;
@@ -626,15 +626,16 @@
         var defs = el('defs', {});
         svg.appendChild(defs);
 
-        function beam(from, to, phase, node, endNode) {
+        function beam(from, to, phase, node, endNode, needs) {
           var d = route(from, to, vertical), id = 'beam' + (uid++);
           var g = el('linearGradient', { id: id, gradientUnits: 'userSpaceOnUse', x1: from.x, y1: from.y, x2: to.x, y2: to.y });
           g.appendChild(el('stop', { offset: '0', style: 'stop-color:var(--brand)' }));
           g.appendChild(el('stop', { offset: '1', style: 'stop-color:var(--mint,var(--brand))' }));
           defs.appendChild(g);
-          var track = el('path', { d: d, class: 'beam-track' });
+          var track = el('path', { d: d, class: 'beam-track', pathLength: 1 });
           var lit = el('path', { d: d, class: 'beam-lit', pathLength: 1, stroke: 'url(#' + id + ')', 'stroke-dasharray': LEN + ' 2' });
           svg.appendChild(track); svg.appendChild(lit);
+          paths.push({ track: track, lit: lit, needs: needs, shown: false });
           if (node) hook(node, track);
           if (calm) { lit.style.strokeDasharray = 'none'; lit.style.opacity = '.5'; return; }
           lit.style.strokeDashoffset = LEN;
@@ -658,12 +659,13 @@
         var a = vertical ? ['b', 't', 'b', 't'] : ['r', 'l', 'r', 'l'];   /* in-node exit, hub entry, hub exit, out-node entry */
         var outStart = 0.46;
         if (vertical) {   /* stacked layout: one trunk beam per group, so beams never pass behind other nodes */
-          beam(edge(ins[0].parentElement, b, 'b'), edge(hub, b, 't'), 0, null, null);
-          beam(edge(hub, b, 'b'), edge(outs[0].parentElement, b, 't'), outStart, null, null);
+          beam(edge(ins[0].parentElement, b, 'b'), edge(hub, b, 't'), 0, null, null, ins.concat(hub));
+          beam(edge(hub, b, 'b'), edge(outs[0].parentElement, b, 't'), outStart, null, null, [hub].concat(outs));
         } else {
-          ins.forEach(function (n, i) { beam(edge(n, b, a[0]), edge(hub, b, a[1]), i * 0.04, n, null); });
-          outs.forEach(function (n, j) { beam(edge(hub, b, a[2]), edge(n, b, a[3]), outStart + j * 0.04, n, n); });
+          ins.forEach(function (n, i) { beam(edge(n, b, a[0]), edge(hub, b, a[1]), i * 0.04, n, null, [n, hub]); });
+          outs.forEach(function (n, j) { beam(edge(hub, b, a[2]), edge(n, b, a[3]), outStart + j * 0.04, n, n, [hub, n]); });
         }
+        refresh(true);
         if (!calm) {   /* hub pulse while the inbound beams land */
           var land = TRAVEL + 0.02, end = Math.min(0.9, TRAVEL + (vertical ? 0 : ins.length - 1) * 0.04 + 0.14);
           anims.push(hub.animate([
@@ -672,6 +674,23 @@
           ], { duration: PERIOD, iterations: Infinity }));
         }
         sync();
+      }
+      /* swarm-build hides each node and the hub until it has built them ([data-swarm-hidden]); a beam is only
+         shown, and draws itself in, once both of its endpoints exist. Without swarm everything shows at once. */
+      function built(n) { return !n.closest('[data-swarm-hidden]'); }
+      function refresh(first) {
+        paths.forEach(function (p) {
+          if (p.shown) return;
+          if (p.needs.every(built)) {
+            p.shown = true;
+            p.track.style.visibility = ''; p.lit.style.visibility = '';
+            if (!first && !calm) {
+              p.track.animate([{ strokeDasharray: '1 1', strokeDashoffset: 1 }, { strokeDasharray: '1 1', strokeDashoffset: 0 }], { duration: 650, easing: ease });
+            }
+          } else {
+            p.track.style.visibility = 'hidden'; p.lit.style.visibility = 'hidden';
+          }
+        });
       }
       function sync() {
         var run = onScreen && !document.hidden;
@@ -685,6 +704,9 @@
         new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; sync(); }, { rootMargin: '80px' }).observe(box);
       } else { onScreen = true; }
       document.addEventListener('visibilitychange', sync);
+      if ('MutationObserver' in window) {
+        new MutationObserver(function () { refresh(false); }).observe(box, { subtree: true, attributes: true, attributeFilter: ['data-swarm-hidden'] });
+      }
       queue();
     });
   })();
