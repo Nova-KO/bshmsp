@@ -156,7 +156,7 @@ svg{display:block}
 /* ---- footer ---- */
 .site-foot{padding-top:var(--section);padding-bottom:40px}
 .foot-card{display:grid;grid-template-columns:minmax(220px,1.4fr) repeat(auto-fit,minmax(150px,1fr));gap:32px;padding:clamp(28px,4vw,48px)}
-.foot-card h2{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-bottom:12px}
+.foot-card .foot-h{font-size:12px;font-weight:600;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 12px}
 .foot-card ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
 .foot-card ul a:hover{color:var(--brand)}
 .foot-brand img{height:34px;width:auto;margin-bottom:14px}

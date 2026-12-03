@@ -22,8 +22,9 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
 <script data-cookieconsent="ignore">(function(){var l=document.getElementById('site-icon');if(l&&document.documentElement.getAttribute('data-audience')==='co')l.href='/images/favicon-dark.png'})();</script>
 <link rel="apple-touch-icon" href="/images/bsh-technologies.png">
 <link rel="manifest" href="/manifest.json">
+<link rel="alternate" type="application/rss+xml" title="BSH Technologies blog" href="/feed.xml">
 <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.min.css?v=d3eba1c6">
+<link rel="stylesheet" href="/css/site.min.css?v=d8f12537">
 <!-- Consent Mode v2: everything starts denied; Cookiebot (async, so it never blocks first paint) sends the visitor's choice with gtag('consent','update'). -->
 <script data-cookieconsent="ignore">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</script>
 <!-- Third-party tags (Cookiebot, gtag, GTM, Ahrefs) load on the visitor's first touch, scroll, key press or mouse move, never on a timer.
@@ -88,6 +89,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
       "image": "https://bshtechnologies.in/images/og/blog-nonprofit-compliance-technology.png",
       "inLanguage": "en-IN",
       "articleSection": "Compliance",
+      "wordCount": 1370,
       "timeRequired": "PT7M",
       "author": {
         "@type": "Organization",
@@ -265,7 +267,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
     <div class="article">
       <article class="card prose" aria-labelledby="post-h">
         <!-- @art -->
-        <figure class="art-card art-cover"><img data-aud="np" src="/images/art/blog-nonprofit-compliance-technology-light-1400.webp" srcset="/images/art/blog-nonprofit-compliance-technology-light-700.webp 700w, /images/art/blog-nonprofit-compliance-technology-light-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A clipboard with ticks, a shield and a small folder" decoding="async"><img data-aud="co" src="/images/art/blog-nonprofit-compliance-technology-dark-1400.webp" srcset="/images/art/blog-nonprofit-compliance-technology-dark-700.webp 700w, /images/art/blog-nonprofit-compliance-technology-dark-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A clipboard with ticks, a shield and a small folder" decoding="async"></figure>
+        <figure class="art-card art-cover"><img data-aud="np" src="/images/art/blog-nonprofit-compliance-technology-light-1400.webp" srcset="/images/art/blog-nonprofit-compliance-technology-light-700.webp 700w, /images/art/blog-nonprofit-compliance-technology-light-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A clipboard with ticks, a shield and a small folder" fetchpriority="high" decoding="async"><img data-aud="co" src="/images/art/blog-nonprofit-compliance-technology-dark-1400.webp" srcset="/images/art/blog-nonprofit-compliance-technology-dark-700.webp 700w, /images/art/blog-nonprofit-compliance-technology-dark-1400.webp 1400w" sizes="(min-width:1240px) 1176px, calc(100vw - 32px)" width="1400" height="788" alt="A clipboard with ticks, a shield and a small folder" loading="lazy" decoding="async"></figure>
         <!-- /@art -->
         <aside class="aud-note" data-aud="co"><p class="label">For companies</p><p>The donor-statement, FCRA and CSR-1 rows in the table are non-profit rules, so skip them. The DPDP Act, CERT-In log retention, email authentication, vendor questions and evidence folder apply to a company as written. SOC 2 and ISO 27001 are not Indian legal requirements, but customers may ask for them. Start with the data inventory and the access list, then see our <a href="/services/compliance-readiness">compliance readiness service</a>.</p></aside>
         <p>Most of a nonprofit's compliance load in India is financial and legal, but all of it depends on clean IT: donor records that export correctly, separate books for foreign funds, access that is removed when staff leave and backups that restore. This post lists the main rules and what each one needs from your systems. We checked every item against the linked sources on 3 October 2026. Rules change, and none of this is legal advice, so confirm with your CA or lawyer.</p>
@@ -372,7 +374,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
       <p data-aud="co">Managed IT, DevOps and security for software companies, agencies and growing teams across India.</p>
     </div>
     <nav aria-labelledby="f-services">
-      <h2 id="f-services">Services</h2>
+      <p class="foot-h" id="f-services">Services</p>
       <ul>
         <li><a href="/services">All services</a></li>
         <li data-aud="co"><a href="/services/devops-and-cloud-engineering">DevOps and cloud engineering</a></li>
@@ -386,7 +388,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
       </ul>
     </nav>
     <nav aria-labelledby="f-industries" data-aud="co">
-      <h2 id="f-industries">Industries</h2>
+      <p class="foot-h" id="f-industries">Industries</p>
       <ul>
         <li><a href="/industries/software-companies">Software companies</a></li>
         <li><a href="/industries/digital-marketing-agencies">Digital marketing agencies</a></li>
@@ -396,7 +398,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
       </ul>
     </nav>
     <nav aria-labelledby="f-company">
-      <h2 id="f-company">Company</h2>
+      <p class="foot-h" id="f-company">Company</p>
       <ul>
         <li><a href="/about">About</a></li>
         <li><a href="/blog">Blog</a></li>
@@ -407,7 +409,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
       </ul>
     </nav>
     <div>
-      <h2>Contact</h2>
+      <p class="foot-h">Contact</p>
       <ul>
         <li><a href="mailto:info@bshtechnologies.in">info@bshtechnologies.in</a></li>
         <li><a href="tel:+917356992173">+91 73569 92173</a></li>
