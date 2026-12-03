@@ -383,6 +383,9 @@ select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xml
   animation:blurRise 640ms var(--ease-out) forwards;animation-delay:calc(var(--d,0) * 80ms)}
 /* ^ the first screen plays from CSS alone: it must not wait for the deferred script to add .run (that held the LCP text back) */
 @keyframes blurRise{to{opacity:1;transform:none;filter:blur(0)}}
+/* the hero paragraph is the largest text on the first screen (the LCP element): it slides up but is visible from the first frame */
+.js main>:first-child .hero-split>.rise{opacity:1;filter:none;animation-name:slideUp}
+@keyframes slideUp{from{transform:translateY(14px)}to{transform:none}}
 .stage>*{opacity:0;transform:translateY(10px) scale(.96)}
 .run .stage>*{animation:bubIn 380ms var(--ease-out) forwards;animation-delay:calc(var(--s,0) * 1ms + .9s)}
 @keyframes bubIn{to{opacity:1;transform:none}}
