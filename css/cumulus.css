@@ -391,6 +391,14 @@ select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xml
 /* the swarm intro hint sits on the light page: darken it for 4.5:1 (dark audience keeps the lighter grey on its dark ground) */
 html:not([data-audience="co"]) #swarm-ov .sw-hint{color:#565b62;animation:none;opacity:1}
 @keyframes bubIn{to{opacity:1;transform:none}}
+/* the first screen's chat plays from CSS alone, like the headline: it must not wait for the deferred script to add .run (on a slow phone that
+   held the visible chat back ~3s). The stagger is fixed here, so the script never changes a delay under a running animation. */
+.js main>:first-child .stage>*{animation:bubIn 380ms var(--ease-out) forwards;animation-delay:calc(var(--s,0) * 1ms + .12s)}
+.js main>:first-child .stage>:nth-child(2){--s:60}
+.js main>:first-child .stage>:nth-child(3){--s:140}
+.js main>:first-child .stage>:nth-child(4){--s:200}
+.js main>:first-child .stage>:nth-child(5){--s:300}
+.js main>:first-child .stage>:nth-child(n+6){--s:380}
 
 /* ---- reduced motion: jump to the finished state, never hide ---- */
 @media (prefers-reduced-motion:reduce){

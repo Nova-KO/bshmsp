@@ -377,7 +377,9 @@
          word. Section headings stay still on purpose: the same entrance on
          every section reads as template motion. ---- */
   var WORD_STAGGER_CAP = 10;
-  document.querySelectorAll('main > :first-child h1, .final h2').forEach(function (h) {
+  /* the opening h1 is deliberately not split: CSS already rises it on the first frame, and splitting it here (after the deferred script
+     runs, late on a slow phone) hid it again and replayed it word by word, which held the page's visual completeness back to ~4s */
+  document.querySelectorAll('.final h2').forEach(function (h) {
     var i = 0;
     [].slice.call(h.childNodes).forEach(function (n) {
       if (n.nodeType === 1) {                       /* e.g. the .hl marker: one unit */
@@ -414,6 +416,7 @@
   var TYPE_DOTS_MS = 180, TYPE_MS_PER_CHAR = 4, TYPE_MAX_MS = 260;
   function typeDuration(len) { return Math.min(TYPE_MAX_MS, len * TYPE_MS_PER_CHAR); }
   document.querySelectorAll('[data-typed]').forEach(function (b) {
+    if (b.closest('main > :first-child')) return;   /* first screen: the finished text stays put (see .stage in cumulus.css) */
     var full = b.textContent.trim();
     b._full = full;
     /* keep the bubble as tall as its finished text while it types, so the chat does not grow and push the hero around */
@@ -454,6 +457,7 @@
   /* short on purpose: the first screen is judged on how fast it is visually complete, so the whole chat settles in ~1.2s (STAGE_BASE_MS mirrors the .stage delay in cumulus.css) */
   var STAGE_STEP_MS = 140, STAGE_BASE_MS = 120, BUBBLE_IN_MS = 380;
   document.querySelectorAll('.stage').forEach(function (s) {
+    if (s.closest('main > :first-child')) return;   /* first screen is staggered in CSS */
     var extra = 0;
     [].forEach.call(s.children, function (c, i) {
       var at = Math.floor(i / 2) * STAGE_STEP_MS + (i % 2) * 60 + extra;
