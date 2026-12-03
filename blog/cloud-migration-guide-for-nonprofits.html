@@ -26,7 +26,7 @@ if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]
 <link rel="stylesheet" href="/css/site.min.css?v=e2ad8bf4">
 <!-- Consent Mode v2: everything starts denied; Cookiebot (async, so it never blocks first paint) sends the visitor's choice with gtag('consent','update'). -->
 <script data-cookieconsent="ignore">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',true);</script>
-<!-- Third-party tags (Cookiebot, gtag, GTM, Ahrefs) load once the page is idle after `load`, or on the first touch/scroll/key, whichever is first.
+<!-- Third-party tags (Cookiebot, gtag, GTM, Ahrefs) load on the visitor's first touch, scroll, key press or mouse move, never on a timer.
      They never compete with first paint, and gtag/dataLayer calls made before then are queued and replayed. Ahrefs stays inert (text/plain)
      until Cookiebot releases it on statistics consent. -->
 <script data-cookieconsent="ignore">
@@ -38,9 +38,7 @@ add('https://analytics.ahrefs.com/analytics.js',{type:'text/plain','data-cookiec
 add('https://consent.cookiebot.com/uc.js',{id:'Cookiebot','data-cbid':'9c88c47e-a219-4bbd-a129-ab164c18cbc1','data-consentmode-defaults':'disabled'});
 add('https://www.googletagmanager.com/gtag/js?id=G-3JRYFK6W1K');
 w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});add('https://www.googletagmanager.com/gtm.js?id=GTM-MRX395N');}
-function idle(){if(w.requestIdleCallback)requestIdleCallback(go,{timeout:2500});else setTimeout(go,2000)}
-if(d.readyState==='complete')idle();else w.addEventListener('load',idle);
-['pointerdown','keydown','scroll','touchstart'].forEach(function(t){w.addEventListener(t,go,{once:true,passive:true})});
+['pointerdown','keydown','scroll','touchstart','mousemove'].forEach(function(t){w.addEventListener(t,go,{once:true,passive:true})});
 })(window,document);
 </script>
 <!-- cumulus.js sets no cookies; exempt it from Cookiebot auto-blocking so the page never waits on consent -->
