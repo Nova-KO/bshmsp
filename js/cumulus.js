@@ -5,6 +5,7 @@
   'use strict';
   var root = document.documentElement;
   root.classList.add('js');
+  root.setAttribute('data-js-ready', '');
 
   /* ---- footer year ---- */
   document.querySelectorAll('[data-year]').forEach(function (el) {
@@ -415,6 +416,8 @@
   document.querySelectorAll('[data-typed]').forEach(function (b) {
     var full = b.textContent.trim();
     b._full = full;
+    /* keep the bubble as tall as its finished text while it types, so the chat does not grow and push the hero around */
+    b.style.minHeight = b.getBoundingClientRect().height + 'px';
     b.textContent = '';
     var sr = document.createElement('span');
     sr.className = 'sr-only';
@@ -430,7 +433,7 @@
     if (b._done) return;
     b._done = true;
     var out = b._shown, full = b._full;
-    var finish = function () { out.textContent = full; out.classList.remove('typed-caret'); };
+    var finish = function () { out.textContent = full; out.classList.remove('typed-caret'); b.style.minHeight = ''; };
     if (instant()) { finish(); return; }
     setTimeout(function () {
       if (instant()) { finish(); return; }

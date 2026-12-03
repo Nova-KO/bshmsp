@@ -379,8 +379,9 @@ select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xml
 @keyframes hlInk{0%,40%{color:var(--ink)}70%,100%{color:#fff}}
 
 /* ---- scroll entrance: rise, one-shot ---- */
-.js main>:first-child .rise{opacity:0;transform:translateY(22px);filter:blur(8px)}
-.js main>:first-child .rise.run{animation:blurRise 640ms var(--ease-out) forwards;animation-delay:calc(var(--d,0) * 80ms)}
+.js main>:first-child .rise{opacity:0;transform:translateY(22px);filter:blur(8px);
+  animation:blurRise 640ms var(--ease-out) forwards;animation-delay:calc(var(--d,0) * 80ms)}
+/* ^ the first screen plays from CSS alone: it must not wait for the deferred script to add .run (that held the LCP text back) */
 @keyframes blurRise{to{opacity:1;transform:none;filter:blur(0)}}
 .stage>*{opacity:0;transform:translateY(10px) scale(.96)}
 .run .stage>*{animation:bubIn 380ms var(--ease-out) forwards;animation-delay:calc(var(--s,0) * 1ms + .9s)}
@@ -556,6 +557,7 @@ html[data-audience="co"] .aud-toggle [data-set-aud="co"]{color:#fff}
 @media (pointer:coarse){.aud-toggle button{min-height:44px}}
 
 /* inline switch injected into [data-aud-slot] on pages that have variants */
+[data-aud-slot]{min-height:52px;margin-bottom:20px} /* reserve the switch's height so filling it in (js/cumulus.js) does not push the headline down */
 .aud-slot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px;color:var(--ink-2);font-size:13.5px;font-weight:500}
 
 @media (prefers-reduced-motion:reduce){
