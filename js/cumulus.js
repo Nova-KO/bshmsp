@@ -411,7 +411,7 @@
   });
 
   /* ---- Typing Animation: prepare typed bubbles (dots first, text later) ---- */
-  var TYPE_DOTS_MS = 650, TYPE_MS_PER_CHAR = 12, TYPE_MAX_MS = 900;
+  var TYPE_DOTS_MS = 180, TYPE_MS_PER_CHAR = 4, TYPE_MAX_MS = 260;
   function typeDuration(len) { return Math.min(TYPE_MAX_MS, len * TYPE_MS_PER_CHAR); }
   document.querySelectorAll('[data-typed]').forEach(function (b) {
     var full = b.textContent.trim();
@@ -451,7 +451,8 @@
 
   /* ---- staged children: delay derived from position; a typed bubble
          pushes everything after it back by its dots + typing time ---- */
-  var STAGE_STEP_MS = 520, STAGE_BASE_MS = 900, BUBBLE_IN_MS = 380;
+  /* short on purpose: the first screen is judged on how fast it is visually complete, so the whole chat settles in ~1.2s (STAGE_BASE_MS mirrors the .stage delay in cumulus.css) */
+  var STAGE_STEP_MS = 140, STAGE_BASE_MS = 120, BUBBLE_IN_MS = 380;
   document.querySelectorAll('.stage').forEach(function (s) {
     var extra = 0;
     [].forEach.call(s.children, function (c, i) {
