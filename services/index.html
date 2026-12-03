@@ -18,7 +18,8 @@ if(!a)a=d.getAttribute('data-page-audience')==='co'?'co':'np';
 d.setAttribute('data-audience',a);
 if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]')};var cs=q('color-scheme'),tc=q('theme-color');if(cs)cs.content='dark';if(tc)tc.content='#0E0F12';}})();
 </script>
-<link rel="icon" href="/images/favicon.png" type="image/png">
+<link rel="icon" id="site-icon" href="/images/favicon.png" type="image/png">
+<script data-cookieconsent="ignore">(function(){var l=document.getElementById('site-icon');if(l&&document.documentElement.getAttribute('data-audience')==='co')l.href='/images/favicon-dark.png'})();</script>
 <link rel="apple-touch-icon" href="/images/bsh-technologies.png">
 <link rel="manifest" href="/manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,6 +44,7 @@ if(matchMedia('(min-width:900px) and (pointer:fine)').matches&&!matchMedia('(pre
 d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute('data-swarm-pending')},6000);}})();
 </script>
 <!-- /@head -->
+<link rel="stylesheet" href="/css/lab.css">
 <title>IT Support and Managed Services in India | BSH Technologies</title>
 <meta name="description" content="Help desk, security, cloud, network and backup services for non-profits and growing companies in India. Pick one to see what is covered and what is not.">
 <meta name="author" content="BSH Technologies">
@@ -110,15 +112,15 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
         <button type="button" data-menu aria-expanded="false" aria-controls="menu-services">Services
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
         <ul class="menu" id="menu-services">
-          <li data-aud="co"><a href="/services/devops-and-cloud-engineering"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><span>DevOps and cloud engineering<small>CI/CD, infrastructure, cloud cost</small></span></a></li>
-          <li data-aud="co"><a href="/services/compliance-readiness"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 7-7M5 4h9l5 5v11H5z"/></svg></span><span>Compliance readiness<small>SOC 2, ISO 27001, DPDP Act</small></span></a></li>
-          <li data-aud="co"><a href="/services/identity-and-device-management"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span>Identity and device management<small>SSO, MFA, laptops, SaaS licences</small></span></a></li>
-          <li><a href="/services/it-support"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span><span>IT support<small>Help desk for every device and account</small></span></a></li>
-          <li><a href="/services/cybersecurity"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg></span><span>Cybersecurity<small>Protect data and accounts</small></span></a></li>
-          <li><a href="/services/cloud-services"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.5A3.8 3.8 0 0 1 17.5 18z"/></svg></span><span>Cloud services<small>Microsoft 365, Google Workspace, storage</small></span></a></li>
-          <li><a href="/services/network-management"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8" fill="currentColor"/></svg></span><span>Network management<small>Wi-Fi, firewalls, monitoring</small></span></a></li>
-          <li><a href="/services/disaster-recovery"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></span><span>Disaster recovery<small>Backups you can restore</small></span></a></li>
-          <li><a href="/services/"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>All services<small>Compare what each one covers</small></span></a></li>
+          <li data-aud="co"><a href="/services/devops-and-cloud-engineering" data-covers="CI/CD pipelines|Infrastructure as code|Cloud cost review"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><span>DevOps and cloud engineering<small>CI/CD, infrastructure, cloud cost</small></span></a></li>
+          <li data-aud="co"><a href="/services/compliance-readiness" data-covers="SOC 2 evidence|ISO 27001|DPDP Act"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 7-7M5 4h9l5 5v11H5z"/></svg></span><span>Compliance readiness<small>SOC 2, ISO 27001, DPDP Act</small></span></a></li>
+          <li data-aud="co"><a href="/services/identity-and-device-management" data-covers="SSO and MFA|Laptop management|SaaS licences"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span>Identity and device management<small>SSO, MFA, laptops, SaaS licences</small></span></a></li>
+          <li><a href="/services/it-support" data-covers="Laptops and phones|Email and accounts|Joiners and leavers"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span><span>IT support<small>Help desk for every device and account</small></span></a></li>
+          <li><a href="/services/cybersecurity" data-covers="MFA|Phishing protection|Device encryption"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg></span><span>Cybersecurity<small>Protect data and accounts</small></span></a></li>
+          <li><a href="/services/cloud-services" data-covers="Microsoft 365|Google Workspace|Shared storage"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.5A3.8 3.8 0 0 1 17.5 18z"/></svg></span><span>Cloud services<small>Microsoft 365, Google Workspace, storage</small></span></a></li>
+          <li><a href="/services/network-management" data-covers="Wi-Fi|Firewalls|Monitoring"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8" fill="currentColor"/></svg></span><span>Network management<small>Wi-Fi, firewalls, monitoring</small></span></a></li>
+          <li><a href="/services/disaster-recovery" data-covers="Backups|Restore tests|Recovery plan"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></span><span>Disaster recovery<small>Backups you can restore</small></span></a></li>
+          <li><a href="/services/" data-covers="Compare services|What each covers|Where the limits are"><span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>All services<small>Compare what each one covers</small></span></a></li>
         </ul>
       </li>
       <li data-aud="co">
@@ -308,6 +310,123 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
         <span class="svc-more" aria-hidden="true">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a></li>
     </ol></div>
+  </section>
+
+  <!-- lab: four jobs drawn as the checklists we follow (css/lab.css). Panels are examples, not client data.
+       Each card builds on its own under swarm-build (.lab is a root); panels are media so their drawn text stays put. -->
+  <section class="wrap sec" aria-labelledby="lab-h">
+    <div class="sec-head rise" data-once>
+      <div>
+        <h2 class="h2" id="lab-h">How the work <span class="hl fill">gets done</span></h2>
+      </div>
+      <p class="lede">Four jobs we run every week, drawn as the checklists we follow. The panels are examples, not client data.</p>
+    </div>
+    <div class="lab">
+      <article class="lab-card lab-row">
+        <figure class="lab-pn" data-once data-swarm="media" aria-label="Example: a request loops through report, triage, fix and write-up">
+          <figcaption class="ticket-id">Example</figcaption>
+          <svg viewBox="0 0 480 320" aria-hidden="true">
+            <path class="ln draw" pathLength="1" style="--i:0" d="M302 48C356 54 388 92 394 134"/>
+            <path class="ln draw" pathLength="1" style="--i:1" d="M394 186C388 228 356 266 302 272"/>
+            <path class="ln draw" pathLength="1" style="--i:2" d="M178 272C124 266 92 228 86 186"/>
+            <path class="ln draw" pathLength="1" style="--i:3" d="M86 134C92 92 124 54 178 48"/>
+            <path class="lit" pathLength="1" style="--i:0" d="M302 48C356 54 388 92 394 134"/>
+            <path class="lit" pathLength="1" style="--i:1" d="M394 186C388 228 356 266 302 272"/>
+            <path class="lit" pathLength="1" style="--i:2" d="M178 272C124 266 92 228 86 186"/>
+            <path class="lit" pathLength="1" style="--i:3" d="M86 134C92 92 124 54 178 48"/>
+            <path class="ln pop" style="--i:1" d="M389 127l5 8 5-8M309 267l-8 5 8 5M81 193l5-8 5 8M171 43l8 5-8 5"/>
+            <g class="pop" style="--i:0"><rect class="bg" x="178" y="23" width="124" height="50" rx="25"/><text class="t k" x="240" y="46" text-anchor="middle">REPORT</text><text class="t s" x="240" y="61" text-anchor="middle">email, chat or phone</text></g>
+            <g class="pop" style="--i:1"><rect class="bg" x="332" y="135" width="124" height="50" rx="25"/><text class="t k" x="394" y="158" text-anchor="middle">TRIAGE</text><text class="t s" x="394" y="173" text-anchor="middle">owner and priority</text></g>
+            <g class="pop" style="--i:2"><rect class="bg" x="178" y="247" width="124" height="50" rx="25"/><text class="t k" x="240" y="270" text-anchor="middle">FIX</text><text class="t s" x="240" y="285" text-anchor="middle">done remotely</text></g>
+            <g class="pop" style="--i:3"><rect class="bg" x="24" y="135" width="124" height="50" rx="25"/><text class="t k" x="86" y="158" text-anchor="middle">WRITE UP</text><text class="t s" x="86" y="173" text-anchor="middle">kept on the ticket</text></g>
+            <g class="pop" style="--i:4"><circle class="f-brand" cx="240" cy="160" r="26"/><path d="M229 160l8 8 15-16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+          </svg>
+        </figure>
+        <div class="lab-copy">
+          <h3>Every request follows four steps</h3>
+          <p>Whoever you ask, the job moves the same way, so it never depends on one person remembering.</p>
+          <ol class="lab-pts">
+            <li><b>1.1</b><span>Ask by email, chat or phone.</span></li>
+            <li><b>1.2</b><span>We triage, fix and confirm with you.</span></li>
+            <li><b>1.3</b><span>The fix is written on the ticket.</span></li>
+          </ol>
+          <a class="btn btn-soft btn-sm" href="/services/it-support">See IT support <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+
+      <article class="lab-card">
+        <figure class="lab-pn" data-once data-swarm="media" aria-label="Example: one laptop checked for encryption, patches, MFA and screen lock">
+          <figcaption class="ticket-id">Example</figcaption>
+          <svg viewBox="0 0 480 320" aria-hidden="true">
+            <g class="pop" style="--i:0"><rect class="bg" x="40" y="44" width="400" height="46" rx="14"/><text class="t k" x="62" y="72">Asha's MacBook Air</text><path class="ln" d="M408 64l6 6 6-6"/></g>
+            <g class="pop" style="--i:1"><rect class="f-brand" x="40" y="104" width="400" height="42" rx="14"/><text class="t w" x="240" y="129" text-anchor="middle">CHECK THIS DEVICE  →</text></g>
+            <g class="pop" style="--i:2"><rect class="bg soft" x="40" y="166" width="400" height="30" rx="10"/><circle class="f-brand" cx="60" cy="181" r="4"/><text class="t k" x="76" y="185">Disk encryption</text><text class="t" x="424" y="185" text-anchor="end">on</text></g>
+            <g class="pop" style="--i:3"><rect class="bg soft" x="40" y="202" width="400" height="30" rx="10"/><circle class="f-brand" cx="60" cy="217" r="4"/><text class="t k" x="76" y="221">Patches</text><text class="t" x="424" y="221" text-anchor="end">up to date</text></g>
+            <g class="pop" style="--i:4"><rect class="bg soft" x="40" y="238" width="400" height="30" rx="10"/><circle class="f-brand" cx="60" cy="253" r="4"/><text class="t k" x="76" y="257">MFA on accounts</text><text class="t" x="424" y="257" text-anchor="end">on</text></g>
+            <g class="pop" style="--i:5"><rect class="bg" x="40" y="274" width="400" height="30" rx="10"/><circle class="f-warn warn-dot" cx="60" cy="289" r="4"/><text class="t k" x="76" y="293">Screen lock</text><text class="t" x="424" y="293" text-anchor="end">off, to fix</text></g>
+          </svg>
+        </figure>
+        <div class="lab-copy">
+          <h3>Each device is checked against one list</h3>
+          <p>The same short checklist for every laptop and phone, with the gaps written down.</p>
+          <ol class="lab-pts">
+            <li><b>2.1</b><span>MFA on every account.</span></li>
+            <li><b>2.2</b><span>Laptops and phones encrypted and patched.</span></li>
+            <li><b>2.3</b><span>Gaps listed, with an owner for each.</span></li>
+          </ol>
+          <a class="btn btn-soft btn-sm" href="/services/cybersecurity">See cybersecurity <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+
+      <article class="lab-card">
+        <figure class="lab-pn" data-once data-swarm="media" aria-label="Example: a row of backup copies, one restored and checked, beside a written recovery plan">
+          <figcaption class="ticket-id">Example</figcaption>
+          <svg viewBox="0 0 480 320" aria-hidden="true">
+            <text class="t s" x="40" y="44">BACKUP COPIES</text>
+            <g>
+              <rect class="bg pop" style="--i:0" x="40" y="54" width="20" height="36" rx="6"/><rect class="bg pop" style="--i:1" x="68.6" y="54" width="20" height="36" rx="6"/><rect class="bg pop" style="--i:2" x="97.1" y="54" width="20" height="36" rx="6"/><rect class="bg pop" style="--i:3" x="125.7" y="54" width="20" height="36" rx="6"/><rect class="bg pop" style="--i:4" x="154.3" y="54" width="20" height="36" rx="6"/><rect class="bg pop" style="--i:5" x="182.9" y="54" width="20" height="36" rx="6"/><rect class="bg pop" style="--i:6" x="211.4" y="54" width="20" height="36" rx="6"/><rect class="f-brand pop" style="--i:7" x="240" y="54" width="20" height="36" rx="6"/><rect class="bg pop" style="--i:8" x="268.6" y="54" width="20" height="36" rx="6"/><rect class="bg pop" style="--i:9" x="297.1" y="54" width="20" height="36" rx="6"/><rect class="bg pop" style="--i:10" x="325.7" y="54" width="20" height="36" rx="6"/><rect class="bg pop" style="--i:11" x="354.3" y="54" width="20" height="36" rx="6"/><rect class="bg pop" style="--i:12" x="382.9" y="54" width="20" height="36" rx="6"/><rect class="bg pop" style="--i:13" x="411.4" y="54" width="20" height="36" rx="6"/>
+            </g>
+            <path class="ln brand draw" pathLength="1" style="--i:8" d="M250 92C250 122 250 130 250 154"/>
+            <path class="lit" pathLength="1" style="--i:0" d="M250 92C250 122 250 130 250 154"/>
+            <text class="t s" x="40" y="134">RESTORE TEST</text>
+            <g class="pop" style="--i:9"><circle class="f-brand" cx="250" cy="172" r="16"/><path d="M242 172l6 6 11-12" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text class="t k" x="278" y="176">Files opened and checked</text></g>
+            <g class="pop" style="--i:10"><rect class="bg" x="40" y="222" width="400" height="66" rx="16"/><rect class="f-tint" x="58" y="238" width="30" height="34" rx="6"/><path class="ln" d="M65 249h16M65 256h16M65 263h10"/><text class="t k" x="104" y="251">Recovery plan</text><text class="t s" x="104" y="268">who does what, in what order</text><text class="t" x="424" y="260" text-anchor="end">written</text></g>
+          </svg>
+        </figure>
+        <div class="lab-copy">
+          <h3>Backups that have been restored</h3>
+          <p>A green tick only says a copy ran. We open files from it to be sure.</p>
+          <ol class="lab-pts">
+            <li><b>3.1</b><span>Copies of the data you choose.</span></li>
+            <li><b>3.2</b><span>Test restores, not just green ticks.</span></li>
+            <li><b>3.3</b><span>A written recovery plan.</span></li>
+          </ol>
+          <a class="btn btn-soft btn-sm" href="/services/disaster-recovery">See disaster recovery <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+
+      <article class="lab-card lab-row flip">
+        <figure class="lab-pn" data-once data-swarm="media" aria-label="Example: joiner and leaver checklists for three people">
+          <figcaption class="ticket-id">Example</figcaption>
+          <svg viewBox="0 0 480 320" aria-hidden="true">
+            <g class="pop" style="--i:0"><rect class="bg" x="40" y="42" width="400" height="68" rx="16"/><rect class="f-tint" x="58" y="56" width="62" height="22" rx="11"/><text class="t k" x="89" y="71" text-anchor="middle">JOINER</text><text class="t k" x="136" y="72">Asha, Design</text><text class="t s" x="136" y="92">laptop, email, MFA</text><text class="t" x="392" y="80" text-anchor="end">6/6</text><circle class="f-brand" cx="418" cy="76" r="11"/><path d="M413 76l4 4 7-8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+            <g class="pop" style="--i:1"><rect class="bg" x="40" y="124" width="400" height="68" rx="16"/><rect class="f-tint" x="58" y="138" width="62" height="22" rx="11"/><text class="t k" x="89" y="153" text-anchor="middle">LEAVER</text><text class="t k" x="136" y="154">Ravi, Sales</text><text class="t s" x="136" y="174">accounts and laptop</text><text class="t" x="392" y="162" text-anchor="end">6/6</text><circle class="f-brand" cx="418" cy="158" r="11"/><path d="M413 158l4 4 7-8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+            <g class="pop" style="--i:2"><rect class="bg" x="40" y="206" width="400" height="68" rx="16"/><rect class="f-tint" x="58" y="220" width="62" height="22" rx="11"/><text class="t k" x="89" y="235" text-anchor="middle">JOINER</text><text class="t k" x="136" y="236">Meera, Support</text><text class="t s" x="136" y="256">laptop, email, MFA</text><text class="t" x="392" y="244" text-anchor="end">4/6</text><circle class="f-warn warn-dot" cx="418" cy="240" r="11"/></g>
+          </svg>
+        </figure>
+        <div class="lab-copy">
+          <h3>People in, people out</h3>
+          <p>Joiner and leaver checklists run the same way every time, and each one stays on the ticket.</p>
+          <ol class="lab-pts">
+            <li><b>4.1</b><span>Laptop, email and MFA ready on day one.</span></li>
+            <li><b>4.2</b><span>Access closed the same day someone leaves.</span></li>
+            <li><b>4.3</b><span>You can see what is done and what is open.</span></li>
+          </ol>
+          <a class="btn btn-soft btn-sm" data-aud="np" href="/services/it-support">See IT support <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-soft btn-sm" data-aud="co" href="/services/identity-and-device-management">See identity and devices <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+    </div>
   </section>
 
   <!-- beam: services flow into one team and out as results (css/cumulus.css .beam, js/cumulus.js [data-beam]) -->

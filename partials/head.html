@@ -14,7 +14,8 @@ if(!a)a=d.getAttribute('data-page-audience')==='co'?'co':'np';
 d.setAttribute('data-audience',a);
 if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]')};var cs=q('color-scheme'),tc=q('theme-color');if(cs)cs.content='dark';if(tc)tc.content='#0E0F12';}})();
 </script>
-<link rel="icon" href="/images/favicon.png" type="image/png">
+<link rel="icon" id="site-icon" href="/images/favicon.png" type="image/png">
+<script data-cookieconsent="ignore">(function(){var l=document.getElementById('site-icon');if(l&&document.documentElement.getAttribute('data-audience')==='co')l.href='/images/favicon-dark.png'})();</script>
 <link rel="apple-touch-icon" href="/images/bsh-technologies.png">
 <link rel="manifest" href="/manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">

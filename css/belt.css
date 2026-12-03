@@ -1,0 +1,61 @@
+/* ---- ticket belt (js/belt.js): problem cards drift left; at the scanner each dissolves into particles and the plain-text
+   fix we wrote shows on the other side. Everything is positioned with transform only. ---- */
+.belt-sec{--cw:clamp(300px,40vw,580px);--ch:calc(var(--cw) * .66);--top:96px;padding-block:var(--section) calc(var(--section) * .6)}
+.belt-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 48px;flex-wrap:wrap;margin-bottom:clamp(20px,2.4vw,32px)}
+.belt-head .h2{max-width:14ch;margin-top:10px}
+.belt-head .lede{max-width:44ch;margin-bottom:18px}
+.belt{--p0:#0A3AB8;--p1:#0F45CF;--p2:#2F7CF6;--p3:#5B9BFF;--p4:#6FD3CD;--p5:#9CE8E3;--p6:#CDF6F3;--haze:15,69,207;
+  position:relative;width:100%;height:calc(var(--top) + var(--ch) + 56px);overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+html[data-audience="co"] .belt{--p0:#2A55D8;--p1:#3B6CF0;--p2:#5C86F5;--p3:#8FB0FF;--p4:#8FE3DE;--p5:#C8F5F2;--p6:#FFFFFF;--haze:59,108,240}
+.belt.is-drag{cursor:grabbing}
+.belt-codes,.belt-cards{position:absolute;inset:0}
+/* the oldest code melts into the page on its way off the left edge */
+.belt-codes{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24vw);mask-image:linear-gradient(90deg,transparent 0,#000 24vw)}
+.belt-fx{position:absolute;left:0;top:0;pointer-events:none}
+.kc,.kc-code{position:absolute;left:0;top:var(--top);width:var(--cw);height:var(--ch);will-change:transform}
+
+/* a problem, drawn as a small card. Sizes are in cqw so each card scales as one piece */
+.kc{container-type:inline-size;display:flex;flex-direction:column;gap:3.2cqw;padding:4.6cqw;border-radius:calc(var(--cw) * .05);
+  background:var(--card);box-shadow:var(--sh-card);overflow:hidden;color:var(--ink)}
+.kc-top{display:flex;align-items:center;justify-content:space-between;font-size:2.5cqw;font-weight:600;color:var(--ink-2)}
+.kc-top i{font-style:normal;font-size:2.1cqw;font-weight:600;padding:.6cqw 2cqw;border-radius:999px;color:var(--orange);background:rgba(242,96,12,.12)}
+.kc h4{margin:0;font-size:6.4cqw;font-weight:800;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+.kc-row{display:flex;align-items:center;justify-content:space-between;gap:2cqw;padding:2.1cqw 3cqw;border-radius:2.6cqw;
+  background:var(--card-2);box-shadow:var(--sh-well);font-size:2.5cqw}
+.kc-row span{color:var(--ink-2)}
+.kc-row b{font-weight:600;text-align:right}
+/* the fix, as the plain text we wrote down */
+.kc-code{container-type:inline-size;visibility:hidden;overflow:hidden;pointer-events:none}
+.kc-code pre{position:absolute;left:0;top:0;margin:0;padding:4.6cqw 0 0 4.6cqw;font:400 max(10.5px,2cqw)/1.5 var(--font-mono);color:var(--ink-2);white-space:pre}
+.kc-code pre.meta{left:60%;padding-left:0;color:var(--ink-3)}
+
+/* the scanner line */
+.belt-scan{position:absolute;left:50%;top:calc(var(--top) - 14px);height:calc(var(--ch) + 40px);width:0;pointer-events:none}
+.belt-scan i{position:absolute;left:-2px;top:0;bottom:0;width:4px;border-radius:4px;
+  background:linear-gradient(180deg,var(--mint),var(--brand) 14%,var(--brand) 86%,var(--mint));
+  box-shadow:0 0 10px 2px color-mix(in srgb,var(--brand) 80%,transparent),0 0 34px 10px color-mix(in srgb,var(--brand) 34%,transparent)}
+.belt-scan b{position:absolute;left:0;top:4%;bottom:4%;width:42px;filter:blur(6px);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--brand) 50%,transparent),transparent)}
+/* the counter riding the line */
+.belt-badge{position:absolute;left:50%;top:calc(var(--top) - 76px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:9px;pointer-events:none}
+.belt-badge span{font-size:11.5px;font-weight:500;color:var(--ink-2)}
+.belt-pill{display:flex;height:26px;border-radius:999px;overflow:hidden;font:500 12.5px/26px var(--font-mono);font-variant-numeric:tabular-nums;
+  box-shadow:0 0 18px color-mix(in srgb,var(--brand) 34%,transparent)}
+.belt-pill em{font-style:normal;background:var(--brand);color:#fff;padding:0 11px 0 13px;min-width:8.4ch;text-align:right}
+.belt-pill u{text-decoration:none;font-size:11px;background:color-mix(in srgb,var(--brand) 16%,var(--card));color:var(--brand);padding:0 12px 0 10px;min-width:15ch}
+html[data-audience="co"] .belt-pill u{color:var(--link)}
+
+/* the same fixes as plain text for screen readers and no-JS */
+.belt-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:70ch;margin-inline:auto}
+.belt-list li{padding:12px 16px;border-radius:var(--r-tile);background:var(--card);box-shadow:var(--sh-card);font-size:14.5px}
+.js .belt-list{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.belt-sec:not(:has(.belt.is-built)) .belt{display:none}
+
+@media(max-width:767px){
+  .belt-sec{--cw:84vw;--ch:calc(var(--cw) * .9);--top:92px}
+  .belt-codes{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30vw);mask-image:linear-gradient(90deg,transparent 0,#000 30vw)}
+  .kc-code pre.meta{display:none}
+  .belt-head .h2{max-width:none}
+}
+@media(prefers-contrast:more){.kc{outline:1px solid rgba(20,20,20,.45);outline-offset:-1px}}
+html[data-audience="co"] .kc{outline-color:rgba(255,255,255,.4)}

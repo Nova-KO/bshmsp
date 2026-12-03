@@ -1,0 +1,42 @@
+/* ---- quote printer (dqnamo Lab "Receipt Printer", in Cumulus): the page's "what a quote looks like" becomes a small printer
+   that processes, then feeds a receipt-style quote out of its slot. Transform and opacity only. js/receipt.js drives the states.
+   No prices: BSH quotes in writing, so the total line says so. ---- */
+.rcp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.rcp-copy .lede{margin:14px 0 22px}
+.rcp-stage{position:relative;display:flex;flex-direction:column;align-items:center;padding:clamp(28px,4vw,52px) 16px clamp(28px,4vw,48px);min-height:540px;
+  border-radius:var(--r-card);background:var(--card-2);box-shadow:var(--sh-well)}
+.rcp-replay{position:absolute;top:14px;right:14px}
+.rcp-printer{--w:min(336px,100%);position:relative;z-index:2;width:var(--w);padding:12px;border-radius:22px;background:#1D1E21;color:#EDEDEA;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 22px 34px -16px rgba(0,0,0,.5)}
+html[data-audience="co"] .rcp-printer{background:#2A2C33}
+.rcp-top{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 10px;font-size:12.5px;font-weight:600;color:#C9C9C4}
+.rcp-top i{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:rgba(255,255,255,.1);font-style:normal}
+.rcp-top i svg{width:13px;height:13px}
+.rcp-status{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border-radius:14px;background:rgba(0,0,0,.3);font-size:13px}
+.rcp-ring{flex:none;width:15px;height:15px;border-radius:50%;border:2px solid rgba(255,255,255,.28);border-top-color:#fff;opacity:0}
+.rcp-tick{flex:none;width:15px;height:15px;color:var(--mint);display:none}
+.rcp.is-processing .rcp-ring{opacity:1;animation:rcpSpin 800ms linear infinite}
+.rcp.is-done .rcp-ring{display:none}
+.rcp.is-done .rcp-tick{display:block}
+.rcp-slot{margin-top:10px;height:12px;border-radius:6px;background:#0B0C0D;box-shadow:inset 0 2px 4px rgba(0,0,0,.85)}
+/* the feed: paper starts above this window and slides down out of the slot */
+.rcp-feed{position:relative;z-index:1;width:calc(var(--w, 336px) - 40px);margin-top:-6px;overflow:hidden;padding-top:8px}
+.rcp-paper{background:#F6F5F1;color:#1A1A1A;font:500 12px/1.55 var(--font-mono);padding:18px 16px 30px;
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 8px repeat-x;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 8px repeat-x}
+.rcp-paper h3{margin:0 0 2px;font:600 12px/1.4 var(--font-mono);letter-spacing:.04em}
+.rcp-paper p{margin:0;color:#5E5C57}
+.rcp-r{display:flex;justify-content:space-between;gap:14px}
+.rcp-r span:first-child{color:#5E5C57}
+.rcp-r span:last-child{text-align:right}
+.rcp-rule{margin:10px 0;border:0;border-top:1px dashed rgba(26,26,26,.3)}
+.rcp-total{font-weight:600}
+.rcp-total span:first-child{color:#1A1A1A}
+.rcp-bar{height:30px;margin-top:12px;background:repeating-linear-gradient(90deg,#1A1A1A 0 2px,transparent 2px 4px,#1A1A1A 4px 5px,transparent 5px 8px,#1A1A1A 8px 11px,transparent 11px 13px)}
+.rcp-ref{margin-top:6px;text-align:center;color:#5E5C57;letter-spacing:.14em}
+/* printing: before JS runs the quote simply shows */
+.js .rcp:not(.is-printing) .rcp-paper{transform:translateY(-100%)}
+.rcp.is-printing .rcp-paper{transform:none;transition:transform 2600ms steps(34,end)}
+@keyframes rcpSpin{to{transform:rotate(360deg)}}
+@media(max-width:860px){.rcp{grid-template-columns:1fr}.rcp-stage{min-height:0}}
+@media(prefers-reduced-motion:reduce){.rcp.is-printing .rcp-paper{transition:none}.rcp.is-processing .rcp-ring{animation:none}}

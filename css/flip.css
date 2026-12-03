@@ -1,0 +1,32 @@
+/* ---- flip cards (Uiverse "tricky-robin-67", in Cumulus): the front states a promise; on hover, focus or tap the card turns over
+   to a dark back whose border is a beam running round it (a gradient stripe turning behind an inset face). The stripe uses the
+   site's beam colours: tail fades in, brand blue, mint tip. Reduced motion: the faces cross-fade instead of turning. ---- */
+.fcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:clamp(28px,3.5vw,48px);list-style:none;padding:0}
+.fc{position:relative;aspect-ratio:4/3.1;perspective:1100px;outline-offset:6px;border-radius:var(--r-tile)}
+.fc-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 520ms var(--ease-out);border-radius:var(--r-tile)}
+.fc:hover .fc-in,.fc:focus-within .fc-in,.fc.is-flipped .fc-in{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;border-radius:var(--r-tile);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.fc-front{background:var(--card);box-shadow:var(--sh-card);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,1.8vw,26px)}
+.fc-front h3{font-size:clamp(20px,1.8vw,26px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.fc-front .cap{margin-top:6px;color:var(--ink-2);font-size:13.5px}
+.fc-front .fc-hint{font-size:12.5px;font-weight:500;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.fc-front .fc-hint svg{width:14px;height:14px}
+/* the back: dark in both themes, ringed by a turning beam */
+.fc-back{transform:rotateY(180deg);background:#15161A;display:grid;place-items:center}
+.fc-back::before{content:"";position:absolute;left:50%;top:50%;width:46%;height:260%;margin:-130% 0 0 -23%;
+  background:linear-gradient(90deg,transparent,var(--brand),var(--mint),var(--brand),transparent);animation:fcTurn 5s linear infinite;animation-play-state:paused}
+.fc:hover .fc-back::before,.fc:focus-within .fc-back::before,.fc.is-flipped .fc-back::before{animation-play-state:running}
+.fc-body{position:absolute;inset:2px;border-radius:calc(var(--r-tile) - 2px);background:#15161A;color:#EDEDEA;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:clamp(18px,1.8vw,26px)}
+html[data-audience="co"] .fc-back,html[data-audience="co"] .fc-body{background:#1B1C21}
+.fc-body p{margin:0;font-size:clamp(14.5px,1.15vw,16px);line-height:1.5;color:#D7D8DB}
+.fc-body a{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--mint);border-radius:6px}
+.fc-body a svg{width:16px;height:16px}
+@keyframes fcTurn{to{transform:rotate(360deg)}}
+@media(max-width:860px){.fcs{grid-template-columns:1fr}.fc{aspect-ratio:auto;min-height:190px}}
+@media(prefers-reduced-motion:reduce){
+  .fc-in{transition:none;transform:none!important}
+  .fc-face{backface-visibility:visible;-webkit-backface-visibility:visible}
+  .fc-back{transform:none;opacity:0;transition:opacity 160ms ease}
+  .fc:hover .fc-back,.fc:focus-within .fc-back,.fc.is-flipped .fc-back{opacity:1}
+  .fc-back::before{animation:none}
+}

@@ -1,0 +1,21 @@
+/* ---- ticket (dqnamo Lab "Ticket", in Cumulus): a perforated stub with a soft tilt toward the pointer (data-tilt, js/cumulus.js).
+   The silhouette is two radial masks, so the notches are real holes and the page shows through. ---- */
+.tk{--tk:#0F45CF;--stub:92px;position:relative;margin:0 0 var(--gap);color:#fff;background:var(--tk);border-radius:14px;
+  transition:transform 320ms var(--ease-out);transform-style:preserve-3d;
+  -webkit-mask:radial-gradient(circle 10px at 0 calc(100% - var(--stub)),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% calc(100% - var(--stub)),#0000 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 10px at 0 calc(100% - var(--stub)),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% calc(100% - var(--stub)),#0000 98%,#000) right/51% 100% no-repeat}
+html[data-audience="co"] .tk{--tk:#2F55D6}
+.tk-main{position:relative;padding:18px 20px 22px;min-height:250px;display:flex;flex-direction:column}
+.tk-meta{display:flex;justify-content:space-between;gap:12px;font:500 10.5px/1.2 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+/* the dot field: a dotted grid whose dots swell toward the middle */
+.tk-dots{flex:1;min-height:110px;margin:14px 0;background:radial-gradient(circle,rgba(255,255,255,.9) 1.6px,transparent 2px) 0 0/16px 16px;
+  -webkit-mask:radial-gradient(ellipse 60% 70% at 50% 50%,#000 20%,rgba(0,0,0,.18) 90%);mask:radial-gradient(ellipse 60% 70% at 50% 50%,#000 20%,rgba(0,0,0,.18) 90%)}
+.tk h2{margin:0;font-size:clamp(28px,3vw,36px);font-weight:800;letter-spacing:-.03em;line-height:.98}
+.tk p{margin:10px 0 0;font-size:13.5px;line-height:1.45;color:rgba(255,255,255,.86);max-width:30ch}
+.tk-stub{position:relative;height:var(--stub);padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tk-stub::before{content:"";position:absolute;left:14px;right:14px;top:0;border-top:1.5px dashed rgba(255,255,255,.55)}
+.tk-stub dl{margin:0}
+.tk-stub dt{font:500 9.5px/1.2 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.tk-stub dd{margin:3px 0 0;font:500 13px/1.2 var(--font-mono)}
+.tk-stub .tk-ref{text-align:right}
+@media(prefers-reduced-motion:reduce){.tk{transition:none}}

@@ -803,3 +803,98 @@ html[data-audience="co"] .steps.stack>.step{box-shadow:0 -10px 24px -12px rgba(0
 .orbit.is-live .orbit-beam{animation-play-state:running}
 @keyframes orbitSpin{from{transform:var(--flip) rotate(0deg)}to{transform:var(--flip) rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.orbit-beam{display:none}}
+
+/* ---- morphing dropdown (MotionSites "Atlas Nav", in Cumulus). One shared panel glides between Services and Industries:
+   it animates x, width and height to fit the next menu while the content slides the way you moved and refocuses.
+   js/cumulus.js moves each ul.menu into .dd; without JS the plain .menu dropdowns above still work. ---- */
+.dd{--x:0px;--w:320px;--h:300px;--s:.97;--morph:380ms;position:absolute;top:calc(100% + 12px);left:0;z-index:31;
+  width:var(--w);height:var(--h);transform:translateX(var(--x)) scale(var(--s));transform-origin:50% 0;
+  opacity:0;pointer-events:none;border-radius:26px;overflow:hidden;
+  background:color-mix(in srgb,var(--card) 92%,transparent);-webkit-backdrop-filter:saturate(1.2) blur(16px);backdrop-filter:saturate(1.2) blur(16px);
+  box-shadow:var(--sh-card),0 24px 48px -16px rgba(28,25,23,.2);
+  transition:transform var(--morph) var(--ease-out),width var(--morph) var(--ease-out),height var(--morph) var(--ease-out),opacity var(--d-menu) ease}
+.dd.open{--s:1;opacity:1;pointer-events:auto}
+.dd.instant{transition:opacity var(--d-menu) ease,transform var(--morph) var(--ease-out)}
+.dd.instant.snap{transition:none}
+.dd-panel{position:absolute;top:0;left:0;display:grid;grid-auto-flow:column;opacity:0;visibility:hidden;filter:blur(6px);
+  transition:opacity .22s ease,transform var(--morph) var(--ease-out),filter .3s ease,visibility 0s linear var(--morph)}
+.dd-panel[data-state="exit-left"]{transform:translateX(-48px)}
+.dd-panel[data-state="exit-right"]{transform:translateX(48px)}
+.dd-panel[data-state="active"]{opacity:1;visibility:visible;filter:none;transform:none;
+  transition:opacity .3s ease .05s,transform var(--morph) var(--ease-out),filter .35s ease .03s,visibility 0s}
+.dd-panel.snap{transition:none!important}
+/* the menu list, restyled as a panel column */
+html .dd .menu{position:static;left:auto;top:auto;width:336px;min-width:0;padding:8px;border-radius:0;background:none;box-shadow:none;outline:0;
+  opacity:1;visibility:visible;transform:none;transition:none;display:flex;flex-direction:column;gap:2px}
+.menu a.is-active{background:var(--card-2)}
+/* preview well: the hovered service, drawn as a small card */
+.dd-prev{position:relative;width:252px;margin:8px 8px 8px 0;border-radius:20px;background:var(--card-2);box-shadow:var(--sh-well);overflow:hidden}
+.dd-pv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:20px 18px 18px;
+  opacity:0;transform:scale(1.03);filter:blur(8px);pointer-events:none;
+  transition:opacity .35s ease,transform .5s var(--ease-out),filter .35s ease}
+.dd-pv.is-active{opacity:1;transform:none;filter:none}
+.dd-pv .icon-chip{width:44px;height:44px}
+.dd-pv h4{margin:6px 0 0;font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.dd-pv p{margin:0;font-size:13px;line-height:1.45;color:var(--ink-2)}
+.dd-pv .label{margin-top:auto}
+.dd-pv ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.dd-pv li{font-size:12px;font-weight:500;padding:5px 10px;border-radius:var(--r-pill);background:var(--card);box-shadow:var(--sh-chip)}
+@media(max-width:1120px){.dd{display:none}}
+@media(prefers-reduced-motion:reduce){.dd{--morph:1ms}.dd-panel,.dd-pv{filter:none!important}}
+@media(prefers-contrast:more){.dd{outline:1px solid rgba(20,20,20,.45);outline-offset:-1px}}
+html[data-audience="co"] .dd{box-shadow:var(--sh-card),0 24px 48px -16px rgba(0,0,0,.7)}
+@media(prefers-contrast:more){html[data-audience="co"] .dd{outline-color:rgba(255,255,255,.55)}}
+
+/* ---- tactile buttons (dqnamo Lab "Tactile Button", in Cumulus): a face on a firm edge. Hover lifts the face, press sinks it
+   into the edge. Edge = a hard 3px shadow, so nothing moves in the layout. ---- */
+.btn-brand{--edge:color-mix(in srgb,var(--brand) 58%,#000);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.14),0 3px 0 var(--edge),0 10px 16px -8px color-mix(in srgb,var(--brand) 70%,transparent)}
+.btn-brand:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -2px 0 rgba(0,0,0,.14),0 4px 0 var(--edge),0 14px 18px -8px color-mix(in srgb,var(--brand) 70%,transparent)}
+.btn-brand:active{transform:translateY(3px);transition-duration:60ms;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(0,0,0,.18),0 0 0 var(--edge),0 3px 6px -4px color-mix(in srgb,var(--brand) 70%,transparent)}
+body .btn-soft{--edge:rgba(20,20,20,.12);box-shadow:inset 0 0 0 1px var(--line),0 2px 0 var(--edge)}
+body .btn-soft:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px var(--line),0 3px 0 var(--edge)}
+body .btn-soft:active{transform:translateY(2px);transition-duration:60ms;box-shadow:inset 0 0 0 1px var(--line),0 0 0 var(--edge)}
+html[data-audience="co"] .btn-soft{--edge:rgba(0,0,0,.55)}
+@media(prefers-reduced-motion:reduce){.btn-brand:active,body .btn-soft:active{transform:none}}
+
+/* ---- dynamic button (dqnamo Lab "Dynamic Button"): width glides to the new label while the text and icon cross-fade.
+   js/cumulus.js builds it from [data-dynamic-copy]. ---- */
+.dyn{position:relative;overflow:hidden;transition:width 260ms var(--ease-out),transform var(--d-press) var(--ease-out),box-shadow var(--d-press) ease}
+.dyn-in{display:inline-flex;align-items:center;gap:8px;position:relative}
+.dyn-slot{display:inline-grid;overflow:hidden;position:relative}
+.dyn-slot>*{grid-area:1/1;display:inline-flex;align-items:center}
+.dyn-ic{width:16px;height:16px}
+.dyn-ic svg{width:16px;height:16px}
+.dyn-measure{position:absolute;visibility:hidden;pointer-events:none;white-space:nowrap}
+
+/* ---- border beam on card outlines (MagicUI "Border Beam", in CSS): a comet travels the rounded rectangle on offset-path.
+   Same colours as the radial diagram's beam: tail fades in, brand blue body, mint tip. js/cumulus.js adds the ring to every
+   [data-border-beam] host and pauses it off screen. No offset-path rect() support, no ring. ---- */
+[data-border-beam]{position:relative}
+.bb-ring{--bb-from:var(--mint);--bb-to:var(--brand);position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  border:var(--bb-w,1.5px) solid transparent;
+  -webkit-mask:linear-gradient(transparent,transparent),linear-gradient(#000,#000);-webkit-mask-clip:padding-box,border-box;-webkit-mask-composite:xor;
+  mask:linear-gradient(transparent,transparent),linear-gradient(#000,#000);mask-clip:padding-box,border-box;mask-composite:intersect}
+.bb-ring i{position:absolute;aspect-ratio:1;width:var(--bb-size,64px);
+  background:linear-gradient(to left,var(--bb-from),var(--bb-to),transparent);
+  offset-anchor:90% 50%;offset-path:rect(0 auto auto 0 round var(--bb-r,28px));
+  filter:drop-shadow(0 0 4px color-mix(in srgb,var(--brand) 60%,transparent));
+  animation:bbRun var(--bb-dur,7s) linear var(--bb-delay,0s) infinite;animation-play-state:paused}
+.bb-ring.rev i{animation-direction:reverse}
+[data-border-beam].is-live .bb-ring i{animation-play-state:running}
+@keyframes bbRun{to{offset-distance:100%}}
+@supports not (offset-path:rect(0 auto auto 0)){.bb-ring{display:none}}
+@media(prefers-reduced-motion:reduce){.bb-ring{display:none}}
+
+/* ---- neon frame on the closing call-to-action (Uiverse "tasty-frog-49", in Cumulus colours): a gradient frame and a soft
+   glow behind it; on hover the gradient swings round and the glow widens. Frame colours are the beam's: mint into brand. ---- */
+@property --nf-a{syntax:"<angle>";inherits:true;initial-value:-45deg}
+.wrap:has(>.card.final){position:relative;--nf-a:-45deg;transition:--nf-a 600ms cubic-bezier(.175,.885,.32,1.275)}
+.wrap:has(>.card.final):hover,.wrap:has(>.card.final):focus-within{--nf-a:45deg}
+.wrap:has(>.card.final)::before{content:"";position:absolute;inset:6% clamp(28px,5vw,56px);border-radius:var(--r-card);z-index:0;pointer-events:none;
+  background:linear-gradient(var(--nf-a),var(--mint),var(--brand));filter:blur(24px);opacity:.42;transform:scale(.96);transition:filter 600ms ease,opacity 600ms ease}
+.wrap:has(>.card.final):hover::before{filter:blur(34px);opacity:.6}
+.card.final{position:relative;z-index:1;border:2px solid transparent;
+  background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(var(--nf-a),var(--mint),var(--brand)) border-box}
+@media(prefers-reduced-motion:reduce){.wrap:has(>.card.final),.wrap:has(>.card.final)::before{transition:none}}

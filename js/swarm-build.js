@@ -1281,6 +1281,11 @@
 
     function makeLogo() {
       const wrap = el('div', 'sw-logo', ov);
+      // logo: 'none' draws no mark at all (the cursors still circle the centre; the hint, if any, shows under it)
+      if (opts.logo === 'none') {
+        if (opts.hint) el('div', 'sw-hint', wrap).textContent = opts.hint;
+        return wrap;
+      }
       const letter = () => {
         const m = el('div', 'sw-mark');
         const text = opts.logo && opts.logo !== 'favicon' ? opts.logo : (document.title || 'S');

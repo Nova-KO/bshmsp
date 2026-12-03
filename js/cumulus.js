@@ -47,6 +47,9 @@
     var cs = document.querySelector('meta[name="color-scheme"]'), tc = document.querySelector('meta[name="theme-color"]');
     if (cs) cs.content = a === 'co' ? 'dark' : 'light';
     if (tc) tc.content = a === 'co' ? '#0E0F12' : '#ECECEA';
+    /* the business (dark) view gets the silver mark as its site icon; non-profit keeps the violet disc */
+    var ic = document.getElementById('site-icon');
+    if (ic) ic.href = a === 'co' ? '/images/favicon-dark.png' : '/images/favicon.png';
     try { localStorage.setItem(AUD_KEY, a); } catch (e) { /* storage blocked: choice lasts this page */ }
     syncRadios();
     if (!changed || silent) return;
@@ -108,34 +111,179 @@
   });
   syncRadios();
 
-  /* ---- disclosure menus (services dropdown, mobile sheet) ---- */
-  var toggles = [].slice.call(document.querySelectorAll('[data-menu]'));
-  function closeAll(except) {
-    toggles.forEach(function (t) {
+  /* ---- menus ----
+     Services and Industries glide inside one shared panel (.dd): it morphs x, width and height to fit the next menu and the
+     content slides the way you moved. The mobile sheet stays a plain disclosure. */
+  var allToggles = [].slice.call(document.querySelectorAll('[data-menu]'));
+  var menuToggles = allToggles.filter(function (t) {
+    var m = document.getElementById(t.getAttribute('aria-controls'));
+    return m && m.classList.contains('menu');
+  });
+  var sheetToggles = allToggles.filter(function (t) { return menuToggles.indexOf(t) < 0; });
+
+  function closeSheets(except) {
+    sheetToggles.forEach(function (t) {
       if (t === except) return;
       t.setAttribute('aria-expanded', 'false');
       var m = document.getElementById(t.getAttribute('aria-controls'));
       if (m) m.classList.remove('open');
     });
   }
-  toggles.forEach(function (t) {
+  sheetToggles.forEach(function (t) {
     t.addEventListener('click', function (e) {
       e.stopPropagation();
       var open = t.getAttribute('aria-expanded') !== 'true';
-      closeAll(t);
+      closeSheets(t);
       t.setAttribute('aria-expanded', String(open));
       var m = document.getElementById(t.getAttribute('aria-controls'));
       if (m) m.classList.toggle('open', open);
     });
   });
+
+  var headEl = document.querySelector('.site-head');
+  var dd = null, ddPanels = {}, ddOrder = [], ddCurrent = null, ddTimer = null, ddInside = false;
+  var ddTrigger = function (id) { return menuToggles.filter(function (t) { return t.getAttribute('aria-controls') === id; })[0]; };
+
+  /* a stacked preview per service: icon, name, one line, and what it covers */
+  function buildPreview(ul, panel) {
+    var links = [].slice.call(ul.querySelectorAll('a[data-covers]'));
+    if (!links.length) return;
+    var aside = document.createElement('div');
+    aside.className = 'dd-prev';
+    aside.setAttribute('aria-hidden', 'true');
+    links.forEach(function (a) {
+      var text = a.querySelector('span:not(.icon-chip)'), small = text && text.querySelector('small'), chip = a.querySelector('.icon-chip');
+      var pv = document.createElement('div');
+      pv.className = 'dd-pv';
+      if (chip) pv.appendChild(chip.cloneNode(true));
+      var h = document.createElement('h4'); h.textContent = text ? text.firstChild.textContent : ''; pv.appendChild(h);
+      var d = document.createElement('p'); d.textContent = small ? small.textContent : ''; pv.appendChild(d);
+      var lab = document.createElement('span'); lab.className = 'label'; lab.textContent = 'Covers'; pv.appendChild(lab);
+      var list = document.createElement('ul');
+      a.getAttribute('data-covers').split('|').forEach(function (c) {
+        var li = document.createElement('li'); li.textContent = c; list.appendChild(li);
+      });
+      pv.appendChild(list);
+      aside.appendChild(pv);
+      a._pv = pv;
+      var show = function () { setPreview(ul, a); };
+      a.addEventListener('pointerenter', show);
+      a.addEventListener('focus', show);
+    });
+    panel.appendChild(aside);
+  }
+  function setPreview(ul, active) {
+    [].slice.call(ul.querySelectorAll('a[data-covers]')).forEach(function (a) {
+      var on = a === active;
+      a.classList.toggle('is-active', on);
+      if (a._pv) a._pv.classList.toggle('is-active', on);
+    });
+  }
+  function firstVisibleLink(ul) {
+    return [].slice.call(ul.querySelectorAll('a')).filter(function (a) { return a.offsetParent !== null; })[0];
+  }
+
+  if (headEl && menuToggles.length) {
+    dd = document.createElement('div');
+    dd.className = 'dd';
+    dd.id = 'dd';
+    menuToggles.forEach(function (t) {
+      var id = t.getAttribute('aria-controls'), ul = document.getElementById(id);
+      var panel = document.createElement('div');
+      panel.className = 'dd-panel';
+      panel.setAttribute('data-for', id);
+      panel.appendChild(ul);
+      buildPreview(ul, panel);
+      dd.appendChild(panel);
+      ddPanels[id] = panel;
+      ddOrder.push(id);
+    });
+    headEl.appendChild(dd);
+  }
+
+  function ddPlace(id) {
+    var panel = ddPanels[id], navEl = headEl.querySelector('.nav');
+    var w = panel.offsetWidth, h = panel.offsetHeight;
+    var nr = navEl.getBoundingClientRect(), base = headEl.getBoundingClientRect().left;
+    var x = ddTrigger(id).getBoundingClientRect().left - 20;
+    x = Math.max(nr.left + 8, Math.min(x, nr.right - w - 8)) - base;
+    dd.style.setProperty('--x', x + 'px');
+    dd.style.setProperty('--w', w + 'px');
+    dd.style.setProperty('--h', h + 'px');
+  }
+  function ddOpen(id, focusFirst) {
+    clearTimeout(ddTimer);
+    var next = ddPanels[id], ul = document.getElementById(id);
+    if (ddCurrent !== id) {
+      var seed = firstVisibleLink(ul);
+      if (seed && seed._pv) setPreview(ul, seed);
+      if (!ddCurrent) {
+        /* first open: appear in place (position and size do not animate), then fade, scale and unblur */
+        dd.classList.add('instant', 'snap');
+        ddOrder.forEach(function (k) { ddPanels[k].classList.add('snap'); ddPanels[k].removeAttribute('data-state'); });
+        ddPlace(id);
+        void dd.offsetWidth;
+        dd.classList.remove('snap');
+        ddOrder.forEach(function (k) { ddPanels[k].classList.remove('snap'); });
+        dd.classList.add('open');
+        requestAnimationFrame(function () { dd.classList.remove('instant'); });
+      } else {
+        /* switch: morph the container, slide the content the way you moved */
+        var dir = ddOrder.indexOf(id) > ddOrder.indexOf(ddCurrent) ? 1 : -1;
+        ddPanels[ddCurrent].setAttribute('data-state', dir > 0 ? 'exit-left' : 'exit-right');
+        next.classList.add('snap');
+        next.setAttribute('data-state', dir > 0 ? 'exit-right' : 'exit-left');
+        void next.offsetWidth;
+        next.classList.remove('snap');
+        ddPlace(id);
+      }
+      next.setAttribute('data-state', 'active');
+      menuToggles.forEach(function (t) { t.setAttribute('aria-expanded', String(t.getAttribute('aria-controls') === id)); });
+      ddCurrent = id;
+    }
+    if (focusFirst) requestAnimationFrame(function () { var f = firstVisibleLink(ul); if (f) f.focus(); });
+  }
+  function ddClose() {
+    clearTimeout(ddTimer);
+    if (!ddCurrent) return;
+    dd.classList.remove('open');
+    ddPanels[ddCurrent].removeAttribute('data-state');
+    menuToggles.forEach(function (t) { t.setAttribute('aria-expanded', 'false'); });
+    ddCurrent = null;
+  }
+  function ddSchedule(ms) { clearTimeout(ddTimer); ddTimer = setTimeout(ddClose, ms == null ? 140 : ms); }
+
+  if (dd) {
+    menuToggles.forEach(function (t) {
+      var id = t.getAttribute('aria-controls');
+      t.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') ddOpen(id); });
+      t.addEventListener('click', function (e) {
+        e.stopPropagation();
+        closeSheets();
+        if (ddCurrent === id) ddClose(); else ddOpen(id, e.detail === 0);
+      });
+    });
+    /* hovering a plain nav link closes the panel */
+    [].slice.call(headEl.querySelectorAll('.nav-links > li > a')).forEach(function (a) {
+      a.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') ddSchedule(60); });
+    });
+    headEl.addEventListener('pointerenter', function () { ddInside = true; clearTimeout(ddTimer); });
+    headEl.addEventListener('pointerleave', function (e) { ddInside = false; if (e.pointerType === 'mouse') ddSchedule(); });
+    dd.addEventListener('pointerenter', function () { clearTimeout(ddTimer); });
+    headEl.addEventListener('focusout', function (e) {
+      if (!headEl.contains(e.relatedTarget) && !ddInside) ddSchedule(0);
+    });
+    window.addEventListener('resize', function () { if (ddCurrent) ddPlace(ddCurrent); });
+  }
   document.addEventListener('click', function (e) {
-    if (!e.target.closest('.menu, .mobile-sheet')) closeAll();
+    if (!e.target.closest('.dd, .mobile-sheet')) { closeSheets(); ddClose(); }
   });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
-    var open = toggles.filter(function (t) { return t.getAttribute('aria-expanded') === 'true'; })[0];
-    closeAll();
-    if (open) open.focus();
+    var openT = menuToggles.concat(sheetToggles).filter(function (t) { return t.getAttribute('aria-expanded') === 'true'; })[0];
+    closeSheets();
+    ddClose();
+    if (openT) openT.focus();
   });
 
   /* ---- tabs (role=tablist) ---- */
@@ -470,7 +618,7 @@
     var d = document.documentElement;
     if (!d.hasAttribute('data-swarm-pending')) return;
     if (window.SwarmBuild || document.querySelector('script[src*="swarm-build"]')) return;
-    var ROOTS = '#main, .site-foot, .foot-card, .svc-cards, .steps, .faq, .grid-2, .grid-3, .bento, [data-beam], .beam-col';
+    var ROOTS = '#main, .site-foot, .foot-card, .svc-cards, .steps, .faq, .grid-2, .grid-3, .bento, .lab, [data-beam], .beam-col';
     var release = function () { d.removeAttribute('data-swarm-pending'); };
     function layerOf(el) {
       for (var n = el; n && n.parentElement; n = n.parentElement) {
@@ -491,7 +639,7 @@
       if (!window.SwarmBuild) return release();
       try {
         tag();
-        window.SwarmBuild.mount({ root: ROOTS, logo: '/images/favicon.png', hint: '', start: 'immediate', agents: 12, finale: 'flock' });
+        window.SwarmBuild.mount({ root: ROOTS, logo: 'none', hint: '', start: 'immediate', agents: 12, finale: 'flock' });
       } catch (e) { release(); }
     };
     s.onerror = release;
@@ -565,9 +713,9 @@
     queueSweep();
   }
 
-  /* ---- pointer tilt on service cards: a few degrees toward the cursor, one rAF write per frame ---- */
+  /* ---- pointer tilt on service cards and the contact ticket: a few degrees toward the cursor, one rAF write per frame ---- */
   if (canHover && !calm) {
-    document.querySelectorAll('.svc').forEach(function (el) {
+    document.querySelectorAll('.svc, [data-tilt]').forEach(function (el) {
       var raf = 0;
       el.addEventListener('pointermove', function (e) {
         var r = el.getBoundingClientRect();
@@ -580,6 +728,130 @@
       el.addEventListener('pointerleave', function () { cancelAnimationFrame(raf); el.style.transform = ''; });
     });
   }
+
+  /* ---- scramble reveal (dqnamo Lab "Scramble Text"): switching audience re-types the headline and intro through encrypted
+     characters, one letter at a time. Same glyph count the whole way, so layout holds; reduced motion just swaps. ---- */
+  if (!calm) {
+    var SCR = '-_~`!@#$%^&*()+=[]{}|;:,.<>?', SCR_STEPS = 48;
+    var scrambleEl = function (el) {
+      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+      while ((n = w.nextNode())) if (n.nodeValue.trim()) nodes.push(n);
+      if (!nodes.length) return;
+      var orig = nodes.map(function (t) { return Array.from(t.nodeValue); });
+      var total = orig.reduce(function (sum, a) { return sum + a.length; }, 0);
+      var step = Math.max(1, Math.ceil(total / SCR_STEPS)), shown = 0;
+      clearInterval(el._scr);
+      el.setAttribute('aria-busy', 'true');
+      el._scr = setInterval(function () {
+        shown = Math.min(total, shown + step);
+        var k = 0;
+        nodes.forEach(function (node, i) {
+          node.nodeValue = orig[i].map(function (c) {
+            var idx = k++;
+            return (/\s/.test(c) || idx < shown) ? c : SCR[Math.floor(Math.random() * SCR.length)];
+          }).join('');
+        });
+        if (shown >= total) { clearInterval(el._scr); el.removeAttribute('aria-busy'); }
+      }, 32);
+    };
+    document.addEventListener('audiencechange', function () {
+      var seen = 0;
+      [].slice.call(document.querySelectorAll('main h1[data-aud], main .lede[data-aud]')).forEach(function (el) {
+        if (el.offsetParent !== null && seen++ < 2) scrambleEl(el);
+      });
+    });
+  }
+
+  /* ---- dynamic button (dqnamo Lab "Dynamic Button"): [data-dynamic-copy="text"] copies text; the width glides to the new
+     label while the icon and words cross-fade ---- */
+  document.querySelectorAll('[data-dynamic-copy]').forEach(function (btn) {
+    var value = btn.getAttribute('data-dynamic-copy'), idle = btn.textContent.trim() || 'Copy';
+    var IC = {
+      copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>',
+      check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"/></svg>'
+    };
+    btn.classList.add('dyn');
+    btn.innerHTML = '<span class="dyn-in"><span class="dyn-ic dyn-slot"></span><span class="dyn-slot"></span></span><span class="dyn-measure" aria-hidden="true"></span>';
+    var slots = btn.querySelectorAll('.dyn-slot'), iconSlot = slots[0], textSlot = slots[1], measure = btn.querySelector('.dyn-measure');
+    var live = document.createElement('span');
+    live.className = 'sr-only'; live.setAttribute('aria-live', 'polite');
+    btn.insertAdjacentElement('afterend', live);
+    var timer = 0;
+    function fit(text) {
+      measure.innerHTML = '<span style="display:inline-flex;align-items:center;gap:8px"><span style="width:16px"></span><span class="dyn-mt"></span></span>';
+      measure.querySelector('.dyn-mt').textContent = text;
+      var cs = getComputedStyle(btn);
+      return Math.ceil(measure.firstChild.getBoundingClientRect().width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight));
+    }
+    function put(slot, html, text, animate) {
+      var old = slot.firstElementChild, nu = document.createElement('span');
+      if (text != null) nu.textContent = text; else nu.innerHTML = html;
+      slot.appendChild(nu);
+      if (!animate || calm) { if (old) old.remove(); return; }
+      var ease = 'cubic-bezier(.23,1,.32,1)';
+      nu.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 180, easing: ease });
+      if (old) old.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: 180, easing: ease, fill: 'forwards' }).onfinish = function () { old.remove(); };
+    }
+    function show(state, text, animate) {
+      btn.style.width = fit(text) + 'px';
+      put(iconSlot, IC[state], null, animate);
+      put(textSlot, '', text, animate);
+      if (animate) live.textContent = text;
+    }
+    show('copy', idle, false);
+    btn.style.width = btn.offsetWidth + 'px';
+    function legacyCopy() {
+      var ta = document.createElement('textarea');
+      ta.value = value; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove();
+      return ok;
+    }
+    btn.addEventListener('click', function () {
+      clearTimeout(timer);
+      var done = function (ok) {
+        show(ok ? 'check' : 'copy', ok ? 'Copied' : 'Copy failed', true);
+        timer = setTimeout(function () { show('copy', idle, true); }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(value).then(function () { done(true); }, function () { done(legacyCopy()); });
+      else done(legacyCopy());
+    });
+  });
+
+  /* ---- border beam (MagicUI "Border Beam"): add the ring to every [data-border-beam] and run it only while on screen.
+     data-border-beam="rev" runs it the other way; --bb-delay and --bb-r (corner radius) come from the host's style ---- */
+  if (!calm && window.CSS && CSS.supports && CSS.supports('offset-path', 'rect(0 auto auto 0)')) {
+    var bbHosts = [].slice.call(document.querySelectorAll('[data-border-beam]'));
+    bbHosts.forEach(function (h) {
+      var ring = document.createElement('span');
+      ring.className = 'bb-ring' + (h.getAttribute('data-border-beam') === 'rev' ? ' rev' : '');
+      ring.setAttribute('aria-hidden', 'true');
+      ring.appendChild(document.createElement('i'));
+      h.appendChild(ring);
+      var r = parseFloat(getComputedStyle(h).borderTopLeftRadius);
+      if (r) ring.style.setProperty('--bb-r', r + 'px');
+    });
+    if ('IntersectionObserver' in window && bbHosts.length) {
+      var bbIO = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { e.target.classList.toggle('is-live', e.isIntersecting); });
+      }, { rootMargin: '80px' });
+      bbHosts.forEach(function (h) { bbIO.observe(h); });
+    } else bbHosts.forEach(function (h) { h.classList.add('is-live'); });
+  }
+
+  /* ---- flip cards: hover and focus turn them in CSS; on touch (no hover) a tap or Enter/Space turns them ---- */
+  document.querySelectorAll('.fc').forEach(function (c) {
+    c.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;
+      if (!matchMedia('(hover: none)').matches) return;
+      c.classList.toggle('is-flipped');
+    });
+    c.addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target === c) { e.preventDefault(); c.classList.toggle('is-flipped'); }
+    });
+  });
 
   /* ---- mouse-trail CTA: service icons drop at the cursor, drift up and fade (Web Animations, one node per ~90ms, max 14 alive) ---- */
   if (canHover && !calm) {

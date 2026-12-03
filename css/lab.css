@@ -1,0 +1,61 @@
+/* ---- "How the work gets done": a bento of four cards, each with a drawn panel (MotionSites "Atlas Lab", in Cumulus).
+   Environments/inference rows run full width with the panel on alternating sides; two cards sit between them.
+   Panels draw in once on entry (data-once -> .run); a lit comet then runs the loop. Transform and opacity only. ---- */
+.lab{display:grid;gap:var(--gap)}
+.lab-card{display:grid;gap:var(--gap);padding:clamp(12px,1.2vw,16px);border-radius:var(--r-card);background:var(--card);box-shadow:var(--sh-card)}
+.lab-pn{position:relative;margin:0;aspect-ratio:3/2;border-radius:20px;background:var(--card-2);box-shadow:var(--sh-well);overflow:hidden}
+.lab-pn .ticket-id{position:absolute;right:14px;top:12px;z-index:1}
+.lab-pn svg{position:absolute;inset:0;width:100%;height:100%}
+.lab-copy{display:flex;flex-direction:column;gap:14px;padding:clamp(8px,1.2vw,18px) clamp(8px,1.2vw,18px) clamp(6px,1vw,14px)}
+.lab-copy h3{font-size:clamp(22px,2.2vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.lab-copy>p{color:var(--ink-2);max-width:42ch}
+.lab-pts{list-style:none;margin:6px 0 0;padding:0;display:grid}
+.lab-pts li{display:grid;grid-template-columns:3.2ch 1fr;gap:10px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px}
+.lab-pts b{font:500 12px/1.9 var(--font-mono);color:var(--ink-3);font-variant-numeric:tabular-nums}
+.lab-copy .btn{align-self:flex-start;margin-top:auto}
+@media(min-width:1000px){
+  .lab{grid-template-columns:1fr 1fr}
+  .lab-row{grid-column:1/-1;grid-template-columns:1.12fr 1fr;align-items:center}
+  .lab-row.flip .lab-pn{order:2}
+  .lab-row .lab-copy{padding-right:clamp(12px,2vw,32px)}
+}
+
+/* panel drawing: classes keep the SVG markup short and theme-aware (tokens flip for the business view) */
+.lab svg .t{font:500 10px var(--font-mono);fill:var(--ink-2);letter-spacing:.02em}
+.lab svg .t.k{font-weight:500;fill:var(--ink)}
+.lab svg .t.s{font-size:9px;fill:var(--ink-3)}
+.lab svg .t.w{fill:#fff}
+.lab svg .bg{fill:var(--card);stroke:var(--line);stroke-width:1}
+.lab svg .bg.soft{fill:color-mix(in srgb,var(--card) 55%,transparent)}
+.lab svg .ln{fill:none;stroke:var(--ink-3);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.lab svg .ln.hair{stroke:var(--line);stroke-width:1}
+.lab svg .ln.brand{stroke:var(--brand);stroke-width:1.6}
+.lab svg .ln.ok{stroke:var(--brand);stroke-width:1.8}
+.lab svg .f-brand{fill:var(--brand)}
+.lab svg .f-mint{fill:var(--mint)}
+.lab svg .f-warn{fill:var(--orange)}
+.lab svg .f-tint{fill:color-mix(in srgb,var(--brand) 14%,transparent)}
+.lab svg .f-ink{fill:var(--ink-3)}
+.lab svg .lit{fill:none;stroke:var(--brand);stroke-width:2.4;stroke-linecap:round;opacity:0;
+  filter:drop-shadow(0 0 3px color-mix(in srgb,var(--brand) 55%,transparent))}
+html[data-audience="co"] .lab svg .lit{stroke:var(--link)}
+
+/* draw-in once: strokes with pathLength=1 trace themselves, everything else rises in order (--i) */
+.lab .draw{stroke-dasharray:1;stroke-dashoffset:1}
+.lab-pn.run .draw{animation:labDraw 900ms var(--ease-out) forwards;animation-delay:calc(var(--i,0) * 110ms)}
+.lab .pop{opacity:0;transform:translateY(6px);transform-box:fill-box}
+.lab-pn.run .pop{animation:labPop 520ms var(--ease-out) forwards;animation-delay:calc(var(--i,0) * 90ms + 200ms)}
+@keyframes labDraw{to{stroke-dashoffset:0}}
+@keyframes labPop{to{opacity:1;transform:none}}
+/* the comet: a short lit segment circles the loop, one edge per beat */
+.lab-pn.run .lit{stroke-dasharray:.16 1;stroke-dashoffset:.16;animation:labComet 5.2s linear infinite;animation-delay:calc(var(--i,0) * 1.3s + 1.4s)}
+@keyframes labComet{0%{opacity:0;stroke-dashoffset:.16}4%{opacity:1}22%{opacity:1;stroke-dashoffset:-1.02}24%,100%{opacity:0;stroke-dashoffset:-1.02}}
+/* blink the open item so "still to fix" reads without color alone */
+.lab-pn.run .warn-dot{animation:labBlink 2.4s ease-in-out 1.6s infinite}
+@keyframes labBlink{0%,100%{opacity:1}50%{opacity:.35}}
+@media(hover:hover) and (pointer:fine){.lab-card{transition:box-shadow var(--d-panel) var(--ease-out)}.lab-card:hover{box-shadow:var(--sh-card),0 0 0 1px color-mix(in srgb,var(--brand) 22%,transparent)}}
+@media(prefers-reduced-motion:reduce){
+  .lab .draw{stroke-dashoffset:0;animation:none!important}
+  .lab .pop{opacity:1;transform:none;animation:none!important}
+  .lab .lit,.lab .warn-dot{animation:none!important}
+}
