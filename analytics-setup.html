@@ -242,7 +242,7 @@ document.addEventListener('DOMContentLoaded', function() {
   });
   
   // Track service page visits
-  if (window.location.pathname.includes('/services/')) {
+  if (window.location.pathname.includes('/services')) {
     const serviceName = window.location.pathname.split('/').pop().replace('.html', '');
     trackSEOEvent('service_page_visit', serviceName, window.location.pathname);
   }

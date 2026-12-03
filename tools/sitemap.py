@@ -28,7 +28,7 @@ def url_for(rel):
     if s == "index.html":
         return HOST + "/"
     if s.endswith("/index.html"):
-        return HOST + "/" + s[:-len("index.html")]      # directory hub: /services/
+        return HOST + "/" + s[:-len("/index.html")]     # directory hub: /services (vercel.json trailingSlash:false redirects /services/ here)
     return HOST + "/" + re.sub(r"\.html$", "", s)
 
 

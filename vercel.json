@@ -31,6 +31,10 @@
       "destination": "/job-detail.html"
     },
     {
+      "source": "/services",
+      "destination": "/services/index.html"
+    },
+    {
       "source": "/about",
       "destination": "/about.html"
     },
