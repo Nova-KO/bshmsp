@@ -439,7 +439,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
         </div>
         <p class="cap">Offboarding · one checklist</p>
         <h3 class="h3">A leaver loses every account the same day</h3>
-        <p class="body lk-body">A developer leaves and keeps a GitHub membership, an IAM user and a personal access token for weeks, because no single checklist covers every app. We write one checklist, run it on the last day and keep the record for your auditor.</p>
+        <p class="body lk-body">A developer leaves and keeps a GitHub membership, an IAM user and a personal access token for weeks, because no single checklist covers every app. We write one checklist, run it on the last day and keep the record for your auditor. Our <a class="link" href="/blog/employee-onboarding-offboarding-it-checklist">onboarding and offboarding IT checklist</a> lists the steps.</p>
       </article>
       <article class="card lockup rise" style="--d:1" data-once>
         <div class="demo">
@@ -471,7 +471,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
     <div class="card split">
       <div>
         <h2 class="h2" id="dev-h">Developer environments, secrets and logs</h2>
-        <p class="lede">A new hire should not spend days copying the senior engineer's config. Secrets belong in a manager, not in a repo or a Slack thread. And somebody should know where your logs are, how long they stay and who calls CERT-In.</p>
+        <p class="lede">A new hire should not spend days copying the senior engineer's config. <a class="link" href="/use-cases/recruiting">Ready-on-day-one onboarding</a> covers the laptop and accounts side. Secrets belong in a manager, not in a repo or a Slack thread. And somebody should know where your logs are, how long they stay and who calls CERT-In.</p>
       </div>
       <ul class="checks">
         <li>A setup script or dev container gives each new engineer a working local environment.</li>
@@ -486,7 +486,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
   <section class="wrap sec" aria-labelledby="plan-h">
     <div class="sec-head rise" data-once>
       <div><h2 class="h2" id="plan-h">What the first 30 days look like</h2></div>
-      <p class="lede">A plan, not a promise. Order and pace depend on what the review finds: a small team with tidy accounts moves faster than a messy AWS organisation.</p>
+      <p class="lede">A plan, not a promise. Order and pace depend on what the review finds: a small team with tidy accounts moves faster than a messy AWS organisation. Earlier-stage teams without much cloud yet can follow the plan for <a class="link" href="/industries/startups-and-smes">startups and SMEs</a>.</p>
     </div>
     <ol class="timeline">
       <li><span class="when">Week 1</span><div class="card tl-card"><h3 class="h4">Read-only review</h3><p>We get named, MFA-protected admin accounts in Google Workspace or Microsoft 365, GitHub or GitLab and your cloud. Then we list every user, device, app and cloud role, and rank the gaps by what a customer or auditor would ask about first.</p></div></li>
@@ -499,7 +499,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
   <section class="wrap sec" aria-labelledby="map-h">
     <div class="sec-head">
       <div><h2 class="h2" id="map-h">One set of controls, four asks</h2></div>
-      <p class="lede">SOC 2 and ISO 27001 are voluntary. CERT-In and DPDP are law. The technical work overlaps, so you do it once and keep one set of evidence.</p>
+      <p class="lede">SOC 2 and ISO 27001 are voluntary. CERT-In and DPDP are law. The technical work overlaps, so you do it once and keep one set of evidence. For the data protection side, see our <a class="link" href="/blog/dpdp-act-checklist-for-small-businesses">DPDP Act checklist for small businesses</a>.</p>
     </div>
     <div class="card map-card">
       <div class="table-scroll">
@@ -552,7 +552,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
       <div class="faq rise" style="--d:1" data-once>
         <div class="faq-item">
           <h3><button class="faq-q" aria-expanded="false" aria-controls="sw-1" id="sw-q1">Is SOC 2 mandatory for Indian software companies?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
-          <div class="faq-a" id="sw-1" role="region" aria-labelledby="sw-q1"><div><p>No. SOC 2 is a voluntary AICPA attestation that US and other enterprise buyers often ask for in procurement. ISO 27001 is voluntary too. Neither is a general legal requirement in India.</p></div></div>
+          <div class="faq-a" id="sw-1" role="region" aria-labelledby="sw-q1"><div><p>No. SOC 2 is a voluntary AICPA attestation that US and other enterprise buyers often ask for in procurement. ISO 27001 is voluntary too. Neither is a general legal requirement in India. If a buyer has asked for one, <a class="link" href="/blog/soc-2-readiness-for-small-software-companies-india">what a 20-person engineering team sets up for SOC 2</a> is a good place to start.</p></div></div>
         </div>
         <div class="faq-item">
           <h3><button class="faq-q" aria-expanded="false" aria-controls="sw-2" id="sw-q2">Should we do SOC 2 or ISO 27001 first?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
@@ -568,7 +568,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
         </div>
         <div class="faq-item">
           <h3><button class="faq-q" aria-expanded="false" aria-controls="sw-5" id="sw-q5">Is it safe to give an outside team admin access to our cloud and repos?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
-          <div class="faq-a" id="sw-5" role="region" aria-labelledby="sw-q5"><div><p>Ask for named accounts, MFA, least-privilege roles, logs, an NDA and access you can remove in minutes. That is how we work. You keep the owner and root accounts, and we can be offboarded like any employee.</p></div></div>
+          <div class="faq-a" id="sw-5" role="region" aria-labelledby="sw-q5"><div><p>Ask for named accounts, MFA, least-privilege roles, logs, an NDA and access you can remove in minutes. That is <a class="link" href="/about">how our remote-first team works</a>. You keep the owner and root accounts, and we can be offboarded like any employee.</p></div></div>
         </div>
         <div class="faq-item">
           <h3><button class="faq-q" aria-expanded="false" aria-controls="sw-6" id="sw-q6">What should we fix first if an enterprise customer is waiting?<span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3>
@@ -581,7 +581,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
   <section class="wrap sec" aria-labelledby="rel-h">
     <div class="sec-head rise" data-once>
       <div><h2 class="h2" id="rel-h">Related services and reading</h2></div>
-      <p class="lede">Back to <a class="link" href="/business">managed IT for companies in India</a>, or go straight to the detail.</p>
+      <p class="lede">Back to <a class="link" href="/business">managed IT for companies in India</a>, the <a class="link" href="/services">full list of our services</a>, or go straight to the detail. We support software teams in <a class="link" href="/msp/bangalore">Bangalore</a> and <a class="link" href="/msp/pune">Pune</a> remotely.</p>
     </div>
     <div class="grid-4">
       <a class="card post rise" style="--d:0" data-once href="/services/devops-and-cloud-engineering">

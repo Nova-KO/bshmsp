@@ -530,7 +530,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
         <ol class="runlist">
           <li>
             <h3>Managed laptops with disk encryption</h3>
-            <p>Enrol every company laptop in device management: Apple Business for Macs, Intune or a similar tool for Windows. Turn on FileVault or BitLocker, set a screen lock and an update deadline, take away local admin rights by default, and test a remote wipe on a spare device.</p>
+            <p>Enrol every company laptop in device management: Apple Business for Macs, Intune or a similar tool for Windows. Turn on FileVault or BitLocker, set a screen lock and an update deadline, take away local admin rights by default, and test a remote wipe on a spare device. For people who work from home, our <a href="/blog/remote-work-technology-setup">remote work setup guide</a> covers the same baseline.</p>
             <p class="done"><span class="label">Evidence to keep</span>An export from the console showing each device, its owner, encryption status and OS version, matching your headcount.</p>
           </li>
           <li>
@@ -545,12 +545,12 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
           </li>
           <li>
             <h3>Backups with restore tests</h3>
-            <p>Back up what you cannot recreate: the code host (a repository can be deleted), production databases, Google Workspace or Microsoft 365 data, and your cloud account configuration. Keep an encrypted copy outside the primary account. Then restore something and write down the date and how long it took. Our <a href="/services/disaster-recovery">disaster recovery service</a> covers this.</p>
+            <p>Back up what you cannot recreate: the code host (a repository can be deleted), production databases, Google Workspace or Microsoft 365 data, and your <a href="/services/devops-and-cloud-engineering">cloud account configuration</a>. Keep an encrypted copy outside the primary account. Then restore something and write down the date and how long it took. Our <a href="/services/disaster-recovery">disaster recovery service</a> covers this.</p>
             <p class="done"><span class="label">Evidence to keep</span>Backup job logs and a dated restore-test record.</p>
           </li>
           <li>
             <h3>Logs and clocks</h3>
-            <p>Turn on audit logs for the identity provider, the cloud account (CloudTrail on AWS, Cloud Audit Logs on Google Cloud, the Activity Log on Azure), the code host and the VPN or firewall. Export them to storage you control and keep 180 days to meet CERT-In, or a year if you also want to be ready for DPDP. Sync server clocks to the NIC or NPL time servers. Default retention in SaaS tools varies by plan and we have not checked each one, so look at yours.</p>
+            <p>Turn on audit logs for the identity provider, the cloud account (CloudTrail on AWS, Cloud Audit Logs on Google Cloud, the Activity Log on Azure), the code host and <a href="/services/network-management">the VPN or firewall</a>. Export them to storage you control and keep 180 days to meet CERT-In, or a year if you also want to be ready for DPDP. Sync server clocks to the NIC or NPL time servers. Default retention in SaaS tools varies by plan and we have not checked each one, so look at yours.</p>
             <p class="done"><span class="label">Evidence to keep</span>A table of log sources with the retention setting and storage location for each.</p>
           </li>
           <li>
@@ -601,7 +601,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
         </ul>
 
         <h2 id="where-bsh-fits">Where does BSH fit, and where does it stop?</h2>
-        <p>We do the hands-on IT work in the table: device management, SSO and MFA, onboarding and offboarding, backups with restore tests, log retention and patching, and we keep the evidence together. We work alongside your compliance tool and your auditor. We do not audit or certify anyone, we are not a CPA firm, and we do not write or review your product code. <span data-aud="co">Our <a href="/services/compliance-readiness">compliance readiness service</a> describes the scope, and our page for <a href="/industries/software-companies">software companies</a> explains how we run internal IT for engineering teams.</span><span data-aud="np">Our <a href="/services/cybersecurity">cybersecurity service</a> describes the security work we do for non-profits.</span> If you want to talk through your own gaps, <a href="/contact">contact us</a>.</p>
+        <p><a href="/about">Our team</a> does the hands-on IT work in the table: device management, SSO and MFA, onboarding and offboarding, backups with restore tests, log retention and patching, and we keep the evidence together. We work alongside your compliance tool and your auditor. We do not audit or certify anyone, we are not a CPA firm, and we do not write or review your product code. <span data-aud="co">Our <a href="/services/compliance-readiness">compliance readiness service</a> describes the scope, and our page for <a href="/industries/software-companies">software companies</a> explains how we run internal IT for engineering teams.</span><span data-aud="np">Our <a href="/services/cybersecurity">cybersecurity service</a> describes the security work we do for non-profits.</span> If you want to talk through your own gaps, <a href="/contact">contact us</a> or browse <a href="/services">our managed IT services</a>.</p>
 
         <h2 id="sources">Sources and dates</h2>
         <ul class="sources">
