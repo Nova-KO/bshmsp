@@ -3,15 +3,14 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/(.*)",
+      "source": "/:path*",
       "has": [
         {
-          "type": "header",
-          "key": "x-forwarded-proto",
-          "value": "http"
+          "type": "host",
+          "value": "www.bshtechnologies.in"
         }
       ],
-      "destination": "https://bshtechnologies.in/$1",
+      "destination": "https://bshtechnologies.in/:path*",
       "permanent": true
     },
     {
@@ -28,7 +27,7 @@
   "rewrites": [
     {
       "source": "/job/:slug",
-      "destination": "/job-detail.html"
+      "destination": "/job-detail"
     },
     {
       "source": "/services",

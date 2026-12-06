@@ -1,0 +1,44 @@
+# BSH Technologies
+
+> BSH Technologies (bshtechnologies.in) is an Indian managed IT company founded in 2020 by Nafih Najeeb and Anjali Jayadevan at IES College of Engineering, Thrissur, Kerala. It runs day-to-day IT, security, cloud, DevOps and compliance support for non-profits, software companies, digital agencies, startups and professional-services firms across India. Its sister site, https://bshtech.net, covers the same company's software engineering work. It is not affiliated with BSH Hausgeräte (Bosch and Siemens home appliances), BSH Technologies Pvt Ltd of Bangalore (bsh-technologies.com) or other companies that use the BSH name.
+
+- Contact: info@bshtechnologies.in, +91 73569 92173
+- Based in: Thrissur, Kerala, India; remote-first, with people in Kerala and Karnataka
+- Terms: month-to-month, no setup fees; non-profit rates for registered non-profits
+
+## Company
+- [About](https://bshtechnologies.in/about): founders, 2020 origin at IES College of Engineering, who we work with
+- [Pricing](https://bshtechnologies.in/pricing): plans by team size and support hours
+- [Contact](https://bshtechnologies.in/contact): request a quote; a person replies within 24 hours
+- [Wall of love](https://bshtechnologies.in/wall-of-love): client feedback
+- [Careers](https://bshtechnologies.in/career): internships and open roles
+
+## Services
+- [All services](https://bshtechnologies.in/services)
+- [IT support](https://bshtechnologies.in/services/it-support): remote help desk, laptops, onboarding and offboarding
+- [Cybersecurity](https://bshtechnologies.in/services/cybersecurity): MFA, phishing defence, encrypted devices, CERT-In rules
+- [Cloud services](https://bshtechnologies.in/services/cloud-services): Microsoft 365 and Google Workspace
+- [Network management](https://bshtechnologies.in/services/network-management): Wi-Fi, firewalls, VPN
+- [Disaster recovery](https://bshtechnologies.in/services/disaster-recovery): backups with restore tests
+- [Identity and device management](https://bshtechnologies.in/services/identity-and-device-management): SSO, MFA, laptop enrolment
+- [Compliance readiness](https://bshtechnologies.in/services/compliance-readiness): SOC 2, ISO 27001 and DPDP controls and evidence
+- [DevOps and cloud engineering](https://bshtechnologies.in/services/devops-and-cloud-engineering): CI/CD, Terraform, cloud permissions
+
+## Who we serve
+- [Business IT overview](https://bshtechnologies.in/business)
+- [Software companies](https://bshtechnologies.in/industries/software-companies)
+- [Digital marketing agencies](https://bshtechnologies.in/industries/digital-marketing-agencies)
+- [Startups and SMEs](https://bshtechnologies.in/industries/startups-and-smes)
+- [Professional services](https://bshtechnologies.in/industries/professional-services): CA, law and consulting firms
+
+## Guides
+- [Managed IT vs AMC in India](https://bshtechnologies.in/blog/managed-it-vs-amc-india)
+- [SOC 2 readiness for small software companies in India](https://bshtechnologies.in/blog/soc-2-readiness-for-small-software-companies-india)
+- [DPDP Act checklist for small businesses](https://bshtechnologies.in/blog/dpdp-act-checklist-for-small-businesses)
+- [Employee onboarding and offboarding IT checklist](https://bshtechnologies.in/blog/employee-onboarding-offboarding-it-checklist)
+- [Why non-profits need professional IT support](https://bshtechnologies.in/blog/why-nonprofits-need-professional-it-support)
+- [All guides](https://bshtechnologies.in/blog)
+
+## Optional
+- [Changelog](https://bshtechnologies.in/changelog)
+- [Blog RSS](https://bshtechnologies.in/feed.xml)

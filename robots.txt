@@ -8,6 +8,5 @@ Disallow: /analytics-setup
 Disallow: /test-contact-form
 Disallow: /tools/
 Disallow: /partials/
-Crawl-delay: 1
 
 Sitemap: https://bshtechnologies.in/sitemap.xml

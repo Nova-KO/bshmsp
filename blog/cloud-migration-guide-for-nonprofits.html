@@ -18,9 +18,10 @@ if(!a)a=d.getAttribute('data-page-audience')==='co'?'co':'np';
 d.setAttribute('data-audience',a);
 if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]')};var cs=q('color-scheme'),tc=q('theme-color');if(cs)cs.content='dark';if(tc)tc.content='#0E0F12';}})();
 </script>
-<link rel="icon" id="site-icon" href="/images/favicon.png" type="image/png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" id="site-icon" href="/images/favicon-192.png" type="image/png" sizes="192x192">
 <script data-cookieconsent="ignore">(function(){var l=document.getElementById('site-icon');if(l&&document.documentElement.getAttribute('data-audience')==='co')l.href='/images/favicon-dark.png'})();</script>
-<link rel="apple-touch-icon" href="/images/bsh-technologies.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <link rel="alternate" type="application/rss+xml" title="BSH Technologies blog" href="/feed.xml">
 <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -52,6 +53,128 @@ w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});add('https:/
 if(d.hasAttribute('data-no-swarm'))return;
 if(matchMedia('(min-width:900px) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
 d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute('data-swarm-pending')},6000);}})();
+</script>
+<!-- Site-wide entity graph: the one Organization node every page points to by @id. -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://bshtechnologies.in/#organization",
+   "name": "BSH Technologies",
+   "alternateName": "BSH Technologies India",
+   "url": "https://bshtechnologies.in/",
+   "logo": {
+    "@type": "ImageObject",
+    "@id": "https://bshtechnologies.in/#logo",
+    "url": "https://bshtechnologies.in/images/bsh-logo-512.png",
+    "contentUrl": "https://bshtechnologies.in/images/bsh-logo-512.png",
+    "width": 512,
+    "height": 512,
+    "caption": "BSH Technologies"
+   },
+   "image": {
+    "@id": "https://bshtechnologies.in/#logo"
+   },
+   "description": "BSH Technologies is an Indian managed IT company that runs IT, security and cloud support for non-profits, software companies, digital agencies and growing teams across India.",
+   "disambiguatingDescription": "Indian managed IT company founded in 2020 at IES College of Engineering, Thrissur, Kerala. Not affiliated with BSH Hausgeräte (Bosch and Siemens home appliances) or other companies that use the BSH name.",
+   "foundingDate": "2020",
+   "foundingLocation": {
+    "@type": "Place",
+    "name": "IES College of Engineering, Thrissur, Kerala, India"
+   },
+   "founder": [
+    {
+     "@id": "https://bshtechnologies.in/about#nafih-najeeb"
+    },
+    {
+     "@id": "https://bshtechnologies.in/about#anjali-jayadevan"
+    }
+   ],
+   "email": "info@bshtechnologies.in",
+   "telephone": "+91-7356992173",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Thrissur",
+    "addressRegion": "Kerala",
+    "addressCountry": "IN"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+91-7356992173",
+    "email": "info@bshtechnologies.in",
+    "contactType": "customer service",
+    "areaServed": "IN",
+    "availableLanguage": [
+     "English",
+     "Hindi"
+    ]
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "India"
+   },
+   "knowsAbout": [
+    "Managed IT services",
+    "IT support",
+    "Cybersecurity",
+    "Cloud services",
+    "Network management",
+    "Disaster recovery",
+    "Identity and device management",
+    "DevOps and cloud engineering",
+    "Compliance readiness"
+   ],
+   "sameAs": [
+    "https://www.linkedin.com/company/bsh-technologies",
+    "https://bshtech.net/"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://bshtechnologies.in/about#nafih-najeeb",
+   "name": "Nafih Najeeb",
+   "jobTitle": "Founder & Tech Lead",
+   "worksFor": {
+    "@id": "https://bshtechnologies.in/#organization"
+   },
+   "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "IES College of Engineering"
+   },
+   "url": "https://bshtechnologies.in/about#nafih-najeeb"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://bshtechnologies.in/about#anjali-jayadevan",
+   "name": "Anjali Jayadevan",
+   "jobTitle": "Co-Founder & Leader",
+   "worksFor": {
+    "@id": "https://bshtechnologies.in/#organization"
+   },
+   "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "IES College of Engineering"
+   },
+   "url": "https://bshtechnologies.in/about#anjali-jayadevan"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://bshtechnologies.in/#website",
+   "name": "BSH Technologies",
+   "alternateName": [
+    "BSH Technologies India",
+    "bshtechnologies.in"
+   ],
+   "url": "https://bshtechnologies.in/",
+   "inLanguage": "en-IN",
+   "publisher": {
+    "@id": "https://bshtechnologies.in/#organization"
+   }
+  }
+ ]
+}
 </script>
 <!-- /@head -->
 <title>Cloud migration for nonprofits: a guide | BSH Technologies</title>
@@ -93,18 +216,10 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
       "wordCount": 1458,
       "timeRequired": "PT8M",
       "author": {
-        "@type": "Organization",
-        "name": "BSH Technologies",
-        "url": "https://bshtechnologies.in/"
+        "@id": "https://bshtechnologies.in/#organization"
       },
       "publisher": {
-        "@type": "Organization",
-        "name": "BSH Technologies",
-        "url": "https://bshtechnologies.in/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://bshtechnologies.in/images/bsh-technologies.png"
-        }
+        "@id": "https://bshtechnologies.in/#organization"
       },
       "datePublished": "2024-12-24",
       "dateModified": "2026-10-03"
@@ -385,6 +500,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
       <img src="/images/bsh-logo.webp" alt="BSH Technologies" width="136" height="34" loading="lazy">
       <p data-aud="np">Managed IT for non-profits across India, since 2020. We keep the computers, accounts and backups running so your team can get on with the work.</p>
       <p data-aud="co">Managed IT, DevOps and security for software companies, agencies and growing teams across India.</p>
+      <p class="cap">BSH Technologies, Thrissur, Kerala. Founded 2020. Not affiliated with BSH Hausgeräte or other BSH-named firms.</p>
     </div>
     <nav aria-labelledby="f-services">
       <p class="foot-h" id="f-services">Services</p>
@@ -427,12 +543,12 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
         <li><a href="mailto:info@bshtechnologies.in">info@bshtechnologies.in</a></li>
         <li><a href="tel:+917356992173">+91 73569 92173</a></li>
         <li><a href="/contact">Contact form</a></li>
-        <li><a href="https://bshtech.net">Global portfolio</a></li>
+        <li><a href="https://bshtech.net">BSH Technologies engineering (bshtech.net)</a></li>
       </ul>
     </div>
   </div>
   <div class="foot-base">
-    <span>&copy; <span data-year>2026</span> BSH Technologies. All rights reserved.</span>
+    <span>&copy; <span data-year>2026</span> <a href="/">BSH Technologies</a>. All rights reserved.</span>
     <span>MSP in <a href="/msp/bangalore">Bangalore</a> &middot; <a href="/msp/mumbai">Mumbai</a> &middot; <a href="/msp/delhi">Delhi</a> &middot; <a href="/msp/chennai">Chennai</a> &middot; <a href="/msp/pune">Pune</a></span>
   </div>
 </footer>

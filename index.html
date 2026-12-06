@@ -18,9 +18,10 @@ if(!a)a=d.getAttribute('data-page-audience')==='co'?'co':'np';
 d.setAttribute('data-audience',a);
 if(a==='co'){var q=function(n){return document.querySelector('meta[name="'+n+'"]')};var cs=q('color-scheme'),tc=q('theme-color');if(cs)cs.content='dark';if(tc)tc.content='#0E0F12';}})();
 </script>
-<link rel="icon" id="site-icon" href="/images/favicon.png" type="image/png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" id="site-icon" href="/images/favicon-192.png" type="image/png" sizes="192x192">
 <script data-cookieconsent="ignore">(function(){var l=document.getElementById('site-icon');if(l&&document.documentElement.getAttribute('data-audience')==='co')l.href='/images/favicon-dark.png'})();</script>
-<link rel="apple-touch-icon" href="/images/bsh-technologies.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <link rel="alternate" type="application/rss+xml" title="BSH Technologies blog" href="/feed.xml">
 <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -53,9 +54,131 @@ if(d.hasAttribute('data-no-swarm'))return;
 if(matchMedia('(min-width:900px) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
 d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute('data-swarm-pending')},6000);}})();
 </script>
+<!-- Site-wide entity graph: the one Organization node every page points to by @id. -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://bshtechnologies.in/#organization",
+   "name": "BSH Technologies",
+   "alternateName": "BSH Technologies India",
+   "url": "https://bshtechnologies.in/",
+   "logo": {
+    "@type": "ImageObject",
+    "@id": "https://bshtechnologies.in/#logo",
+    "url": "https://bshtechnologies.in/images/bsh-logo-512.png",
+    "contentUrl": "https://bshtechnologies.in/images/bsh-logo-512.png",
+    "width": 512,
+    "height": 512,
+    "caption": "BSH Technologies"
+   },
+   "image": {
+    "@id": "https://bshtechnologies.in/#logo"
+   },
+   "description": "BSH Technologies is an Indian managed IT company that runs IT, security and cloud support for non-profits, software companies, digital agencies and growing teams across India.",
+   "disambiguatingDescription": "Indian managed IT company founded in 2020 at IES College of Engineering, Thrissur, Kerala. Not affiliated with BSH Hausgeräte (Bosch and Siemens home appliances) or other companies that use the BSH name.",
+   "foundingDate": "2020",
+   "foundingLocation": {
+    "@type": "Place",
+    "name": "IES College of Engineering, Thrissur, Kerala, India"
+   },
+   "founder": [
+    {
+     "@id": "https://bshtechnologies.in/about#nafih-najeeb"
+    },
+    {
+     "@id": "https://bshtechnologies.in/about#anjali-jayadevan"
+    }
+   ],
+   "email": "info@bshtechnologies.in",
+   "telephone": "+91-7356992173",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Thrissur",
+    "addressRegion": "Kerala",
+    "addressCountry": "IN"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+91-7356992173",
+    "email": "info@bshtechnologies.in",
+    "contactType": "customer service",
+    "areaServed": "IN",
+    "availableLanguage": [
+     "English",
+     "Hindi"
+    ]
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "India"
+   },
+   "knowsAbout": [
+    "Managed IT services",
+    "IT support",
+    "Cybersecurity",
+    "Cloud services",
+    "Network management",
+    "Disaster recovery",
+    "Identity and device management",
+    "DevOps and cloud engineering",
+    "Compliance readiness"
+   ],
+   "sameAs": [
+    "https://www.linkedin.com/company/bsh-technologies",
+    "https://bshtech.net/"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://bshtechnologies.in/about#nafih-najeeb",
+   "name": "Nafih Najeeb",
+   "jobTitle": "Founder & Tech Lead",
+   "worksFor": {
+    "@id": "https://bshtechnologies.in/#organization"
+   },
+   "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "IES College of Engineering"
+   },
+   "url": "https://bshtechnologies.in/about#nafih-najeeb"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://bshtechnologies.in/about#anjali-jayadevan",
+   "name": "Anjali Jayadevan",
+   "jobTitle": "Co-Founder & Leader",
+   "worksFor": {
+    "@id": "https://bshtechnologies.in/#organization"
+   },
+   "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "IES College of Engineering"
+   },
+   "url": "https://bshtechnologies.in/about#anjali-jayadevan"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://bshtechnologies.in/#website",
+   "name": "BSH Technologies",
+   "alternateName": [
+    "BSH Technologies India",
+    "bshtechnologies.in"
+   ],
+   "url": "https://bshtechnologies.in/",
+   "inLanguage": "en-IN",
+   "publisher": {
+    "@id": "https://bshtechnologies.in/#organization"
+   }
+  }
+ ]
+}
+</script>
 <!-- /@head -->
-<title>Managed IT in India for NGOs and Teams | BSH Technologies</title>
-<meta name="description" content="We run day-to-day IT for non-profits, software companies, agencies and growing teams: accounts, laptops, backups and security. See what we take over.">
+<title>BSH Technologies | Managed IT for NGOs and Teams in India</title>
+<meta name="description" content="Since 2020, BSH Technologies has run day-to-day IT for non-profits, software companies and growing teams in India: accounts, laptops, backups and security.">
 <meta name="author" content="BSH Technologies">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="geo.region" content="IN">
@@ -65,51 +188,31 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_IN">
 <meta property="og:site_name" content="BSH Technologies">
-<meta property="og:title" content="Managed IT in India for NGOs and Teams | BSH Technologies">
-<meta property="og:description" content="We run day-to-day IT for non-profits, software companies, agencies and growing teams: accounts, laptops, backups and security. See what we take over.">
+<meta property="og:title" content="BSH Technologies | Managed IT for NGOs and Teams in India">
+<meta property="og:description" content="Since 2020, BSH Technologies has run day-to-day IT for non-profits, software companies and growing teams in India: accounts, laptops, backups and security.">
 <meta property="og:url" content="https://bshtechnologies.in/">
 <meta property="og:image" content="https://bshtechnologies.in/images/og/home.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@BSHTechnologies">
-<meta name="twitter:title" content="Managed IT in India for NGOs and Teams | BSH Technologies">
-<meta name="twitter:description" content="We run day-to-day IT for non-profits, software companies, agencies and growing teams: accounts, laptops, backups and security. See what we take over.">
+<meta name="twitter:title" content="BSH Technologies | Managed IT for NGOs and Teams in India">
+<meta name="twitter:description" content="Since 2020, BSH Technologies has run day-to-day IT for non-profits, software companies and growing teams in India: accounts, laptops, backups and security.">
 <meta name="twitter:image" content="https://bshtechnologies.in/images/og/home.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://bshtechnologies.in/#organization",
-      "name": "BSH Technologies",
-      "alternateName": "BSH Technologies MSP",
-      "url": "https://bshtechnologies.in/",
-      "logo": "https://bshtechnologies.in/images/bsh-logo.png",
-      "description": "Managed IT, security and cloud support for non-profits, software companies, digital agencies and growing teams across India.",
-      "foundingDate": "2020",
-      "email": "info@bshtechnologies.in",
-      "telephone": "+91-7356992173",
-      "address": {"@type": "PostalAddress", "addressCountry": "IN"},
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+91-7356992173",
-        "email": "info@bshtechnologies.in",
-        "contactType": "customer service",
-        "availableLanguage": ["English", "Hindi"]
-      },
-      "sameAs": ["https://linkedin.com/company/bsh-technologies", "https://bshtech.net"],
-      "areaServed": {"@type": "Country", "name": "India"},
-      "knowsAbout": ["Managed IT services", "IT support", "Cybersecurity", "Cloud services", "Network management", "Disaster recovery", "Identity and device management", "DevOps and cloud engineering", "Compliance readiness"]
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://bshtechnologies.in/#website",
-      "name": "BSH Technologies",
-      "url": "https://bshtechnologies.in/",
-      "inLanguage": "en-IN",
-      "publisher": {"@id": "https://bshtechnologies.in/#organization"}
-    }
-  ]
+  "@type": "WebPage",
+  "@id": "https://bshtechnologies.in/#webpage",
+  "url": "https://bshtechnologies.in/",
+  "name": "BSH Technologies | Managed IT for NGOs and Teams in India",
+  "description": "Since 2020, BSH Technologies has run day-to-day IT for non-profits, software companies and growing teams in India: accounts, laptops, backups and security.",
+  "isPartOf": {
+    "@id": "https://bshtechnologies.in/#website"
+  },
+  "about": {
+    "@id": "https://bshtechnologies.in/#organization"
+  },
+  "primaryImageOfPage": "https://bshtechnologies.in/images/og/home.png",
+  "inLanguage": "en-IN"
 }
 </script>
 <style>
@@ -238,12 +341,13 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
 <main id="main">
   <section class="wrap hero-wide" data-swarm="skip" aria-labelledby="hero-h">
     <div data-aud-slot></div>
+    <p class="label rise" data-once style="margin:0 0 14px">BSH Technologies &middot; Managed IT in India since 2020</p>
     <h1 class="display rise" data-once data-aud="np" id="hero-h">Managed IT for non-profits, so your team can get on with the <span class="hl fill">work</span></h1>
     <h1 class="display rise" data-once data-aud="co">Managed IT, DevOps and security for <span class="hl fill">growing teams</span> in India</h1>
     <div class="hero-split">
       <div class="rise" style="--d:1" data-once>
-        <p class="lede" data-aud="np">BSH Technologies is a managed IT provider for non-profits in India. We set up and look after your email, laptops, phones, backups and security, support your staff remotely, and tell you plainly what to fix first. Registered non-profits get non-profit rates.</p>
-        <p class="lede" data-aud="co">BSH Technologies runs managed IT, DevOps and security for software companies, digital agencies, startups and professional-services firms in India. We do the hands-on work: laptops, logins, onboarding and offboarding, backups, cloud permissions and the evidence for customer security questionnaires. We run your internal IT. We do not build your product.</p>
+        <p class="lede" data-aud="np">BSH Technologies is an Indian managed IT provider for non-profits, founded in 2020. We set up and look after your email, laptops, phones, backups and security, support your staff remotely, and tell you plainly what to fix first. Registered non-profits get non-profit rates.</p>
+        <p class="lede" data-aud="co">BSH Technologies, founded in India in 2020, runs managed IT, DevOps and security for software companies, digital agencies, startups and professional-services firms in India. We do the hands-on work: laptops, logins, onboarding and offboarding, backups, cloud permissions and the evidence for customer security questionnaires. We run your internal IT. We do not build your product.</p>
         <div class="cta-row">
           <a class="btn btn-brand" href="/contact">Get started
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -817,6 +921,7 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
       <img src="/images/bsh-logo.webp" alt="BSH Technologies" width="136" height="34" loading="lazy">
       <p data-aud="np">Managed IT for non-profits across India, since 2020. We keep the computers, accounts and backups running so your team can get on with the work.</p>
       <p data-aud="co">Managed IT, DevOps and security for software companies, agencies and growing teams across India.</p>
+      <p class="cap">BSH Technologies, Thrissur, Kerala. Founded 2020. Not affiliated with BSH Hausgeräte or other BSH-named firms.</p>
     </div>
     <nav aria-labelledby="f-services">
       <p class="foot-h" id="f-services">Services</p>
@@ -859,12 +964,12 @@ d.setAttribute('data-swarm-pending','');setTimeout(function(){d.removeAttribute(
         <li><a href="mailto:info@bshtechnologies.in">info@bshtechnologies.in</a></li>
         <li><a href="tel:+917356992173">+91 73569 92173</a></li>
         <li><a href="/contact">Contact form</a></li>
-        <li><a href="https://bshtech.net">Global portfolio</a></li>
+        <li><a href="https://bshtech.net">BSH Technologies engineering (bshtech.net)</a></li>
       </ul>
     </div>
   </div>
   <div class="foot-base">
-    <span>&copy; <span data-year>2026</span> BSH Technologies. All rights reserved.</span>
+    <span>&copy; <span data-year>2026</span> <a href="/">BSH Technologies</a>. All rights reserved.</span>
     <span>MSP in <a href="/msp/bangalore">Bangalore</a> &middot; <a href="/msp/mumbai">Mumbai</a> &middot; <a href="/msp/delhi">Delhi</a> &middot; <a href="/msp/chennai">Chennai</a> &middot; <a href="/msp/pune">Pune</a></span>
   </div>
 </footer>

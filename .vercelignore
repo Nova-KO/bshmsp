@@ -1,3 +1,15 @@
 # Build-time tooling; the pages are already stamped, so none of this is needed at runtime.
 tools/
 partials/
+# Repo-only files: docs, scripts, local servers, stale schema. Keep api/ and package*.json.
+*.md
+*.sh
+server.js
+server-with-auth.js
+server.py
+generate-hash.js
+env.example
+schema-org-data.json
+FORCE_DEPLOY.txt
+test-contact-form.html
+sanity-cms/
